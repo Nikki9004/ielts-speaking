@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雅思考題回報統計</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#fbfbf9;--surface:#fff;--line:#e7e5e0;--line-soft:#f0efeb;
+  --ink:#1c1b19;--ink-2:#4a4844;--ink-3:#8c8880;
+  --s:#3f6fa8;--w:#2f8f5b;--r:#b07a1e;--l:#a0507a;
+  --hot:#c0503f;--hot-bg:#fdf3f1;--bar:#d9d6cf;
+  --sans:'Inter','Noto Sans TC',-apple-system,'Segoe UI','Microsoft JhengHei',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14140f;--surface:#1c1c17;--line:#2e2e27;--line-soft:#25251f;
+  --ink:#f2f1ec;--ink-2:#c3c1b9;--ink-3:#8a877e;
+  --s:#82aad9;--w:#69c48d;--r:#e0b25a;--l:#d98fb8;
+  --hot:#e2887a;--hot-bg:#271b19;--bar:#3a3a32;}}
+:root[data-theme="dark"]{
+  --bg:#14140f;--surface:#1c1c17;--line:#2e2e27;--line-soft:#25251f;
+  --ink:#f2f1ec;--ink-2:#c3c1b9;--ink-3:#8a877e;
+  --s:#82aad9;--w:#69c48d;--r:#e0b25a;--l:#d98fb8;
+  --hot:#e2887a;--hot-bg:#271b19;--bar:#3a3a32;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:22px;font-weight:700}
+.sub{color:var(--ink-3);font-size:13px;margin-top:4px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 26px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:120px}
+.stat b{font-size:22px;font-variant-numeric:tabular-nums;display:block}
+.stat span{font-size:12.5px;color:var(--ink-3)}
+h2{font-size:17px;margin:34px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 18px 14px;border-top:4px solid var(--c)}
+.card h3{font-size:16px;display:flex;align-items:baseline;gap:8px}
+.card h3 small{font-weight:400;color:var(--ink-3);font-size:12.5px}
+.card h4{font-size:13px;color:var(--ink-3);font-weight:600;margin:14px 0 6px;letter-spacing:.02em}
+ol.rank{list-style:none}
+ol.rank li{display:grid;grid-template-columns:1fr auto;gap:8px;padding:5px 0;border-bottom:1px solid var(--line-soft);font-size:14px}
+ol.rank li:last-child{border-bottom:0}
+.n{font-variant-numeric:tabular-nums;font-weight:600;color:var(--c);white-space:nowrap}
+.note{font-size:12.5px;color:var(--ink-3)}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;font-size:13px;color:var(--ink-2);font-weight:500}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+th{color:var(--ink-3);font-weight:500;font-size:12px}
+td.d{white-space:nowrap;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:99px;background:var(--hot-bg);color:var(--hot);margin-left:4px;white-space:nowrap}
+.bank{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 16px 14px}
+.bank table{font-size:13.5px}
+.bank td.cnt{width:170px}
+.barw{display:flex;align-items:center;gap:8px}
+.bar{height:8px;border-radius:4px;background:var(--s);min-width:2px}
+.zero td{color:var(--ink-3)}
+.zero .bar{background:var(--bar)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.filters button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:99px;padding:4px 12px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scroll{overflow-x:auto}
+.tabs{display:flex;gap:4px;margin:18px 0 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{font:inherit;font-size:14px;font-weight:600;background:none;border:0;border-bottom:3px solid transparent;color:var(--ink-3);padding:8px 14px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.pane{padding-top:4px}
+.pane[hidden]{display:none}
+footer{margin-top:40px;font-size:12.5px;color:var(--ink-3)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>雅思考題回報統計 · 2026 年 9–11 月</h1>
+  <p class="sub">來源：LINE《雅思事務所》上岸資源版、IELTS speaking 7+ 兩個群組中，9/1–11/26 有標註考場的考後回報。可以切換只看 IDP、只看 BC，或兩個合併。</p>
+
+  <div class="tabs" role="tablist" aria-label="機構">
+    <button role="tab" id="tab-idp" aria-controls="pane-idp" aria-selected="true">IDP</button>
+    <button role="tab" id="tab-bc" aria-controls="pane-bc" aria-selected="false">BC</button>
+    <button role="tab" id="tab-all" aria-controls="pane-all" aria-selected="false">IDP ＋ BC 合併</button>
+  </div>
+
+<section class="pane" id="pane-idp" role="tabpanel" aria-labelledby="tab-idp">
+  <div class="stats">
+    <div class="stat"><b>28</b><span>口說回報</span></div>
+    <div class="stat"><b>21</b><span>寫作回報</span></div>
+    <div class="stat"><b>13</b><span>閱讀回報</span></div>
+    <div class="stat"><b>13</b><span>聽力回報</span></div>
+  </div>
+
+  <h2 style="margin-top:0">各月份比較（口說）</h2>
+  <div class="bank scroll" style="margin-bottom:26px">
+    <table>
+      <thead><tr><th>月份</th><th>回報數<br><span class="note">口說／寫作／閱讀／聽力</span></th><th>Part 2 最多</th><th>Part 1 最多（Work/Study 以外）</th></tr></thead>
+      <tbody>
+        <tr><td class="d">9 月</td><td>5／2／3／3</td><td>5 題各 1 次，沒有重複</td><td>Where you live 2、Old buildings 2</td></tr>
+        <tr><td class="d">10 月</td><td>8／9／3／3</td><td>喜歡去的商店 2</td><td>Flowers 2、Memory 2</td></tr>
+        <tr><td class="d">11 月</td><td><b>15</b>／10／7／7</td><td><b>保持健康的方法 3</b>；穿著不尋常的人、令你發笑的電影、想再去一次的城市 各 2</td><td>List 3、Where you live 3</td></tr>
+        <tr><td class="d">12 月</td><td colspan="3" class="note">還沒有回報（統計到 11/26）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid">
+    <!-- SPEAKING -->
+    <section class="card" style="--c:var(--s)">
+      <h3>🗣️ 口說 <small>28 則</small></h3>
+      <h4>Part 2 高頻（次數）</h4>
+      <ol class="rank">
+        <li><span>保持健康的方法 <span class="tag">11 月連 3 場</span></span><span class="n">3</span></li>
+        <li><span>穿著不尋常的人 <span class="tag">11 月</span></span><span class="n">3</span></li>
+        <li><span>喜歡去的商店</span><span class="n">2</span></li>
+        <li><span>令你發笑的電影 <span class="tag">11 月</span></span><span class="n">2</span></li>
+        <li><span>想再去一次的城市 <span class="tag">11 月</span></span><span class="n">2</span></li>
+        <li><span>其餘 16 題各 1 次</span><span class="n">16</span></li>
+      </ol>
+      <h4>Part 1 高頻</h4>
+      <ol class="rank">
+        <li><span>Work / Study（幾乎必考）</span><span class="n">22</span></li>
+        <li><span>Where you live</span><span class="n">5</span></li>
+        <li><span>Old buildings · Flowers · Memory · List</span><span class="n">各 3</span></li>
+        <li><span>Praise · Thank you · Phone · Advertisements · Patience · Being busy · Spare time · Science</span><span class="n">各 2</span></li>
+      </ol>
+      <p class="note" style="margin-top:8px">28 則裡 27 則的 Part 2 都在你的題庫中（9/1「好朋友」只算相近題）。各題詳細次數在下方題庫表。</p>
+      <details><summary>看每一場回報</summary>
+        <div class="scroll"><table>
+          <tr><th>日期</th><th>Part 1</th><th>Part 2</th></tr>
+          <tr><td class="d">9/1 台北</td><td>Work/Study、Old buildings</td><td>一個很好的朋友（≈聊得來的朋友）</td></tr>
+          <tr><td class="d">9/6 台北</td><td>Where you live、Old buildings</td><td>被讚揚的時刻</td></tr>
+          <tr><td class="d">9/21 台北</td><td>Flowers、Praise</td><td>有趣的討論</td></tr>
+          <tr><td class="d">9/25 高雄</td><td>Where you live、Watches</td><td>幫助你集中注意力的事物</td></tr>
+          <tr><td class="d">9/29 台北</td><td>Study、Thank you、Phone</td><td>別人幫助下做的重要決定</td></tr>
+          <tr><td class="d">10/10 台北</td><td>Work、Memory</td><td>著名產品的廣告</td></tr>
+          <tr><td class="d">10/17 台北</td><td>Study、Flowers、Thank you</td><td>穿著不尋常的人</td></tr>
+          <tr><td class="d">10/18</td><td>Work、Shop</td><td>喜歡去的商店</td></tr>
+          <tr><td class="d">10/26 台北</td><td>Study、Being busy、Phone</td><td>喜歡去的商店</td></tr>
+          <tr><td class="d">10/26 台北</td><td>Study、Flowers、Memory</td><td>想看的體育比賽</td></tr>
+          <tr><td class="d">10/27 台中</td><td>Work/Study</td><td>教別人的技能</td></tr>
+          <tr><td class="d">10/29 台北</td><td>Study、Science</td><td>喜歡的傳統物品</td></tr>
+          <tr><td class="d">10/29 台南</td><td>Study、Machine</td><td>安靜的地方</td></tr>
+          <tr><td class="d">11/2 台北</td><td>Where you live、Patience、List</td><td>令你發笑的電影</td></tr>
+          <tr><td class="d">11/8 台北</td><td>Study、Patience、List、Paper*</td><td>二手網站</td></tr>
+          <tr><td class="d">11/12 台北</td><td>Study、家人／個性*</td><td>保持健康的方法</td></tr>
+          <tr><td class="d">11/13 高雄</td><td>Where you live</td><td>保持健康的方法</td></tr>
+          <tr><td class="d">11/14 高雄</td><td>Where you live、Advertisements</td><td>保持健康的方法</td></tr>
+          <tr><td class="d">11/14 台北</td><td>Study、Memory</td><td>穿著不尋常的人</td></tr>
+          <tr><td class="d">11/16 台北</td><td>Study、Hobby</td><td>想再去一次的城市</td></tr>
+          <tr><td class="d">11/16 台北</td><td>Study、Spare time</td><td>穿著不尋常的人</td></tr>
+          <tr><td class="d">11/16 台北</td><td>Study、List</td><td>想再去一次的城市</td></tr>
+          <tr><td class="d">11/20 台北</td><td>Work、Advertisements</td><td>國內重要水域（河流）</td></tr>
+          <tr><td class="d">11/23 台北</td><td>Work、Old buildings</td><td>宜居之地</td></tr>
+          <tr><td class="d">11/23 台北</td><td>Study、Politeness*</td><td>令你發笑的電影</td></tr>
+          <tr><td class="d">11/26 台北</td><td>Study、Science</td><td>改變世界的發明</td></tr>
+          <tr><td class="d">11/26 台北</td><td>Study、Praise</td><td>被勸說的時刻</td></tr>
+          <tr><td class="d">11/26 台北</td><td>Study、Being busy</td><td>聰明的人</td></tr>
+        </table></div>
+        <p class="note">* 不在你的 Part 1 題庫中：Paper、家人相似／個性、Politeness。</p>
+      </details>
+    </section>
+
+    <!-- WRITING -->
+    <section class="card" style="--c:var(--w)">
+      <h3>✍️ 寫作 <small>21 則</small></h3>
+      <h4>Task 1 圖表類型</h4>
+      <ol class="rank">
+        <li><span>Table（含 table + line 混合）</span><span class="n">10</span></li>
+        <li><span>Bar chart</span><span class="n">6</span></li>
+        <li><span>Line graph</span><span class="n">5</span></li>
+        <li><span>Map / Process（IDP 本季 0 次，BC 有出）</span><span class="n">0</span></li>
+      </ol>
+      <h4>Task 2 主題</h4>
+      <ol class="rank">
+        <li><span>政府該把錢花在哪（職訓、住宅、公共藝術、藝術家…）</span><span class="n">5</span></li>
+        <li><span>教育（自學、分組學習、國際新聞課、職訓 vs 大學）</span><span class="n">4</span></li>
+        <li><span>健康／運動（小孩多運動、老人缺乏運動）<span class="tag">BC 也考過</span></span><span class="n">2</span></li>
+        <li><span>氣候變遷對商業的影響 <span class="tag">11/14、11/16 原題重複</span></span><span class="n">2</span></li>
+        <li><span>科技（犯罪率、機器人、擁有家電）</span><span class="n">3</span></li>
+        <li><span>社會／家庭（小家庭、長輩觀念、遵守他國習俗）</span><span class="n">3</span></li>
+        <li><span>其他（城市交通、負責任遊客、食物浪費）</span><span class="n">3</span></li>
+      </ol>
+      <details><summary>看每一場題目</summary>
+        <div class="scroll"><table>
+          <tr><th>日期</th><th>Task 1</th><th>Task 2</th></tr>
+          <tr><td class="d">9/6 台北</td><td>三個表格：問卷滿意度</td><td>大家都想要冰箱、車、電視，缺點大於優點嗎</td></tr>
+          <tr><td class="d">9/29 台北</td><td>Line：三種雜誌銷量</td><td>住在他國應遵守當地傳統習俗 A/D</td></tr>
+          <tr><td class="d">10/3 台中</td><td>Line：英國 1990–96 發電燃料</td><td>國家發展後人們傾向獨居、小家庭：原因＋影響</td></tr>
+          <tr><td class="d">10/10 台北</td><td>Bar：6 個歐盟國 2019/2020</td><td>科技發展使犯罪率下降 A/D</td></tr>
+          <tr><td class="d">10/18</td><td>Line：十年間香蕉價格</td><td>長輩的傳統觀念已不適用現代社會 A/D</td></tr>
+          <tr><td class="d">10/26 台北</td><td>Bar：三城市預測 vs 實際人口</td><td>政府應投資職業技能訓練而非大學 A/D</td></tr>
+          <tr><td class="d">10/26 台北</td><td>Table：四國四產業用水比例</td><td>家長應鼓勵小孩多運動、少讀書 A/D</td></tr>
+          <tr><td class="d">10/27 台北</td><td>Line：英國四個年齡層上電影院比例</td><td>政府防治疾病應投資環境污染與住宅 A/D</td></tr>
+          <tr><td class="d">10/27 台中</td><td>Bar：五國汽水 vs 瓶裝水消耗</td><td>政府在公共場所放大型藝術品 A/D</td></tr>
+          <tr><td class="d">10/29 台北</td><td>Table：五國女性議員／經理比例</td><td>鼓勵人住城市而非郊區以解決交通問題 A/D</td></tr>
+          <tr><td class="d">10/29 台南</td><td>Bar：2012 男女在各行業比例</td><td>在家自學優點大於缺點嗎</td></tr>
+          <tr><td class="d">11/2 台北</td><td>Table</td><td>政府應提供免費住房 A/D</td></tr>
+          <tr><td class="d">11/8 台北</td><td>Table：五國醫療支出占 GDP</td><td>「負責任的遊客」是否可能 A/D</td></tr>
+          <tr><td class="d">11/14 高雄</td><td>Table：紐西蘭人口 <span class="tag">BC 11/4 也出</span></td><td>氣候變遷對商業的影響 Discuss</td></tr>
+          <tr><td class="d">11/14 台北</td><td>Bar：2009/2016 各年齡網購比例</td><td>分組學習 vs 獨自學習 Discuss</td></tr>
+          <tr><td class="d">11/16 台北</td><td>Line</td><td>氣候變遷傷害商業 vs 創造商機 Discuss</td></tr>
+          <tr><td class="d">11/16 台北</td><td>Table：澳洲五個職業年薪</td><td>老人運動不足：原因＋解決</td></tr>
+          <tr><td class="d">11/20 台北</td><td>Table：城鄉成年人休閒選擇</td><td>機器人進入家庭與職場：正面或負面</td></tr>
+          <tr><td class="d">11/23 台北</td><td>Table＋Line：英國上網與搜尋引擎</td><td>中學生該不該學國際新聞 Discuss</td></tr>
+          <tr><td class="d">11/26 台北</td><td>Table：不同年份大學生選課</td><td>政府應否資助藝術家 Discuss</td></tr>
+          <tr><td class="d">11/26 台北</td><td>Bar：各地區汽車銷量</td><td>食物浪費：原因＋解決</td></tr>
+        </table></div>
+      </details>
+    </section>
+
+    <!-- READING -->
+    <section class="card" style="--c:var(--r)">
+      <h3>📖 閱讀 <small>13 則</small></h3>
+      <h4>重複出現的文章／主題</h4>
+      <ol class="rank">
+        <li><span>電腦／科學與電影製作（CGI）</span><span class="n">3</span></li>
+        <li><span>Tasmanian tiger 袋狼</span><span class="n">2</span></li>
+        <li><span>語言類：手語、語言多樣性、兒童 vs 成人學語言</span><span class="n">3</span></li>
+        <li><span>音樂類：Music: Language We All Speak、Deaf to music</span><span class="n">2</span></li>
+        <li><span>水母 Jellyfish <span class="tag">BC 11/14 也出</span></span><span class="n">1</span></li>
+        <li><span>馬戲團 Circus、塑膠 <span class="tag">BC 也出</span></span><span class="n">1</span></li>
+      </ol>
+      <p class="note" style="margin-top:8px">9/1 的「失語症」一篇考生說和劍雅原題一模一樣。11/23 有人提到流程圖填空題，答案很分散。</p>
+      <details><summary>看每一場文章</summary>
+        <div class="scroll"><table>
+          <tr><th>日期</th><th>Passage 1 / 2 / 3</th></tr>
+          <tr><td class="d">9/1 台北</td><td>塑膠／馬戲團的故事／失語症（劍雅原題）</td></tr>
+          <tr><td class="d">9/6 台北</td><td>紐西蘭的鳥（M 開頭）／企業管理大師（heading）／遊記的演變</td></tr>
+          <tr><td class="d">9/29 台北</td><td>Fishbourne Roman Palace／A unique golden textile／Does Class Size Matter?</td></tr>
+          <tr><td class="d">10/3 台中</td><td>Music: Language We All Speak／Roman Concrete／Dinosaur Footprints and Extinction</td></tr>
+          <tr><td class="d">10/26 台北</td><td>?／把小行星帶回地球的計畫／電腦工程師與電影製作人</td></tr>
+          <tr><td class="d">10/27 台中</td><td>Jethro Tull（農業發明）／Tasmanian tiger／社群網絡與音樂劇</td></tr>
+          <tr><td class="d">11/2 台北</td><td>Giraffes／Playing centre／Deaf to music</td></tr>
+          <tr><td class="d">11/14 台北</td><td>Business card／Tasmanian tiger／Science and filmmaking</td></tr>
+          <tr><td class="d">11/16 台北</td><td>英國劇場歷史／Street football &amp; youth football／Images and places</td></tr>
+          <tr><td class="d">11/20 台北</td><td>一棟建築的歷史／手語研究／Risk Taking</td></tr>
+          <tr><td class="d">11/23 台北</td><td>?／Jellyfish overpopulation／語言多樣性</td></tr>
+          <tr><td class="d">11/26 台北</td><td>沉船對海洋生態的影響／兒童與成人學語言／CGI</td></tr>
+          <tr><td class="d">11/26 台北</td><td>Katherine Mansfield／Person-centred 企業（人名配對）／澳洲巨型動物考古</td></tr>
+        </table></div>
+      </details>
+    </section>
+
+    <!-- LISTENING -->
+    <section class="card" style="--c:var(--l)">
+      <h3>🎧 聽力 <small>13 則</small></h3>
+      <h4>常見情境</h4>
+      <ol class="rank">
+        <li><span>Part 1 求職／工作申請（求職、lifeguard、part-time job、店員工作）</span><span class="n">4</span></li>
+        <li><span>地圖題（動物園、海邊導覽、台南場）</span><span class="n">3</span></li>
+        <li><span>報名／預訂（飯店、訂房、游泳班）</span><span class="n">3</span></li>
+        <li><span>Part 4 心理學研究（含 laughter）</span><span class="n">2</span></li>
+        <li><span>節慶／小鎮歷史</span><span class="n">2</span></li>
+      </ol>
+      <p class="note" style="margin-top:8px">10/27 台中的「非洲蛙」考生說是原題。11/24 有人分享聽力有命中「九分學長」的題目。</p>
+      <details><summary>看每一場內容</summary>
+        <div class="scroll"><table>
+          <tr><th>日期</th><th>Part 1 / 2 / 3 / 4</th></tr>
+          <tr><td class="d">9/1 台北</td><td>求職／動物園開幕＋地圖／characteristics 討論／Office design</td></tr>
+          <tr><td class="d">9/6 台北</td><td>飯店推薦／家長當小孩球隊教練／學生對報告的看法／靈長類手勢</td></tr>
+          <tr><td class="d">9/29 台北</td><td>Horse riding／Freediving／…</td></tr>
+          <tr><td class="d">10/26 台北</td><td>商店員工工作內容／工作室搬遷／老鼠與鹽攝取實驗／?</td></tr>
+          <tr><td class="d">10/27 台中</td><td>搬家（填兩字）／Recycle／節慶／非洲蛙（原題）</td></tr>
+          <tr><td class="d">10/29 台南</td><td>有地圖題</td></tr>
+          <tr><td class="d">11/2 台北</td><td>P4 Using drama activities in class</td></tr>
+          <tr><td class="d">11/14 台北</td><td>Lifeguard application／春遊／Wave energy／History of shell</td></tr>
+          <tr><td class="d">11/16 台北</td><td>P4 Gamification</td></tr>
+          <tr><td class="d">11/20 台北</td><td>保險理賠／小鎮歷史＋節慶／心理學研究</td></tr>
+          <tr><td class="d">11/23 台北</td><td>一週活動安排／海邊導覽（地圖）／Beehives／心理學 laughter</td></tr>
+          <tr><td class="d">11/26 台北</td><td>訂房間／Part-time job／太空發明／澳洲攝影師</td></tr>
+          <tr><td class="d">11/26 台北</td><td>報名游泳班／Working for Johnson Jones／Invasive weeds</td></tr>
+        </table></div>
+      </details>
+    </section>
+  </div>
+
+  <h2>我的口說題庫 × IDP 回報出現次數</h2>
+  <p class="note">次數只算上面 28 則 IDP 口說回報。灰色代表本季 IDP 回報還沒出現過。</p>
+  <div class="filters" role="group" aria-label="篩選">
+    <button data-f="all" aria-pressed="true">全部</button>
+    <button data-f="p1" aria-pressed="false">Part 1</button>
+    <button data-f="p2" aria-pressed="false">Part 2 / 3</button>
+    <button data-f="hit" aria-pressed="false">只看出現過的</button>
+  </div>
+  <div class="bank scroll">
+    <table id="bank">
+      <thead><tr><th>題目</th><th>分類</th><th>次數</th><th>出現日期</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+</section>
+
+<section class="pane" id="pane-bc" role="tabpanel" aria-labelledby="tab-bc" hidden>
+  <div class="stats">
+    <div class="stat"><b>27</b><span>口說回報</span></div>
+    <div class="stat"><b>17</b><span>寫作回報</span></div>
+    <div class="stat"><b>10</b><span>閱讀回報</span></div>
+    <div class="stat"><b>7</b><span>聽力回報</span></div>
+  </div>
+
+  <h2 style="margin-top:0">各月份比較（BC）</h2>
+  <div class="bank scroll" style="margin-bottom:26px">
+    <table>
+      <thead><tr><th>月份</th><th>回報數<br><span class="note">口說／寫作／閱讀／聽力</span></th><th>Part 2 最多</th><th>Part 1 最多（Work/Study 以外）</th></tr></thead>
+      <tbody>
+        <tr><td class="d">9 月</td><td>7／2／0／0</td><td>7 題各 1 次，沒有重複</td><td>Where you live 4</td></tr>
+        <tr><td class="d">10 月</td><td><b>14</b>／9／5／3</td><td>Boring place 2、浪費時間的活動 2、幫助別人 2、和朋友的愉快晚上 2</td><td>Where you live 6、Shoes 3</td></tr>
+        <tr><td class="d">11 月</td><td>6／6／5／4</td><td>Boring place、地方新聞、長期抱負 各 1</td><td>Where you live 3</td></tr>
+        <tr><td class="d">12 月</td><td colspan="3" class="note">還沒有回報（統計到 11/26）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" style="--c:var(--hot);margin-bottom:16px">
+    <h3>BC 口說和你的題庫幾乎對不上</h3>
+    <p style="margin:6px 0 0">BC 27 則口說回報的 Part 2 <b>沒有一題</b>和你的題庫一樣。群組裡也有人說，台北 BC 用的是另一套（線上）題庫。考 BC 的話，要另外準備下面的高頻題。</p>
+  </div>
+
+  <div class="grid">
+    <section class="card" style="--c:var(--s)">
+      <h3>🗣️ 口說 <small>27 則</small></h3>
+      <h4>Part 2 高頻（次數）</h4>
+      <ol class="rank">
+        <li><span>Describe a boring place <span class="tag">9/28、10/24、10/27、11/4</span></span><span class="n">4</span></li>
+        <li><span>An activity / daily routine that is a waste of time</span><span class="n">2</span></li>
+        <li><span>An experience you helped people <span class="tag">≈ 題庫「幫助小孩」</span></span><span class="n">2</span></li>
+        <li><span>An enjoyable evening spent with friends</span><span class="n">2</span></li>
+        <li><span>A piece of local news</span><span class="n">2</span></li>
+        <li><span>A long-term ambition <span class="tag">≈ 題庫「制定過的目標」</span></span><span class="n">2</span></li>
+        <li><span>A (public) building you enjoy visiting</span><span class="n">2</span></li>
+        <li><span>其餘 10 題各 1 次</span><span class="n">10</span></li>
+      </ol>
+      <h4>Part 1 高頻</h4>
+      <ol class="rank">
+        <li><span>Where you live</span><span class="n">13</span></li>
+        <li><span>Work / Study</span><span class="n">10</span></li>
+        <li><span>Shoes 鞋子</span><span class="n">4</span></li>
+        <li><span>Paper 紙／寫信 · Jokes 笑話 · Fruit &amp; vegetables</span><span class="n">各 3</span></li>
+        <li><span>Hometown · Names · Headphones · Website · Tidiness · Music</span><span class="n">各 2</span></li>
+      </ol>
+      <p class="note" style="margin-top:8px">只出現 1 次的 Part 2：change your opinion、你尊敬的長輩、有動物的書、有趣的影片、運動員、改善健康與體能的人、擁擠的地方、小時候別人教你的技能、遇到的科技難題、很吵的地方。</p>
+    </section>
+
+    <section class="card" style="--c:var(--w)">
+      <h3>✍️ 寫作 <small>17 則</small></h3>
+      <h4>Task 1 圖表類型</h4>
+      <ol class="rank">
+        <li><span>Bar chart · Pie chart · Map</span><span class="n">各 3</span></li>
+        <li><span>Table · Line graph</span><span class="n">各 2</span></li>
+        <li><span>Process 流程圖 · 混合圖（pie＋table）</span><span class="n">各 1</span></li>
+      </ol>
+      <h4>Task 2 主題</h4>
+      <ol class="rank">
+        <li><span>教育（大學免費、學什麼科目、在校時間）</span><span class="n">5</span></li>
+        <li><span>科技／媒體 · 社會／家庭／文化</span><span class="n">各 3</span></li>
+        <li><span>太空（太空旅遊、停止太空探索）</span><span class="n">2</span></li>
+        <li><span>政府支出 · 環境 · 健康 · 城市交通</span><span class="n">各 1</span></li>
+      </ol>
+      <h4>Task 2 題型</h4>
+      <ol class="rank">
+        <li><span>Agree / Disagree</span><span class="n">8</span></li>
+        <li><span>Discuss both views · Positive or negative</span><span class="n">各 3</span></li>
+        <li><span>兩問題型（原因＋解決／優缺點）</span><span class="n">2</span></li>
+      </ol>
+      <p class="note" style="margin-top:8px">BC 的 Task 1 比 IDP 雜：地圖、圓餅圖、流程圖都只在 BC 出現過。重複題：大學教育應該免費嗎（10/26、10/27）。</p>
+    </section>
+
+    <section class="card" style="--c:var(--r)">
+      <h3>📖 閱讀 <small>10 則</small></h3>
+      <h4>文章主題</h4>
+      <ol class="rank">
+        <li><span>歷史／考古／建築／藝術</span><span class="n">9</span></li>
+        <li><span>科技／太空／電影</span><span class="n">3</span></li>
+        <li><span>語言／心理 · 動物／自然 · 文化／文學 · 環境／材料</span><span class="n">各 2</span></li>
+        <li><span>商業 · 教育／兒童</span><span class="n">各 1</span></li>
+      </ol>
+      <h4>重複出現的文章</h4>
+      <ol class="rank">
+        <li><span>Voynich Manuscript <span class="tag">10/28、11/25 高雄</span></span><span class="n">2</span></li>
+        <li><span>達文西畫作 <span class="tag">10/31、11/14</span></span><span class="n">2</span></li>
+      </ol>
+      <p class="note" style="margin-top:8px">另外 Circus、塑膠、水母、沉船 這 4 篇，BC 和 IDP 都考過。</p>
+    </section>
+
+    <section class="card" style="--c:var(--l)">
+      <h3>🎧 聽力 <small>7 則</small></h3>
+      <h4>情境</h4>
+      <ol class="rank">
+        <li><span>P1 報名課程／活動</span><span class="n">3</span></li>
+        <li><span>導覽／旅遊（小島、AROHA Island）</span><span class="n">2</span></li>
+        <li><span>P3/P4 科技／創新（創新研究、運動鞋演變）</span><span class="n">2</span></li>
+        <li><span>求職 · 房屋修理 · 地圖題 · 鯨魚保育 · 能源</span><span class="n">各 1</span></li>
+      </ol>
+      <h4>考生提醒</h4>
+      <ol class="rank">
+        <li><span>11/14：一大題混 2–3 種題型，答案分散</span><span class="n">BC</span></li>
+        <li><span>11/21：很多題答案是 Not Given</span><span class="n">BC</span></li>
+        <li><span>10/25：聽力填兩個字、閱讀填三個字</span><span class="n">BC</span></li>
+      </ol>
+    </section>
+  </div>
+
+  <h2>BC 每一場回報</h2>
+  <details style="margin-top:12px"><summary>看 BC 每一場口說（27 則）</summary>
+    <div class="scroll"><table>
+      <tr><th>日期</th><th>Part 1</th><th>Part 2</th></tr>
+      <tr><td class="d">8/31 農會</td><td>Hometown、笑話、網路</td><td>A long-term ambition</td></tr>
+      <tr><td class="d">9/19 農會</td><td>Where you live、Shoes、Names</td><td>A public building you enjoy visiting</td></tr>
+      <tr><td class="d">9/24 高雄</td><td>Where you live、Shops、Website</td><td>A time you changed your opinion</td></tr>
+      <tr><td class="d">9/24 農會</td><td>Where you live（公寓）、蔬菜</td><td>A person older than you whom you respect</td></tr>
+      <tr><td class="d">9/25 台北</td><td>Work</td><td>A piece of local news</td></tr>
+      <tr><td class="d">9/28 信義</td><td>Work、唱歌、衣服</td><td>A boring place</td></tr>
+      <tr><td class="d">9/29 信義</td><td>Where you live、公園、耳機</td><td>A book with animals in it</td></tr>
+      <tr><td class="d">9/30 農會</td><td>Study、Watches、笑話／喜劇</td><td>An interesting video</td></tr>
+      <tr><td class="d">10/4 台中</td><td>Work/Study</td><td>A sportsperson</td></tr>
+      <tr><td class="d">10/18 信義</td><td>Where you live、音樂、社群軟體</td><td>An activity that is a waste of time</td></tr>
+      <tr><td class="d">10/18 信義</td><td>Where you live、Paper</td><td>A person who improved their health and fitness</td></tr>
+      <tr><td class="d">10/24 高雄</td><td>Where you live、開車／豪車</td><td>A boring place</td></tr>
+      <tr><td class="d">10/25 北車</td><td>—</td><td>A daily routine that is a waste of time</td></tr>
+      <tr><td class="d">10/26 信義</td><td>Work、蔬果、School life</td><td>An experience you helped people</td></tr>
+      <tr><td class="d">10/26 信義</td><td>Work</td><td>A crowded place</td></tr>
+      <tr><td class="d">10/27 信義</td><td>Where you live、Tidy、Website</td><td>A boring place</td></tr>
+      <tr><td class="d">10/28 信義</td><td>Study、Shoes、Names</td><td>A building</td></tr>
+      <tr><td class="d">10/28 高雄</td><td>Study</td><td>A skill someone taught you as a child</td></tr>
+      <tr><td class="d">10/28 高雄</td><td>Work、Shoes、蔬果</td><td>An enjoyable evening with friends</td></tr>
+      <tr><td class="d">10/28 台北</td><td>Where you live</td><td>An enjoyable evening with friends</td></tr>
+      <tr><td class="d">10/31 台中</td><td>Where you live、Paper、Shoes</td><td>An experience you helped people</td></tr>
+      <tr><td class="d">11/4 台北</td><td>Hometown</td><td>A boring place</td></tr>
+      <tr><td class="d">11/14 高雄</td><td>Study、笑話／喜劇</td><td>A piece of local news</td></tr>
+      <tr><td class="d">11/14 信義</td><td>Where you live、動物</td><td>（沒寫）</td></tr>
+      <tr><td class="d">11/15 農會</td><td>Tidiness</td><td>A technology problem you had</td></tr>
+      <tr><td class="d">11/16 前 農會</td><td>Where you live、Headphones</td><td>A long-term ambition</td></tr>
+      <tr><td class="d">11/25 高雄</td><td>Where you live、Music</td><td>A noisy place</td></tr>
+    </table></div>
+    <p class="note">另有一則 11/21「信義大樓」口說（多語言的人）沒寫考場是 BC 還是 IDP，沒有算進去。</p>
+  </details>
+  <details style="margin-top:12px"><summary>看 BC 每一場寫作題目（17 則）</summary>
+    <div class="scroll"><table>
+      <tr><th>日期</th><th>Task 1</th><th>Task 2</th></tr>
+      <tr><td class="d">9/19 農會</td><td>Process：鳳梨種植到做成果汁、罐頭、出口</td><td>大學生應專注主修或也學其他科目 A/D</td></tr>
+      <tr><td class="d">9/24 高雄</td><td>兩張 line：五城市十年間大眾運輸 vs 開車</td><td>家長應減少小孩在校學習時間、多做其他活動 A/D</td></tr>
+      <tr><td class="d">10/4 台中</td><td>—</td><td>攜帶式裝置上的娛樂對個人與社會的影響 A/D</td></tr>
+      <tr><td class="d">10/18 信義</td><td>成年人參加不同免費活動的比較</td><td>網路新聞取代報紙：正面或負面</td></tr>
+      <tr><td class="d">10/18 信義</td><td>Bar：藥廠各地區銷售占比 2002–2006</td><td>暴力電影與遊戲該不該禁 Discuss</td></tr>
+      <tr><td class="d">10/24 高雄</td><td>Map：同一地點三個時期的變化</td><td>老師對孩子的影響比父母大 A/D</td></tr>
+      <tr><td class="d">10/25 北車</td><td>Line：三個歐洲國家足球賽觀眾數 1980–2004</td><td>稅收應優先用在醫療 Discuss</td></tr>
+      <tr><td class="d">10/26 信義</td><td>Map：動物園 1990 與現在</td><td>政府應否提供免費大學教育 Discuss</td></tr>
+      <tr><td class="d">10/26 信義</td><td>Table</td><td>各國差異越來越小（廣告、影集相似）：優點或缺點</td></tr>
+      <tr><td class="d">10/27 信義</td><td>Bar：2008 男女在不同領域的網路使用</td><td>大學教育應該免費嗎 A/D</td></tr>
+      <tr><td class="d">10/31 台中</td><td>兩張 pie：英國學生選校原因</td><td>交通擁擠稅：正面或負面</td></tr>
+      <tr><td class="d">11/4 台北</td><td>Table：紐西蘭人口 2011–2012（依年齡）</td><td>老人運動不足：原因＋解決</td></tr>
+      <tr><td class="d">11/14 高雄</td><td>Pie：辦公室工作時間分配</td><td>越來越晚生第一胎：原因＋優缺點</td></tr>
+      <tr><td class="d">11/14 信義</td><td>Map</td><td>年齡決定消費習慣 A/D</td></tr>
+      <tr><td class="d">11/15 農會</td><td>三張 pie：1984/1994/2004 上課方式</td><td>太空旅遊：正面或負面</td></tr>
+      <tr><td class="d">11/21 信義</td><td>Bar：1985 與今年各課程學生數</td><td>停止太空探索、把錢用在人類生活 A/D</td></tr>
+      <tr><td class="d">11/25 高雄</td><td>Pie＋table：五國移民在澳洲的比例與城鄉分布</td><td>種植物比蓋房子重要 A/D</td></tr>
+    </table></div>
+  </details>
+  <details style="margin-top:12px"><summary>看 BC 每一場閱讀與聽力（閱讀 10 則、聽力 7 則）</summary>
+    <div class="scroll"><table>
+      <tr><th>日期</th><th>閱讀</th><th>聽力</th></tr>
+      <tr><td class="d">10/4 台中</td><td>Ice skating／雜貨店／生態旅遊對環境與經濟的影響</td><td>房屋修理（表格）／澳洲小島旅遊／能源相關對話／?</td></tr>
+      <tr><td class="d">10/18 信義</td><td>?／Roller Coasters／Who Looks After the Children in Today's Britain?</td><td>P4 Whale Conservation</td></tr>
+      <tr><td class="d">10/27 信義</td><td>?／Surviving city life（動物適應城市）／Children's literature studies today</td><td>—</td></tr>
+      <tr><td class="d">10/28 高雄</td><td>?／綠色建築／Voynich manuscript</td><td>—</td></tr>
+      <tr><td class="d">10/31 台中</td><td>達文西的神秘畫作／食品包裝／Texting 的影響</td><td>學校展覽活動／阿姆斯特丹都市調查／AROHA Island 導覽（地圖）／運動鞋的演變</td></tr>
+      <tr><td class="d">11/4 台北</td><td>填空＋TFNG／Circus（人名配對）／地區相關（South Africa、USA 配對）</td><td>工作申請（園藝經驗）／階段配對地點／人名＋年份／全填空</td></tr>
+      <tr><td class="d">11/14 高雄</td><td>達文西作品／火星與地球／?</td><td>報班上課／?</td></tr>
+      <tr><td class="d">11/14 信義</td><td>?／各種塑膠／水母的影響</td><td>課程資訊填空／?</td></tr>
+      <tr><td class="d">11/21 信義</td><td>Bom Jesus 沉船與當代船隻／圖書館的歷史／上班戴耳機的原因</td><td>Folk Music／Research on Innovations／?</td></tr>
+      <tr><td class="d">11/25 高雄</td><td>?／The history of pencils／Voynich Manuscript</td><td>—</td></tr>
+    </table></div>
+  </details>
+</section>
+
+<section class="pane" id="pane-all" role="tabpanel" aria-labelledby="tab-all" hidden>
+  <h2 style="margin-top:0">🗣️ 口說：BC + IDP 合併統計</h2>
+  <p class="note">IDP 28 則＋BC 27 則＝55 則口說回報。依月份（IDP＋BC）：9 月 12（5＋7）、10 月 <b>22</b>（8＋14）、11 月 21（15＋6）。BC 最多在 10 月，IDP 最多在 11 月。</p>
+  <div class="card" style="--c:var(--hot);margin-top:12px">
+    <h3>最重要的發現：BC 和 IDP 的 Part 2 幾乎不重疊</h3>
+    <p style="margin:6px 0 0">IDP 28 則裡有 27 則的 Part 2 在你的題庫中。BC 27 則的 Part 2 <b>沒有一題</b>和你的題庫完全一樣，也沒有一題和 IDP 重複。群組裡也有人說，台北 BC 用的是另一套（線上）題庫。<b>如果你考 IDP，這份題庫很準；如果考 BC，要另外準備「BC」分頁裡的高頻題。</b></p>
+  </div>
+  <div class="grid" style="margin-top:12px">
+    <section class="card" style="--c:var(--s)">
+      <h3>Part 2 高頻（合併）</h3>
+      <div class="scroll"><table>
+        <tr><th>題目</th><th>IDP</th><th>BC</th><th>合計</th></tr>
+        <tr><td>Describe a boring place <span class="tag">9/28、10/24、10/27、11/4</span></td><td>0</td><td>4</td><td class="n">4</td></tr>
+        <tr><td>保持健康的方法 <span class="tag">在題庫</span></td><td>3</td><td>0</td><td class="n">3</td></tr>
+        <tr><td>穿著不尋常的人 <span class="tag">在題庫</span></td><td>3</td><td>0</td><td class="n">3</td></tr>
+        <tr><td>An activity / daily routine that is a waste of time</td><td>0</td><td>2</td><td class="n">2</td></tr>
+        <tr><td>An experience you helped people</td><td>0</td><td>2</td><td class="n">2</td></tr>
+        <tr><td>An enjoyable evening spent with friends</td><td>0</td><td>2</td><td class="n">2</td></tr>
+        <tr><td>A piece of local news</td><td>0</td><td>2</td><td class="n">2</td></tr>
+        <tr><td>A long-term ambition</td><td>0</td><td>2</td><td class="n">2</td></tr>
+        <tr><td>A (public) building you enjoy visiting</td><td>0</td><td>2</td><td class="n">2</td></tr>
+        <tr><td>喜歡去的商店／令你發笑的電影／想再去一次的城市 <span class="tag">在題庫</span></td><td>各 2</td><td>0</td><td class="n">各 2</td></tr>
+      </table></div>
+      <p class="note" style="margin-top:8px">BC 只出現 1 次的：change your opinion、你尊敬的長輩、有動物的書、有趣的影片、運動員、改善健康與體能的人、擁擠的地方、小時候別人教你的技能、遇到的科技難題、很吵的地方。</p>
+      <p class="note">和你題庫「相近但不一樣」的 BC 題：改善健康的人 ≈ 保持健康的方法；幫助別人 ≈ 幫助小孩；長期抱負 ≈ 制定過的目標；很吵的地方 ↔ 安靜的地方。這幾題可以改一下現成答案來用。</p>
+    </section>
+    <section class="card" style="--c:var(--s)">
+      <h3>Part 1 高頻（合併）</h3>
+      <div class="scroll"><table>
+        <tr><th>題目</th><th>IDP</th><th>BC</th><th>合計</th></tr>
+        <tr><td>Work / Study</td><td>22</td><td>10</td><td class="n">32</td></tr>
+        <tr><td>Where you live</td><td>5</td><td>13</td><td class="n">18</td></tr>
+        <tr><td>Shoes 鞋子 <span class="tag">不在題庫</span></td><td>0</td><td>4</td><td class="n">4</td></tr>
+        <tr><td>Paper 紙／寫信 <span class="tag">不在題庫</span></td><td>1</td><td>2</td><td class="n">3</td></tr>
+        <tr><td>Jokes / comedy 笑話 <span class="tag">不在題庫</span></td><td>0</td><td>3</td><td class="n">3</td></tr>
+        <tr><td>Fruit &amp; vegetables <span class="tag">不在題庫</span></td><td>0</td><td>3</td><td class="n">3</td></tr>
+        <tr><td>Old buildings · Flowers · Memory · List</td><td>各 3</td><td>0</td><td class="n">各 3</td></tr>
+        <tr><td>Hometown</td><td>0</td><td>2</td><td class="n">2</td></tr>
+        <tr><td>Watches</td><td>1</td><td>1</td><td class="n">2</td></tr>
+        <tr><td>Names · Headphones · Website · Tidiness · Music <span class="tag">不在題庫</span></td><td>0</td><td>各 2</td><td class="n">各 2</td></tr>
+      </table></div>
+      <p class="note" style="margin-top:8px">兩邊都必考的只有 Work/Study 和 Where you live。BC 比較常問「住哪裡」（27 則裡 13 則），IDP 比較常問 Work/Study（28 則裡 22 則）。</p>
+    </section>
+  </div>
+
+  <h2>✍️ 寫作：BC + IDP 合併統計</h2>
+  <p class="note">IDP 21 則＋BC 17 則＝38 則有寫作題目的回報（9/1–11/26）。依月份：9 月 4 則、10 月 18 則、11 月 16 則。</p>
+  <div class="grid" style="margin-top:12px">
+    <section class="card" style="--c:var(--w)">
+      <h3>Task 1 圖表類型</h3>
+      <div class="scroll"><table>
+        <tr><th>類型</th><th>IDP</th><th>BC</th><th>合計</th></tr>
+        <tr><td>Table 表格</td><td>9</td><td>2</td><td class="n">11</td></tr>
+        <tr><td>Bar chart 長條圖</td><td>6</td><td>3</td><td class="n">9</td></tr>
+        <tr><td>Line graph 折線圖</td><td>5</td><td>2</td><td class="n">7</td></tr>
+        <tr><td>Pie chart 圓餅圖</td><td>0</td><td>3</td><td class="n">3</td></tr>
+        <tr><td>Map 地圖</td><td>0</td><td>3</td><td class="n">3</td></tr>
+        <tr><td>Process 流程圖</td><td>0</td><td>1</td><td class="n">1</td></tr>
+        <tr><td>混合圖（table＋line／pie＋table）</td><td>1</td><td>1</td><td class="n">2</td></tr>
+        <tr><td>沒記得類型</td><td>0</td><td>2</td><td class="n">2</td></tr>
+      </table></div>
+      <p class="note" style="margin-top:8px">IDP 只出過 Table、Bar、Line 三種。BC 比較雜，地圖、圓餅圖、流程圖都出過。</p>
+    </section>
+    <section class="card" style="--c:var(--w)">
+      <h3>Task 2 主題</h3>
+      <div class="scroll"><table>
+        <tr><th>主題</th><th>IDP</th><th>BC</th><th>合計</th></tr>
+        <tr><td>教育（大學、自學、分組、學什麼科目）</td><td>4</td><td>5</td><td class="n">9</td></tr>
+        <tr><td>科技／媒體（犯罪、機器人、網路新聞、暴力遊戲）</td><td>3</td><td>3</td><td class="n">6</td></tr>
+        <tr><td>社會／家庭／文化（小家庭、晚生、全球化）</td><td>3</td><td>3</td><td class="n">6</td></tr>
+        <tr><td>政府該把錢花在哪（住宅、藝術、醫療）</td><td>4</td><td>1</td><td class="n">5</td></tr>
+        <tr><td>環境（氣候變遷、遊客、食物浪費、綠地）</td><td>4</td><td>1</td><td class="n">5</td></tr>
+        <tr><td>健康／運動（老人、小孩運動）</td><td>2</td><td>1</td><td class="n">3</td></tr>
+        <tr><td>城市交通（住城市、擁擠稅）</td><td>1</td><td>1</td><td class="n">2</td></tr>
+        <tr><td>太空（太空旅遊、停止太空探索）</td><td>0</td><td>2</td><td class="n">2</td></tr>
+      </table></div>
+      <h4>Task 2 題型</h4>
+      <ol class="rank">
+        <li><span>Agree / Disagree</span><span class="n">18（IDP 10＋BC 8）</span></li>
+        <li><span>Discuss both views</span><span class="n">8（5＋3）</span></li>
+        <li><span>兩問題型（原因＋解決／影響）</span><span class="n">5（3＋2）</span></li>
+        <li><span>Positive or negative</span><span class="n">4（1＋3）</span></li>
+        <li><span>Advantages outweigh disadvantages</span><span class="n">3（2＋1）</span></li>
+      </ol>
+    </section>
+  </div>
+  <div class="card" style="--c:var(--hot);margin-top:16px">
+    <h3>重複出現的題目（值得優先準備）</h3>
+    <ol class="rank" style="margin-top:8px">
+      <li><span>老人運動不足：原因＋解決 <span class="tag">BC 11/4、IDP 11/16 跨機構</span></span><span class="n">2</span></li>
+      <li><span>T1 紐西蘭各年齡人口 table <span class="tag">BC 11/4、IDP 11/14 跨機構</span></span><span class="n">2</span></li>
+      <li><span>大學教育應該免費嗎 <span class="tag">BC 10/26、10/27</span></span><span class="n">2</span></li>
+      <li><span>氣候變遷對商業的影響 <span class="tag">IDP 11/14、11/16</span></span><span class="n">2</span></li>
+      <li><span>太空探索／太空旅遊 <span class="tag">BC 11/15、11/21，另有 10/27 未註明考場</span></span><span class="n">2–3</span></li>
+      <li><span>政府資助藝術（公共藝術、資助藝術家） <span class="tag">IDP 10/27、11/26</span></span><span class="n">2</span></li>
+    </ol>
+  </div>
+
+  <h2>📖 閱讀 ＋ 🎧 聽力：BC + IDP 合併統計</h2>
+  <p class="note">閱讀：IDP 13 則＋BC 10 則＝23 則（9 月 3、10 月 8、11 月 12），共記下 59 篇文章。聽力：IDP 13 則＋BC 7 則＝20 則（9 月 3、10 月 6、11 月 11）。</p>
+  <div class="grid" style="margin-top:12px">
+    <section class="card" style="--c:var(--r)">
+      <h3>📖 閱讀文章主題</h3>
+      <div class="scroll"><table>
+        <tr><th>主題</th><th>IDP</th><th>BC</th><th>合計</th></tr>
+        <tr><td>歷史／考古／建築／藝術</td><td>9</td><td>9</td><td class="n">18</td></tr>
+        <tr><td>語言／心理／音樂</td><td>8</td><td>2</td><td class="n">10</td></tr>
+        <tr><td>動物／自然</td><td>7</td><td>2</td><td class="n">9</td></tr>
+        <tr><td>科技／太空／電影</td><td>4</td><td>3</td><td class="n">7</td></tr>
+        <tr><td>商業／工作</td><td>3</td><td>1</td><td class="n">4</td></tr>
+        <tr><td>教育／兒童／社會</td><td>3</td><td>1</td><td class="n">4</td></tr>
+        <tr><td>文化／文學／運動</td><td>2</td><td>2</td><td class="n">4</td></tr>
+        <tr><td>環境／材料</td><td>1</td><td>2</td><td class="n">3</td></tr>
+      </table></div>
+      <h4>重複出現的文章</h4>
+      <ol class="rank">
+        <li><span>科學與電影製作／CGI <span class="tag">IDP 10/26、11/14、11/26</span></span><span class="n">3</span></li>
+        <li><span>馬戲團 Circus <span class="tag">IDP 9/1、BC 11/4</span></span><span class="n">2</span></li>
+        <li><span>塑膠 <span class="tag">IDP 9/1、BC 11/14</span></span><span class="n">2</span></li>
+        <li><span>水母 Jellyfish <span class="tag">BC 11/14、IDP 11/23</span></span><span class="n">2</span></li>
+        <li><span>沉船（Bom Jesus／沉船對海洋生態） <span class="tag">BC 11/21、IDP 11/26</span></span><span class="n">2</span></li>
+        <li><span>Tasmanian tiger 袋狼 <span class="tag">IDP 10/27、11/14</span></span><span class="n">2</span></li>
+        <li><span>Voynich Manuscript <span class="tag">BC 10/28、11/25（高雄）</span></span><span class="n">2</span></li>
+        <li><span>達文西畫作 <span class="tag">BC 10/31、11/14</span></span><span class="n">2</span></li>
+      </ol>
+    </section>
+    <section class="card" style="--c:var(--l)">
+      <h3>🎧 聽力情境</h3>
+      <div class="scroll"><table>
+        <tr><th>情境</th><th>IDP</th><th>BC</th><th>合計</th></tr>
+        <tr><td>P1 報名課程／活動（游泳班、報班、課程資訊、活動安排、學校展覽）</td><td>2</td><td>3</td><td class="n">5</td></tr>
+        <tr><td>P1 求職／工作申請（求職、店員、lifeguard、園藝工作）</td><td>3</td><td>1</td><td class="n">4</td></tr>
+        <tr><td>P1 住宿／搬家／房屋（飯店、訂房、搬家、房屋修理）</td><td>3</td><td>1</td><td class="n">4</td></tr>
+        <tr><td>導覽／旅遊（動物園、春遊、海邊、小鎮、小島）</td><td>4</td><td>2</td><td class="n">6</td></tr>
+        <tr><td>其中有地圖題</td><td>3</td><td>1</td><td class="n">4</td></tr>
+        <tr><td>P3/P4 動物／生態（靈長類、非洲蛙、蜜蜂、雜草、貝殼、鯨魚）</td><td>6</td><td>1</td><td class="n">7</td></tr>
+        <tr><td>P3/P4 教育／學習（戲劇教學、遊戲化、學生報告）</td><td>3</td><td>0</td><td class="n">3</td></tr>
+        <tr><td>P3/P4 科技／創新（太空發明、創新研究、運動鞋演變）</td><td>1</td><td>2</td><td class="n">3</td></tr>
+        <tr><td>P4 心理學研究（含 laughter）</td><td>2</td><td>0</td><td class="n">2</td></tr>
+        <tr><td>能源（wave energy、produce energy）</td><td>1</td><td>1</td><td class="n">2</td></tr>
+      </table></div>
+      <p class="note" style="margin-top:8px">聽力文章幾乎沒有一模一樣的重複，重複的是情境類型。10/27 台中 IDP 的「非洲蛙」考生說是原題。</p>
+    </section>
+  </div>
+  <div class="card" style="--c:var(--hot);margin-top:16px">
+    <h3>考生提到的題型提醒</h3>
+    <ol class="rank" style="margin-top:8px">
+      <li><span>BC 11/14：聽讀一大題塞 2–3 種題型，答案分散在各段，不能順著掃</span><span class="n">BC</span></li>
+      <li><span>BC 11/21：很多題答案是 Not Given</span><span class="n">BC</span></li>
+      <li><span>BC 10/25：聽力填兩個字、閱讀填三個字</span><span class="n">BC</span></li>
+      <li><span>IDP 11/23：閱讀有流程圖填空，答案很分散，建議邊讀邊填</span><span class="n">IDP</span></li>
+      <li><span>IDP 9/1 失語症、10/27 非洲蛙：考生說是原題（劍雅／舊題）</span><span class="n">IDP</span></li>
+    </ol>
+  </div>
+
+</section>
+
+  <footer>考生回報靠記憶，細節可能不完整。另外兩則沒寫考場的回報（9/6 二手網站、10/28 有趣的討論＋Flowers）沒有算進次數。</footer>
+</div>
+
+<script>
+const BANK = [
+ ["p1","Work / Study","必考",22,"9/1 9/29 10/10 10/17 10/18 10/26×2 10/27 10/29×2 11/8 11/12 11/14 11/16×3 11/20 11/23×2 11/26×3"],
+ ["p1","Hometown","必考",0,""],
+ ["p1","Where you live","必考",5,"9/6 9/25 11/2 11/13 11/14"],
+ ["p1","Saying 'thank you'","人際",2,"9/29 10/17"],
+ ["p1","Meeting friends","人際",0,""],
+ ["p1","Old buildings","地點",3,"9/1 9/6 11/23"],
+ ["p1","Spare time","生活",2,"11/16×2"],
+ ["p1","Being busy","生活",2,"10/26 11/26"],
+ ["p1","List","生活",3,"11/2 11/8 11/16"],
+ ["p1","Staying up","生活",0,""],
+ ["p1","Different things you keep","生活",0,""],
+ ["p1","Sitting down","生活",0,""],
+ ["p1","Evenings","生活",0,""],
+ ["p1","Reading habits","生活",0,""],
+ ["p1","Sports","生活",0,""],
+ ["p1","Science lessons","教育",2,"10/29 11/26"],
+ ["p1","Cooking","飲食消費",0,""],
+ ["p1","Watches","飲食消費",1,"9/25"],
+ ["p1","Machine","科技",1,"10/29 台南"],
+ ["p1","Photograph","科技",0,""],
+ ["p1","Phone","科技",2,"9/29 10/26"],
+ ["p1","Computer","科技",0,""],
+ ["p1","Advertisements","科技",2,"11/14 11/20"],
+ ["p1","Flowers","自然",3,"9/21 10/17 10/26"],
+ ["p1","Memory","心理",3,"10/10 10/26 11/14"],
+ ["p1","Patience","心理",2,"11/2 11/8"],
+ ["p1","Praise","心理",2,"9/21 11/26"],
+ ["p1","Spending time by yourself","心理",0,""],
+ ["p1","Feeling bored","心理",0,""],
+ ["p1","Talents","心理",0,""],
+ ["p2","熊孩子","人物",0,""],
+ ["p2","有趣的老人","人物",0,""],
+ ["p2","聰明的人","人物",1,"11/26"],
+ ["p2","被勸說的時刻","人物",1,"11/26"],
+ ["p2","由不喜歡到喜歡的朋友","人物",0,""],
+ ["p2","朋友的爭論","人物",0,""],
+ ["p2","有趣的討論","人物",1,"9/21"],
+ ["p2","幫助小孩","人物",0,""],
+ ["p2","有趣的鄰居","人物",0,""],
+ ["p2","聊得來的朋友","人物",1,"9/1（相近：一個很好的朋友）"],
+ ["p2","別人詢問你意見","人物",0,""],
+ ["p2","想再去一次的城市","地點",2,"11/16×2"],
+ ["p2","安靜的地方","地點",1,"10/29 台南"],
+ ["p2","鄉村一隅","地點",0,""],
+ ["p2","交通擁堵的時刻","地點",0,""],
+ ["p2","宜居之地","地點",1,"11/23"],
+ ["p2","穿著不尋常的人","生活",3,"10/17 11/14 11/16"],
+ ["p2","想看的體育比賽","生活",1,"10/26"],
+ ["p2","想嘗試的戶外運動","生活",0,""],
+ ["p2","和他人一起計劃活動","生活",0,""],
+ ["p2","在公共場所遺失物品","生活",0,""],
+ ["p2","節省時間的改變","生活",0,""],
+ ["p2","忙碌的時刻","生活",0,""],
+ ["p2","近期改善生活的變動","生活",0,""],
+ ["p2","保持健康的方法","生活",3,"11/12 11/13 11/14"],
+ ["p2","經濟實惠的外出","生活",0,""],
+ ["p2","想參加的比賽","生活",0,""],
+ ["p2","教別人的技能","教育",1,"10/27 台中"],
+ ["p2","未來想一起工作的家人","教育",0,""],
+ ["p2","喜歡去的商店","飲食消費",2,"10/18 10/26"],
+ ["p2","有趣的健康文章","科技",0,""],
+ ["p2","二手網站","科技",1,"11/8"],
+ ["p2","令你發笑的電影","科技",2,"11/2 11/23"],
+ ["p2","著名產品的廣告","科技",1,"10/10"],
+ ["p2","改變世界的發明","科技",1,"11/26"],
+ ["p2","用手機做重要的事","科技",0,""],
+ ["p2","天空中有趣的事物","自然",0,""],
+ ["p2","看到動物的地方","自然",0,""],
+ ["p2","國內重要水域","自然",1,"11/20"],
+ ["p2","喜歡的歌手","文化",0,""],
+ ["p2","慶祝重要事件","文化",0,""],
+ ["p2","國內的名人","文化",0,""],
+ ["p2","喜歡的傳統物品","文化",1,"10/29"],
+ ["p2","美麗的物品","文化",0,""],
+ ["p2","有趣的傳統故事","文化",0,""],
+ ["p2","別人幫助下做的重要決定","心理",1,"9/29"],
+ ["p2","制定過的目標","心理",0,""],
+ ["p2","令你驚喜而又開心的事物","心理",0,""],
+ ["p2","被讚揚的時刻","心理",1,"9/6"],
+ ["p2","困難的決定","心理",0,""],
+ ["p2","幫助你集中注意力的事物","心理",1,"9/25"]
+];
+const tb=document.querySelector('#bank tbody');
+const max=5; // scale bars (Work/Study capped)
+function render(f){
+  const rows=BANK.filter(r=>f==='all'||(f==='hit'?r[3]>0:r[0]===f))
+    .sort((a,b)=>a[0]===b[0]?b[3]-a[3]:(a[0]<b[0]?-1:1));
+  tb.innerHTML=rows.map(r=>{
+    const w=Math.min(r[3],max)/max*100;
+    return `<tr class="${r[3]?'':'zero'}"><td>${r[0]==='p1'?'P1 · ':'P2 · '}${r[1]}</td><td>${r[2]}</td>`+
+      `<td class="cnt"><div class="barw"><div class="bar" style="width:${Math.max(w,2)}px;width:${w*0.9}%"></div><span class="n" style="--c:var(--s)">${r[3]}</span></div></td>`+
+      `<td class="d">${r[4]||'—'}</td></tr>`;
+  }).join('');
+}
+render('all');
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  render(b.dataset.f);
+}));
+const tabs=[...document.querySelectorAll('.tabs button')];
+function showTab(id){tabs.forEach(t=>{const on=t.id===id;t.setAttribute('aria-selected',on);document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});
+  try{localStorage.setItem('reportTab',id)}catch(e){}}
+tabs.forEach(t=>t.addEventListener('click',()=>showTab(t.id)));
+try{const v=localStorage.getItem('reportTab');if(v&&document.getElementById(v))showTab(v)}catch(e){}
+</script>
+</body>
+</html>

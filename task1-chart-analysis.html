@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task 1 圖表分析統計</title>
+<style>
+:root{
+  --bg:#f6f4ef;--card:#ffffff;--ink:#1f2328;--muted:#676c74;--line:#e2ded4;--chip:#eeebe3;
+  --accent:#2b62c9;--accent-bg:#e8effc;--ok:#16794a;--okbg:#e5f4eb;--bad:#bf3329;--badbg:#fbe9e7;
+  --warn:#a35f00;--warnbg:#fff2dc;
+  --s1:#2b62c9;--s2:#bf3329;--s3:#8a5cc2;--s4:#16794a;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181c;--card:#1f2228;--ink:#e7e9ec;--muted:#9aa1ab;--line:#33373f;--chip:#2a2e35;
+    --accent:#7aa5f5;--accent-bg:#1f2b44;--ok:#5cc98f;--okbg:#17301f;--bad:#f08a80;--badbg:#3a1d1b;
+    --warn:#f0b35c;--warnbg:#3a2a12;
+    --s1:#7aa5f5;--s2:#f08a80;--s3:#b99be6;--s4:#5cc98f;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16181c;--card:#1f2228;--ink:#e7e9ec;--muted:#9aa1ab;--line:#33373f;--chip:#2a2e35;
+  --accent:#7aa5f5;--accent-bg:#1f2b44;--ok:#5cc98f;--okbg:#17301f;--bad:#f08a80;--badbg:#3a1d1b;
+  --warn:#f0b35c;--warnbg:#3a2a12;
+  --s1:#7aa5f5;--s2:#f08a80;--s3:#b99be6;--s4:#5cc98f;
+}
+*{box-sizing:border-box}
+[id]{scroll-margin-top:110px}
+a{color:var(--accent)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px 80px}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.hrow{max-width:1000px;margin:0 auto;padding:10px 16px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:18px;margin:0}
+.sub{color:var(--muted);font-size:13px}
+nav.tabs{max-width:1000px;margin:0 auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto}
+nav.tabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px}
+nav.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.themebtn{margin-left:auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:4px 10px;cursor:pointer;font:inherit;font-size:13px}
+section.tab{display:none;padding-top:18px}
+section.tab.on{display:block}
+h2{font-size:20px;margin:22px 0 10px}
+h3{font-size:16px;margin:18px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:26px;line-height:1.2}
+.stat span{color:var(--muted);font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted);margin:6px 0 4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
+.rule .t{font-weight:700}
+.rule.do .t::before{content:"✓ ";color:var(--ok)}
+.rule.dont .t::before{content:"✗ ";color:var(--bad)}
+.rule .why{color:var(--muted);font-size:14px;margin-top:2px}
+.src{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.src span{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--chip);white-space:nowrap}
+.src span i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+.ev{font-size:13px;color:var(--muted);margin-top:6px;border-left:3px solid var(--line);padding-left:8px}
+.ev code{font-family:inherit;color:var(--ink)}
+.bar{height:10px;border-radius:5px;background:var(--chip);overflow:hidden;margin-top:6px}
+.bar div{height:100%;background:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--chip);font-weight:600}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.x{color:var(--bad)} .o{color:var(--ok)}
+.pair{display:grid;gap:4px;margin-top:6px;font-size:14px}
+.pair div{padding:6px 10px;border-radius:8px}
+.pair .x{background:var(--badbg)} .pair .o{background:var(--okbg)}
+.note{background:var(--warnbg);color:var(--ink);border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0}
+ol.steps li{margin:6px 0}
+.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--accent-bg);color:var(--accent);margin-left:6px}
+details.cat{margin:8px 0}
+details.cat summary{cursor:pointer;font-weight:700;padding:6px 0}
+table.el td.x{background:var(--badbg)} table.el td.o{background:var(--okbg)}
+table.el td:first-child{white-space:nowrap}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.tools input{flex:1 1 220px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+.tools button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:7px 12px;cursor:pointer;font:inherit;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <h1>Task 1 圖表分析：該寫 vs 不該寫</h1>
+    <span class="sub">資料來源：task1 題目 Nikki.docx</span>
+    <button class="themebtn" id="themeBtn">深色/淺色</button>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-t="sum" class="on">統計總覽</button>
+    <button data-t="ov">Overview</button>
+    <button data-t="body">Body 分組</button>
+    <button data-t="detail">細節：該寫/不該寫</button>
+    <button data-t="num">數字與比較</button>
+    <button data-t="type">依圖表類型</button>
+    <button data-t="me">我的選材錯誤</button>
+    <button data-t="err">常錯分類</button>
+    <button data-t="all">錯誤完整清單</button>
+    <button data-t="flow">寫前 60 秒</button>
+  </nav>
+</header>
+
+<div class="wrap">
+
+<!-- ========== 總覽 ========== -->
+<section class="tab on" id="sum">
+  <h2>這份檔案裡有什麼</h2>
+  <div class="grid">
+    <div class="stat"><b>25</b><span>你自己寫的題目（部分有 2–3 版）</span></div>
+    <div class="stat"><b>8</b><span>老師紅字詳細檢討（第一～八篇）</span></div>
+    <div class="stat"><b>8</b><span>有 AI 評分回饋的作文（6.0～7.0）</span></div>
+    <div class="stat"><b>19</b><span>抄寫範文（第 1～19 篇，Simon 風格）</span></div>
+    <div class="stat"><b>9+9</b><span>AI 高分版 + 老師改寫版</span></div>
+  </div>
+  <div class="note">這頁只統計「<b>選什麼寫、怎麼分組、怎麼比較</b>」（Task Achievement）。文法和用字（the figure 不接 saw、that/those 這類）已經在你檔案的「147 條錯誤清單」裡，這裡不重複。檔案前半段筆記裡的 19 篇範文跟「第 1～19 篇」是同一批，只算一次。</div>
+
+  <h2>證據最多的 10 條規則</h2>
+  <div class="legend">
+    <span><i style="background:var(--s1)"></i>範文</span>
+    <span><i style="background:var(--s2)"></i>老師訂正</span>
+    <span><i style="background:var(--s3)"></i>AI 評分回饋</span>
+    <span><i style="background:var(--s4)"></i>你的筆記</span>
+  </div>
+  <div class="tw"><table>
+    <tr><th>#</th><th>規則</th><th>證據</th><th>穩定度</th></tr>
+    <tr><td>1</td><td>Overview <b>不放數字</b></td><td>範文 18/18、筆記 2</td><td>沒有例外</td></tr>
+    <tr><td>2</td><td>有時間軸的圖：<b>不逐年寫</b>，只寫起點、終點、峰值或轉折</td><td>範文 9/9、筆記 3</td><td>沒有例外</td></tr>
+    <tr><td>3</td><td>Overview ＝ <b>主要趨勢 + 最突出的一個</b>（最高、最低、變化最大）</td><td>範文 13/18、筆記 11、AI 3</td><td>非常穩</td></tr>
+    <tr><td>4</td><td><b>相似的項目合併</b>寫，不要一項一段</td><td>範文 12/19、筆記 7、老師 2、AI 1</td><td>非常穩</td></tr>
+    <tr><td>5</td><td><b>不寫原因、不推測</b>目的</td><td>範文 17/19 沒寫原因、老師 1、筆記 1</td><td>穩（例外只用 could be explained）</td></tr>
+    <tr><td>6</td><td>句型用 <b>Data A + 比較 + Data B</b>，不要只羅列數字</td><td>範文 16/19 用對比詞、AI 5、筆記 3</td><td>穩</td></tr>
+    <tr><td>7</td><td><b>起點 + 終點</b>的數字都要寫</td><td>範文 9/9、筆記 2、老師 1</td><td>穩</td></tr>
+    <tr><td>8</td><td><b>超越、交叉、排名改變</b>一定要寫</td><td>老師 + AI + 筆記共 6、範文 4</td><td>穩</td></tr>
+    <tr><td>9</td><td><b>數字一定要對圖</b>（讀錯直接扣 TA）</td><td>你有 5 篇讀錯、AI 1、老師 2</td><td>你最大的扣分點</td></tr>
+    <tr><td>10</td><td>表格、柱狀、圓餅<b>只寫約一半的數字</b>，挑最高、最低、反差</td><td>範文 5、筆記 1</td><td>穩</td></tr>
+  </table></div>
+</section>
+
+<!-- ========== Overview ========== -->
+<section class="tab" id="ov">
+  <h2>Overview：寫什麼、不寫什麼</h2>
+  <div class="note">範文的共通公式：<b>2 句、0 個數字</b>。第 1 句講整體趨勢或共通模式，第 2 句講最突出的一個。</div>
+
+  <div class="rule do"><div class="t">講主要趨勢 + 最突出的項目（最高、最低、變化最大）</div>
+    <div class="why">筆記原話：Overview 的標配就是這兩樣：整體趨勢 + 最突出的一個。零數字。</div>
+    <div class="src"><span><i style="background:var(--s1)"></i>範文 13/18</span><span><i style="background:var(--s4)"></i>筆記 11</span><span><i style="background:var(--s3)"></i>AI 3</span></div>
+    <div class="bar"><div style="width:72%"></div></div>
+    <div class="ev">範文 2：<code>Both immigration and emigration rates rose… Net migration peaked in 2004 and 2007.</code></div>
+  </div>
+
+  <div class="rule dont"><div class="t">Overview 放具體數值</div>
+    <div class="why">可以放年份（peaked in 2004），不放數值。</div>
+    <div class="src"><span><i style="background:var(--s1)"></i>範文 18/18 都沒放</span><span><i style="background:var(--s4)"></i>筆記 2</span></div>
+    <div class="bar"><div style="width:100%"></div></div>
+  </div>
+
+  <div class="rule do"><div class="t">講「整段期間或期末」的特徵，不只講開頭</div>
+    <div class="why">AI 評語：The overview does not identify the most important end-of-period features.（亞洲都市化）</div>
+    <div class="src"><span><i style="background:var(--s3)"></i>AI 1</span><span><i style="background:var(--s2)"></i>老師 1</span></div>
+    <div class="pair"><div class="x">✗ coats was by far the most common garment over the period shown（將近一半時間是 suits 最高）</div><div class="o">✓ …the most made garment by the end of the period</div></div>
+  </div>
+
+  <div class="rule do"><div class="t">「最高」要確認是不是整段期間都最高，不是就加時間限定</div>
+    <div class="pair"><div class="x">✗ the figure for Japan was the lowest among these three nations（1999 年日本其實最高）</div><div class="o">✓ …the lowest among these three nations in that year</div></div>
+  </div>
+
+  <div class="rule dont"><div class="t">空泛的 Overview（there are some differences / noticeable difference）</div>
+    <div class="why">AI 評語（招募流程）：This tells the examiner almost nothing. 要直接說出差異是什麼。</div>
+    <div class="src"><span><i style="background:var(--s3)"></i>AI 2</span></div>
+  </div>
+
+  <div class="rule do"><div class="t">多張圖：每張圖各找一個主要特徵，一句話涵蓋</div>
+    <div class="src"><span><i style="background:var(--s1)"></i>範文 4/4</span><span><i style="background:var(--s4)"></i>筆記 3</span></div>
+  </div>
+
+  <div class="rule do"><div class="t">表格、圓餅、流程、地圖：先講共通模式，再講差異</div>
+    <div class="why">例：the largest proportion of consumer spending in each country went on food…（範文 14）</div>
+    <div class="src"><span><i style="background:var(--s1)"></i>範文 5</span><span><i style="background:var(--s4)"></i>筆記 3</span><span><i style="background:var(--s3)"></i>AI 1</span></div>
+  </div>
+
+  <div class="rule do"><div class="t">沒有時間軸的比較，不能說上升或下降</div>
+    <div class="pair"><div class="x">✗ playing computer games represented a significant decline as children grew older</div><div class="o">✓ playing computer games became less common as children grew older</div></div>
+    <div class="src"><span><i style="background:var(--s2)"></i>老師 2</span></div>
+  </div>
+</section>
+
+<!-- ========== Body ========== -->
+<section class="tab" id="body">
+  <h2>Body 段落怎麼分組</h2>
+  <div class="note">範文 17/18 都是 <b>兩個 Body，各 2–4 個重點</b>。分組方式有四種，看圖選一種。</div>
+  <div class="tw"><table>
+    <tr><th>分法</th><th>什麼時候用</th><th>範文篇數</th><th>例子</th></tr>
+    <tr><td><b>相似項目合併</b></td><td>幾個項目趨勢相同或數字接近</td><td>12</td><td>範文 9：英、德（極端）/ 法、義（中間）</td></tr>
+    <tr><td><b>按時間轉折切</b></td><td>Line、有兩個時期、地圖今昔</td><td>5</td><td>範文 10：1990–95 下跌 / 1996–2002 上漲</td></tr>
+    <tr><td><b>一張圖一段</b></td><td>兩張不同的圖</td><td>2</td><td>範文 4、7</td></tr>
+    <tr><td><b>相同 / 相異</b></td><td>表格多項目、男女比較</td><td>含在合併內</td><td>範文 13：睡眠、休閒相似 / 工作、家務差異大</td></tr>
+  </table></div>
+
+  <div class="rule do"><div class="t">趨勢相似的項目直接說 followed a similar trend</div>
+    <div class="why">老師留言：「直接說明 Computer 有相似的趨勢」、「兩個比較少的一起說」</div>
+    <div class="pair"><div class="o">✓ Computers followed a similar trend, with a rise from around 40% to just above 70%.</div><div class="o">✓ …approximately 20% higher than that of the other two age groups, each at around 62%.</div></div>
+    <div class="src"><span><i style="background:var(--s1)"></i>範文 12</span><span><i style="background:var(--s4)"></i>筆記 7</span><span><i style="background:var(--s2)"></i>老師 2</span><span><i style="background:var(--s3)"></i>AI 1</span></div>
+  </div>
+
+  <div class="rule do"><div class="t">流程圖：找「性質改變」的點切兩段</div>
+    <div class="why">筆記：磚塊的前半是濕的、還沒定型，後半是熱處理。以「進窯」為分界。</div>
+    <div class="src"><span><i style="background:var(--s1)"></i>範文 2</span><span><i style="background:var(--s4)"></i>筆記 5</span></div>
+  </div>
+
+  <div class="rule dont"><div class="t">每個項目各寫一段，或依圖的排列順序一行一行念</div>
+    <div class="why">筆記（範文 9）：按極端/中間分，減少流水帳。</div>
+  </div>
+
+  <div class="rule do"><div class="t">段落短沒關係</div>
+    <div class="why">筆記（範文 1）：段落比較短沒關係。重點是選對，不是寫滿。</div>
+  </div>
+</section>
+
+<!-- ========== 細節 ========== -->
+<section class="tab" id="detail">
+  <h2>該寫的細節</h2>
+  <div class="tw"><table>
+    <tr><th>該寫</th><th>範文</th><th>其他來源</th></tr>
+    <tr><td class="o">起點 + 終點數字</td><td>9/9 有時間軸的篇</td><td>筆記 2、老師 1（寫 to 80%，不要寫 by 20%）</td></tr>
+    <tr><td class="o">最高、最低項目</td><td>11</td><td>—</td></tr>
+    <tr><td class="o">例外、反差（跟主要趨勢相反）</td><td>7</td><td>老師 1：DVD 上升前有一個下降</td></tr>
+    <tr><td class="o">超越、交叉、排名改變（overtook）</td><td>4</td><td>老師 + AI + 筆記 6。AI：You notice the change in ranking. That is good Task Achievement.</td></tr>
+    <tr><td class="o">峰值（只寫最明顯的）</td><td>4</td><td>筆記：Net migration 只說兩個明顯的 peak</td></tr>
+    <tr><td class="o">兩個指標之間的反差（規模 vs 使用量）</td><td>3</td><td>範文 11：While only third in terms of size, the Tokyo system is easily the most used</td></tr>
+    <tr><td class="o">地圖：沒有改變的東西也要寫，並加時間</td><td>—</td><td>老師、筆記 4</td></tr>
+  </table></div>
+
+  <h2>不該寫的細節</h2>
+  <div class="tw"><table>
+    <tr><th>不該寫</th><th>證據</th></tr>
+    <tr><td class="x">中間年份逐年描述、每個小波動</td><td>範文 9/9 都沒寫（波動只用 fluctuated 帶過）</td></tr>
+    <tr><td class="x">表格、柱狀圖的每一格</td><td>範文 9：24 根柱子約 3/4 沒寫。範文 11：18 格寫一半</td></tr>
+    <tr><td class="x">原因、目的、推測</td><td>範文 17/19 沒寫。老師刪掉地圖的 to isolate。沙丘篇自己發明的 regulation 被刪</td></tr>
+    <tr><td class="x">突兀句、沒有重點的句子</td><td>老師標 4 處：as people spent their holiday in New Zealand（突兀句）、Hawaiian Airlines at 100,000（過於突兀）、「此句無重點」、with the lowest figure among the others（已經講完）</td></tr>
+    <tr><td class="x">背景已知的資訊（地點、圖名）</td><td>老師：(in New Zealand) 可以不用加。Looking at the pie chart illustrating the sorts of… 過於複雜</td></tr>
+    <tr><td class="x">Pie 的 Other 類別</td><td>筆記：「Other」類別不重要</td></tr>
+    <tr><td class="x">地圖、方案題替讀者下結論</td><td>範文 19：不替方案選最佳地點</td></tr>
+    <tr><td class="x">自己改題目的分類</td><td>筆記 3：保留題目原分類，不任意更換分組</td></tr>
+  </table></div>
+</section>
+
+<!-- ========== 數字 ========== -->
+<section class="tab" id="num">
+  <h2>數字要放幾個、怎麼放</h2>
+  <div class="grid">
+    <div class="stat"><b>6–12</b><span>範文每篇引用的數字數</span></div>
+    <div class="stat"><b>~50%</b><span>表格、柱狀圖範文引用的格子比例</span></div>
+    <div class="stat"><b>8/19</b><span>範文用倍數或差值取代第二個數字</span></div>
+  </div>
+
+  <div class="rule do"><div class="t">每個數字都要帶年份或時間點</div>
+    <div class="why">你的筆記：記得加年份！ 老師：地圖的不變項也要補年份。</div>
+  </div>
+  <div class="rule do"><div class="t">用一句帶多個數字</div>
+    <div class="pair">
+      <div class="o">✓ from 1 million and 0.8 million in 1999 to 1.6 million and 1.5 million in 2009（老師）</div>
+      <div class="o">✓ The growth rates of the other airlines ranged from 100% to 150%: …（老師）</div>
+      <div class="o">✓ the remaining three reasons represented similar proportions: personal interest at 14%, …（老師打 👏）</div>
+    </div>
+  </div>
+  <div class="rule do"><div class="t">先算好再寫：差值、倍數、總數</div>
+    <div class="why">筆記（範文 13）：作者算出差距寫成 79 minutes。範文 6：This is 10% higher than… and 20% more than…</div>
+  </div>
+  <div class="rule dont"><div class="t">倍數算錯</div>
+    <div class="pair"><div class="x">✗ over ten times higher than JetBlue（500,700 ÷ 86,000 ≈ 5.8）</div><div class="o">✓ over five times that of JetBlue Airways</div></div>
+  </div>
+
+  <h2>比較怎麼寫</h2>
+  <div class="rule do"><div class="t">Data A + comparison + Data B</div>
+    <div class="why">AI 評語出現 5 次。範文 16/19 用 By contrast / While / whereas / However 連接。</div>
+    <div class="pair"><div class="o">✓ …whereas only 12% of parents living with a partner…（範文 12）</div></div>
+  </div>
+  <div class="rule do"><div class="t">先同後異</div>
+    <div class="why">筆記：先講相同點 → However, while… 講互有勝負。範文 7 篇用這個順序。</div>
+  </div>
+  <div class="rule do"><div class="t">看清楚比較基準</div>
+    <div class="why">筆記（範文 10 房價）：兩根柱子都是跟 1989 比，不是互相比。</div>
+  </div>
+</section>
+
+<!-- ========== 依類型 ========== -->
+<section class="tab" id="type">
+  <h2>依圖表類型</h2>
+  <div class="tw"><table>
+    <tr><th>類型</th><th>Overview</th><th>Body 分法</th><th>該寫</th><th>不該寫</th></tr>
+    <tr><td><b>Line</b><br><span class="sub">範文 1–3</span></td><td>整體趨勢 + 成長最快或差最多的</td><td>按時間，或「起點 / 變化」</td><td>每條線至少一點：first year、last year、special year（peak）</td><td>中間年份、小波動</td></tr>
+    <tr><td><b>Bar</b><br><span class="sub">範文 7–10</span></td><td>最高的國家 + 最高的項目（橫看、縱看各一）</td><td>極端 / 中間，或按時間段</td><td>最高、最低、反差；基準年要說清楚</td><td>每一根柱子</td></tr>
+    <tr><td><b>Pie</b><br><span class="sub">範文 5–6</span></td><td>總量變化 + 結構差異</td><td>把類別分兩組，各一段</td><td>每個類別都提到；跨國、跨年放在一起比</td><td>分國家或分年份各寫一遍；Other</td></tr>
+    <tr><td><b>Table</b><br><span class="sub">範文 11–14</span></td><td>共通規律（各國都…）+ 最極端</td><td>按群組，或最高 / 最低</td><td>不同指標的排名反差；基準行（all households）</td><td>一列一列念；約一半的格子</td></tr>
+    <tr><td><b>Mixed</b><br><span class="sub">範文 4</span></td><td>每張圖各一個特徵</td><td>一張圖一段（Looking at the… / According to the…）</td><td>每張圖的關鍵數字</td><td>兩張圖之間編因果</td></tr>
+    <tr><td><b>Process</b><br><span class="sub">範文 15–16</span></td><td>幾個階段 + 怎麼開始、怎麼結束</td><td>以「性質改變」的點切兩段</td><td>每個步驟都要提到；分岔先說 in two ways</td><td>誰做的（用被動）；圖上沒有的機制</td></tr>
+    <tr><td><b>Map</b><br><span class="sub">範文 17–19</span></td><td>整體變化 + 沒變的東西</td><td>按時間，或按區域 / 面向</td><td>改變、沒改變、取代（A was replaced by B）</td><td>目的、原因；替方案下結論</td></tr>
+  </table></div>
+</section>
+
+<!-- ========== 我的錯誤 ========== -->
+<section class="tab" id="me">
+  <h2>你在「選材」上最常犯的錯</h2>
+  <div class="sub">只算內容和分析的問題，不算文法。資料來自你 25 篇作文的紅字、AI 評語和第一～八篇檢討。</div>
+
+  <div class="rule dont"><div class="t">1. 數字讀錯、張冠李戴 <span class="pill">5 篇</span></div>
+    <div class="bar"><div style="width:100%;background:var(--bad)"></div></div>
+    <div class="why">AI：if you report a major feature incorrectly, Task Achievement is directly affected.</div>
+    <div class="ev">服裝工廠 coat 跟 dress 搞混 ・ 紐西蘭家庭 16% 應為 13% ・ 航空「ten times」實際約 5.8 倍 ・ 紐西蘭遊客 1990 應為 1999、8,000,000 應為 800,000 ・ 最喜歡科目 Drawing 跟 Literature 對調</div>
+  </div>
+
+  <div class="rule dont"><div class="t">2. Overview 不準、太空泛或只講開頭 <span class="pill">5 篇</span></div>
+    <div class="bar"><div style="width:100%;background:var(--bad)"></div></div>
+    <div class="ev">亞洲都市化（沒有期末特徵）・ 招募流程（tells the examiner almost nothing）・ 服裝工廠（over the period shown 不準）・ 沙丘 ・ 最喜歡科目（noticeable difference）</div>
+  </div>
+
+  <div class="rule dont"><div class="t">3. 只羅列，沒有比較，或比較的方式不對 <span class="pill">5 處</span></div>
+    <div class="bar"><div style="width:100%;background:var(--bad)"></div></div>
+    <div class="ev">AI 3 篇指出缺少直接比較（紐西蘭家庭、最喜歡科目、睡眠調查）・ 老師 2 處：不同年齡層比較卻用了升降詞</div>
+  </div>
+
+  <div class="rule dont"><div class="t">4. 少了年份、時間點或實際數字 <span class="pill">4 篇</span></div>
+    <div class="bar"><div style="width:80%;background:var(--bad)"></div></div>
+    <div class="ev">回收（記得加年份！）・ 睡眠調查（要寫實際的數字，多少到多少）・ 紐西蘭遊客 ・ 旅遊景點地圖</div>
+  </div>
+
+  <div class="rule dont"><div class="t">5. 突兀、沒有重點或重複的句子 <span class="pill">4 處</span></div>
+    <div class="bar"><div style="width:80%;background:var(--bad)"></div></div>
+    <div class="ev">as people spent their holiday in New Zealand ・ and Hawaiian Airlines at 100,000 ・ 溝通訓練「此句無重點」・ with the lowest figure among the others</div>
+  </div>
+
+  <div class="rule dont"><div class="t">6. 自己加原因或機制 <span class="pill">2 處</span></div>
+    <div class="bar"><div style="width:40%;background:var(--bad)"></div></div>
+    <div class="ev">地圖 guardrail… to isolate the popular tourist area ・ 沙丘 does not align with the regulation</div>
+  </div>
+
+  <h3>你已經做對的</h3>
+  <div class="rule do"><div class="t">抓到排名改變、超越</div><div class="why">AI：You notice the change in ranking. That is good Task Achievement.</div></div>
+  <div class="rule do"><div class="t">四段結構穩定</div><div class="why">AI 3 次肯定：follows the right four-paragraph structure</div></div>
+  <div class="rule do"><div class="t">相似項目壓縮成模式</div><div class="why">AI（電力 7.0 那篇）：compressed all five categories into two meaningful patterns rather than repeating numbers</div></div>
+</section>
+
+<!-- ========== 常錯分類 ========== -->
+<section class="tab" id="err">
+  <h2>我常錯的：6 大類</h2>
+  <div class="sub">來源是第一～八篇的 147 條訂正。原本的 14 小類照「寫的時候出了什麼事」併成 6 大類，總數仍是 147。篇號：① 家電 ② 服裝工廠 ③ 溝通訓練 ④ 日本兒童 ⑤ 航空 ⑥ 紐西蘭遊客 ⑦ 地圖 ⑧ 沙丘</div>
+
+  <div class="tw" style="margin-top:12px"><table>
+    <tr><th>大類</th><th>條數</th><th>包含的原分類</th><th style="width:30%">比例</th></tr>
+    <tr><td><a href="#g1">A. 句子怎麼接</a></td><td><b>43</b></td><td>句子破碎 14、冗字 16、漏字 13</td><td><div class="bar"><div style="width:100%"></div></div></td></tr>
+    <tr><td><a href="#g2">B. 小字與文法細節</a></td><td><b>33</b></td><td>細節疏失 17、可數/不可數 8、時態語態 8</td><td><div class="bar"><div style="width:77%"></div></div></td></tr>
+    <tr><td><a href="#g3">C. 主詞、動詞、搭配</a></td><td><b>30</b></td><td>主詞動詞搭配 9、代名詞指涉 10、搭配/隱喻 11</td><td><div class="bar"><div style="width:70%"></div></div></td></tr>
+    <tr><td><a href="#g4">D. 數字、比較、介系詞</a></td><td><b>17</b></td><td>介系詞 9、倍數比較 5、年齡句型 3</td><td><div class="bar"><div style="width:40%"></div></div></td></tr>
+    <tr><td><a href="#g5">E. 看圖與選材</a></td><td><b>13</b></td><td>精準度不足 / 與圖不符 13</td><td><div class="bar"><div style="width:30%"></div></div></td></tr>
+    <tr><td><a href="#g6">F. 換字與重複</a></td><td><b>11</b></td><td>詞彙重複 11</td><td><div class="bar"><div style="width:26%"></div></div></td></tr>
+  </table></div>
+  <div class="note">A + B 共 76 條，超過一半。根本原因是老師說的那句：<b>句子太長</b>。句子寫短，A 類大部分會消失，B 類的小字也比較好檢查。E 類條數不多，但扣的是 Task Achievement，最傷分數。</div>
+
+  <h3 id="g1">A. 句子怎麼接（43）</h3>
+  <div class="rule dont"><div class="t">兩個主詞硬塞進一句，結果句子破碎（14）</div>
+    <div class="pair">
+      <div class="x">✗ children who watched TV saw the same percentages of the aged from 9 to 11 years old, and the aged from 12 to 16, each at 80%</div>
+      <div class="o">✓ The percentages of children aged 9–11 and 12–16 who watched TV each stood at 80%.</div>
+      <div class="x">✗ …in 1995 and 2005 and the rate grew over a decade</div>
+      <div class="o">✓ …in 1995 and 2005, along with the growth rate over the decade</div>
+    </div>
+    <div class="why">怎麼避免：一句只講一個主詞的事；延伸資訊用 along with，不用 and；with 只在前後有關係時用。</div>
+  </div>
+  <div class="rule dont"><div class="t">寫了多餘的字或整句（16）</div>
+    <div class="pair">
+      <div class="x">✗ Looking at the pie chart illustrating the sorts of communication training, …</div>
+      <div class="o">✓ 直接刪掉，從數字開始寫</div>
+      <div class="x">✗ the seven most popular ranking airlines ・ the process of how sand dunes are formed ・ was located in the same place and was not moved</div>
+      <div class="o">✓ the seven most popular airlines ・ how sand dunes are formed ・ remained in the same place</div>
+    </div>
+    <div class="why">怎麼避免：寫完每句問「拿掉這幾個字意思有變嗎？」沒變就刪。</div>
+  </div>
+  <div class="rule dont"><div class="t">漏了小但必要的字（13）</div>
+    <div class="pair">
+      <div class="x">✗ were the same, at 22% ・ at the beginning ・ each of the items saw a rise ・ employees attended…</div>
+      <div class="o">✓ were equivalent, <b>each</b> at 22% ・ at the beginning <b>of the period</b> ・ an <b>overall</b> rise ・ <b>the majority of</b> employees…</div>
+    </div>
+    <div class="why">怎麼避免：背這 4 個固定搭配：兩項同數字加 each、at the beginning of the period、overall rise、the majority of。</div>
+  </div>
+
+  <h3 id="g2">B. 小字與文法細節（33）</h3>
+  <div class="rule dont"><div class="t">拼寫、冠詞、語序、標點、專有名詞（17）</div>
+    <div class="pair">
+      <div class="x">✗ gradually increasing ・ one tenth ・ over a decade ・ Delta Airlines ・ re presenting</div>
+      <div class="o">✓ increasing gradually ・ one-tenth ・ over the decade ・ Delta Air Lines ・ representing</div>
+    </div>
+    <div class="why">怎麼避免：副詞放動詞後面；分數當形容詞加連字號；特定的十年用 the；專有名詞照抄。</div>
+  </div>
+  <div class="rule dont"><div class="t">可數 / 不可數、單複數（8）</div>
+    <div class="pair">
+      <div class="x">✗ well over those of dresses ・ Coat productions ・ those training ・ The DVD player</div>
+      <div class="o">✓ well over that of dresses ・ Coat production ・ this training ・ DVD players</div>
+    </div>
+    <div class="why">怎麼避免：production、training、consumption 不可數，用 that、不加 s；泛指的產品用複數。</div>
+  </div>
+  <div class="rule dont"><div class="t">時態與語態（8）</div>
+    <div class="pair">
+      <div class="x">✗ children choose to watch TV（2018）・ With United Airlines choosing by 300,000 people ・ As the river is still…</div>
+      <div class="o">✓ children watched TV ・ With United Airlines chosen by… ・ the river remained unchanged</div>
+    </div>
+    <div class="why">怎麼避免：過去的年份用過去式；物「被」選、「被」加用被動；流程圖用現在式被動。</div>
+  </div>
+
+  <h3 id="g3">C. 主詞、動詞、搭配（30）⭐最該背</h3>
+  <div class="rule dont"><div class="t">主詞配錯動詞（9）</div>
+    <div class="pair">
+      <div class="x">✗ the figure … seeing a significant rise ・ the numbers of tourists showed a significant increase ・ the growth rate … saw a far lower rise</div>
+      <div class="o">✓ the figure … rose dramatically ・ the numbers of tourists rose significantly ・ the growth rate … was far lower</div>
+      <div class="x">✗ the growth rate stood at a dramatic increase ・ Japanese tourists had the highest number</div>
+      <div class="o">✓ the growth rate saw a dramatic increase ・ the figure for Japanese tourists was the highest</div>
+    </div>
+    <div class="why">怎麼避免：the figure / the number of / rate 不接 saw、showed、experienced；stood at 只接數值；人不會「有」一個數字。</div>
+  </div>
+  <div class="rule dont"><div class="t">it / they / which / that of 指不清楚（10）</div>
+    <div class="pair">
+      <div class="x">✗ …, which reached approximately half of the amount ・ it was more than double… ・ they started to decline…, then they rebounded</div>
+      <div class="o">✓ and this reason accounted for almost half of the total ・ its figure was more than double… ・ it declined…, and its figure rebounded</div>
+    </div>
+    <div class="why">怎麼避免：寫 it / which 前先說得出「指的是誰」；說不出來就重寫名詞。不要用 , then 接句子。</div>
+  </div>
+  <div class="rule dont"><div class="t">搭配、隱喻、圖表邏輯（11）</div>
+    <div class="pair">
+      <div class="x">✗ computers climbed ・ playing computer games represented a significant decline（不同年齡層）・ passengers for JetBlue</div>
+      <div class="o">✓ computers followed a similar trend ・ became less common as children grew older ・ passengers flying with JetBlue</div>
+    </div>
+    <div class="why">怎麼避免：不要隱喻；沒有時間軸不用升降詞；不確定的搭配就用最簡單的動詞。</div>
+  </div>
+
+  <h3 id="g4">D. 數字、比較、介系詞（17）</h3>
+  <div class="rule dont"><div class="t">介系詞（9）</div>
+    <div class="pair">
+      <div class="x">✗ experiencing a peak at 23 million ・ the proportion in… ・ in the beginning ・ the highest proportion of all other activities</div>
+      <div class="o">✓ reaching a peak of 23 million ・ the proportion of… ・ at the beginning ・ the highest proportion among all activities</div>
+    </div>
+    <div class="why">怎麼避免：peak of、proportion of、at the beginning、among 群體。變化量用 by，終點用 to，靜態值用 at；不確定就改用動詞（rose by only 33%）。</div>
+  </div>
+  <div class="rule dont"><div class="t">倍數、分數、比較級（5）</div>
+    <div class="pair">
+      <div class="x">✗ over ten times higher than ・ half of the amount ・ The less common activity（三組）</div>
+      <div class="o">✓ over ten times that of / as high as ・ half the amount ・ The least common activity</div>
+    </div>
+  </div>
+  <div class="rule dont"><div class="t">年齡句型（3）</div>
+    <div class="pair">
+      <div class="x">✗ the aged from 12 to 16 ・ the aged group between 12 and 16</div>
+      <div class="o">✓ children aged 12–16 ・ the 12–16 age group</div>
+    </div>
+  </div>
+
+  <h3 id="g5">E. 看圖與選材（13）</h3>
+  <div class="rule dont"><div class="t">與圖不符、數字錯、不精準</div>
+    <div class="pair">
+      <div class="x">✗ Coat productions … from 10 million to 15 million（其實是 dress）・ 8,000,000（應為 800,000）・ 1990（應為 1999）・ north-west / north（應為 northeast / south）</div>
+      <div class="x">✗ the most common garment over the period shown（近一半時間 suits 最高）・ a noticeable percentage（高？低？）・ gradually increasing by 20%</div>
+      <div class="o">✓ the most made garment by the end of the period ・ a high percentage ・ grew from 60% to 80%</div>
+    </div>
+    <div class="why">怎麼避免：寫完每個數字、年份、方位都回頭對圖一次；「最高」先確認整段期間都成立；給終點值，不只給變化量。詳細看「我的選材錯誤」分頁。</div>
+  </div>
+
+  <h3 id="g6">F. 換字與重複（11）</h3>
+  <div class="rule dont"><div class="t">同一篇重複同一個字或句型</div>
+    <div class="pair">
+      <div class="x">✗ was the most popular option（同篇第 3 次）・ from…to… from 1995 to 1999（同句兩次）・ the same（第三、六篇都犯）</div>
+      <div class="o">✓ Nearly 40% of employees chose… ・ …over the four years ・ equivalent, each at…</div>
+    </div>
+    <div class="why">怎麼避免：形容詞（popular、the same）同篇只用一次；同一句不重複 from…to…。但專有名詞、技術名詞重複是可以的，不要硬換。</div>
+  </div>
+</section>
+
+<!-- ========== 完整清單 ========== -->
+<section class="tab" id="all">
+  <h2>錯誤完整清單（147 條）</h2>
+  <div class="sub">按 6 大類排，每類底下是原本的小分類。篇號：① 家電 ② 服裝工廠 ③ 溝通訓練 ④ 日本兒童 ⑤ 航空 ⑥ 紐西蘭遊客 ⑦ 地圖 ⑧ 沙丘 ＊ 通則</div>
+  <div class="tools"><input id="q" type="search" placeholder="搜尋：saw、each、that of、peak…"><button id="tog" type="button">全部收合</button><span id="cnt" class="sub"></span></div>
+<h3>C. 主詞、動詞、搭配（30）</h3>
+<details class="cat" open><summary>主詞與動詞搭配錯誤 ⭐<span class="pill">9</span></summary><div class="tw"><table class="el"><tr><th>篇</th><th>✗ 我寫的</th><th>✓ 應該寫</th><th>為什麼</th></tr>
+<tr><td>①</td><td class="x">the figure … seeing a significant rise</td><td class="o">the figure … and it rose dramatically</td><td>⭐the figure 不可接 saw / experienced / showed</td></tr>
+<tr><td>②</td><td class="x">the number of coats produced … was the least popular item</td><td class="o">the number of coats produced … was the lowest among the three items</td><td>主詞是「數量」，數量不能 popular</td></tr>
+<tr><td>③</td><td class="x">reached approximately half of the amount at 46%</td><td class="o">accounted for almost half of the total (46%)</td><td>reach the amount 用法錯</td></tr>
+<tr><td>④</td><td class="x">children who watched TV saw the same percentages</td><td class="o">The percentages … each stood at 80%</td><td>沒有升降時不用 saw</td></tr>
+<tr><td>⑤</td><td class="x">the growth rate … stood at a dramatic increase</td><td class="o">the growth rate … saw a dramatic increase</td><td>⭐stood at 不接變化量</td></tr>
+<tr><td>⑤</td><td class="x">the growth rate for United Airlines saw a far lower rise at 33%</td><td class="o">the growth rate for United Airlines was far lower, at 33%</td><td>⭐rate 不可加 saw</td></tr>
+<tr><td>⑤</td><td class="x">more than double the numbers of American Airlines</td><td class="o">more than double the figures for American Airlines</td><td>the number of 不能這樣比較</td></tr>
+<tr><td>⑥</td><td class="x">the numbers of tourists … showed a significant increase</td><td class="o">… rose significantly</td><td>⭐the number of 後不可接 showed / experienced / saw</td></tr>
+<tr><td>⑥</td><td class="x">Japanese tourists had the highest number</td><td class="o">the figure for Japanese tourists was the highest</td><td>⭐老師：遊客不會有最高數字。人不會「擁有一個數字」</td></tr>
+</table></div></details>
+<details class="cat" open><summary>代名詞與指涉不明<span class="pill">10</span></summary><div class="tw"><table class="el"><tr><th>篇</th><th>✗ 我寫的</th><th>✓ 應該寫</th><th>為什麼</th></tr>
+<tr><td>①</td><td class="x">With a similar rise to washing machines</td><td class="o">With a similar rise to that of washing machines</td><td>漏 that of（比較的是比例，不是機器）</td></tr>
+<tr><td>①</td><td class="x">The DVD player … it dropped to 15%</td><td class="o">DVD players … they dropped to 15%</td><td>跟著複數改</td></tr>
+<tr><td>②</td><td class="x">Subsequently, they surpassed the production of suits</td><td class="o">Subsequently, it surpassed the production of suits</td><td>指 coat production（不可數）</td></tr>
+<tr><td>②</td><td class="x">they started to decline until 2005, then they rebounded</td><td class="o">it declined until 2005, and its figure rebounded</td><td>代名詞錯 ＋ 不要用 then</td></tr>
+<tr><td>③</td><td class="x">which reached approximately half of the amount at 46%</td><td class="o">and this reason accounted for almost half of the total (46%)</td><td>which 代稱不明</td></tr>
+<tr><td>③</td><td class="x">well below that of holiday travel</td><td class="o">well below holiday travel</td><td>that of 要省略（比較對象就是 business travel 本身）</td></tr>
+<tr><td>⑤</td><td class="x">it was more than double the numbers of…</td><td class="o">its figure was more than double the figures for…</td><td>it 指涉不明</td></tr>
+<tr><td>⑤</td><td class="x">which showed a huge growth rate at 249%</td><td class="o">marking a remarkable 249% growth rate</td><td>which 主詞不明</td></tr>
+<tr><td>⑧</td><td class="x">and they are shaped by wind</td><td class="o">and sand dunes are formed mainly with the help of wind</td><td>they 緊接 stages，可能被理解成階段。直接重提 sand dunes，採用老師提供的明確指涉。</td></tr>
+<tr><td>⑧</td><td class="x">after the first one is higher than the second one</td><td class="o">after the first dune becomes higher than the others</td><td>老師把 second one 改為 others；先確認比較集合。the others 指其餘沙丘，並把 first one 明寫為 first dune。</td></tr>
+</table></div></details>
+<details class="cat" open><summary>搭配／隱喻不當・圖表邏輯<span class="pill">11</span></summary><div class="tw"><table class="el"><tr><th>篇</th><th>✗ 我寫的</th><th>✓ 應該寫</th><th>為什麼</th></tr>
+<tr><td>①</td><td class="x">computers climbed from around 40% to just over 70%</td><td class="o">computers followed a similar trend, with a rise…</td><td>電腦不會爬，不當隱喻</td></tr>
+<tr><td>④</td><td class="x">playing computer games represented a significant decline</td><td class="o">playing computer games became less common</td><td>⭐不同年齡層比較沒有時間軸，不能講增減</td></tr>
+<tr><td>④</td><td class="x">children choose to watch TV</td><td class="o">children watched TV</td><td>老師：小孩看電視，不用「選擇」看電視</td></tr>
+<tr><td>⑤</td><td class="x">the number of passengers for JetBlue Airways</td><td class="o">the number of passengers flying with JetBlue Airways</td><td>搭配詞</td></tr>
+<tr><td>⑦</td><td class="x">more amenities sited</td><td class="o">several new amenities built</td><td>sited 強調選址，不直接等於新建。圖上新增設施用 built／added 更明確；sited 本身不是永遠錯。</td></tr>
+<tr><td>⑦</td><td class="x">Both sites, however,  remained in the same location</td><td class="o">Both features remained unchanged</td><td>河流與鐵路合稱 features 比 sites 更貼切；老師原建議 areas。此處沒有明顯反轉，不必加 however；刪掉多餘空格。</td></tr>
+<tr><td>⑦</td><td class="x">the guardrail was positioned in the north to isolate the popular tourist area</td><td class="o">a guardrail had been built along the river</td><td>老師給 built along the river／for safety。沿河的位置比籠統 in the north 清楚；isolate 暗示隔離目的。未核實圖上目的時，只描述變化。</td></tr>
+<tr><td>⑧</td><td class="x">the formation of sand dunes falls into three stages</td><td class="o">the formation of sand dunes involves three main stages</td><td>老師建議 contains 並補 main；本次整合為 involves three main stages。屬搭配與概括表達建議，fall into 並非所有語境都錯。</td></tr>
+<tr><td>⑧</td><td class="x">wet sand, which is included in the dry ground</td><td class="o">wet sand, which is surrounded by dry ground</td><td>included in 表包含於，無法清楚表達四周是乾地。採用原批改旁所列 surrounded by，表示被乾地包圍。</td></tr>
+<tr><td>⑧</td><td class="x">While the number of sand particles does not align with the regulation,</td><td class="o">省略不明的 regulation 條件，直接交代後續沙粒被風吹向另一處濕沙。</td><td>老師標語意不清，沒有提供可確認的規則。不能自行替 regulation 發明機制；訂正版以同頁後續版本已有的風搬運沙粒描述銜接。</td></tr>
+<tr><td>⑧</td><td class="x">sand dunes are almost complete</td><td class="o">sand dunes are formed</td><td>採用老師的 formed，直接表達沙丘形成；almost complete 像在判定工程接近完工，與原批改要表達的形成結果不同。</td></tr>
+</table></div></details>
+<h3>A. 句子怎麼接（43）</h3>
+<details class="cat" open><summary>句子破碎 / 不連貫<span class="pill">14</span></summary><div class="tw"><table class="el"><tr><th>篇</th><th>✗ 我寫的</th><th>✓ 應該寫</th><th>為什麼</th></tr>
+<tr><td>①</td><td class="x">In 1995, the proportion of washing machines was about 60%, gradually increasing by 20%… ／ With a similar rise to washing machines, computers climbed…</td><td class="o">Between 1995 and 1999, … grew from 60% to 80%, marking a relatively modest increase. Computers followed a similar trend, with a rise…</td><td>兩句合併語氣更連貫。老師：一句話說完三個項目的比例</td></tr>
+<tr><td>②</td><td class="x">three different products (suit, dress, and coat) produced in a garment factory</td><td class="o">three different products, namely suits, dresses, and coats, produced in…</td><td>突然加一個動詞不連貫，要用 namely 銜接</td></tr>
+<tr><td>③</td><td class="x">…taken by employees in an international company and the five distinct reasons…</td><td class="o">…, along with the five distinct reasons…</td><td>句子太長、做延伸敘述時用 along with，不要用 and</td></tr>
+<tr><td>③</td><td class="x">part-time training in the evening was the most popular option, at 39%</td><td class="o">Nearly 40% of employees chose part-time training in the evening</td><td>, at 39% 些微突兀 → 數字直接寫進主句</td></tr>
+<tr><td>③</td><td class="x">With the figure for intensive training standing at 12%, the percentage of distant learning was 5%</td><td class="o">The figure … stood at 12%, and the percentage … was 5%</td><td>with 使用時需前後有連貫；兩件事無因果就拆開</td></tr>
+<tr><td>③</td><td class="x">Interestingly, employees attended the training due to holiday travel</td><td class="o">Interestingly, the majority of employees attended the training…</td><td>此句無重點，要補主詞限定</td></tr>
+<tr><td>④</td><td class="x">children who watched TV saw the same percentages of the aged from 9 to 11 years old, and the aged from 12 to 16, each at 80%</td><td class="o">The percentages of children aged 9–11 and 12–16 who watched TV each stood at 80%.</td><td>此句文法破碎 → 整句重寫</td></tr>
+<tr><td>④</td><td class="x">Reading also saw the equivalent figure for the children aged 9 to 11 and aged 12 to 16, with the exception of the children aged 5 to 8</td><td class="o">Reading also followed the same pattern, with 70% of children in both the 9–11 and 12–16 age groups choosing this activity.</td><td>語意稍薄弱</td></tr>
+<tr><td>④</td><td class="x">…than that of the aged groups between 9 and 11, and between 5 and 8, each at around 62%</td><td class="o">…than that of the other two age groups, each at around 62%</td><td>文法破碎。老師：兩個比較少的一起說</td></tr>
+<tr><td>⑤</td><td class="x">…in 1995 and 2005 and the rate grew over a decade</td><td class="o">…in 1995 and 2005, along with the growth rate over the decade</td><td>“and the rate grew” 是破碎句</td></tr>
+<tr><td>⑤</td><td class="x">…at 86,000, and Hawaiian Airlines at 100,000</td><td class="o">…at 86,000.（刪掉後半）</td><td>過於突兀，硬加第三個比較對象</td></tr>
+<tr><td>⑤</td><td class="x">The remaining airlines&#x27; growth rates were more than 100% but lower than 151%</td><td class="o">The growth rates of the other airlines ranged from 100% to 150%</td><td>區間表達直接用 ranged from X to Y</td></tr>
+<tr><td>＊</td><td class="x">…, and（兩個主詞硬接成一句）</td><td class="o">分成兩句</td><td>抄寫筆記：句子太攏長，有兩個主詞就分開</td></tr>
+<tr><td>⑧</td><td class="x">each layer of sand particles from bottom to top shows a descending amount of sand particles</td><td class="o">the number of sand particles in each layer decreases from bottom to top</td><td>依老師的整句改寫：數量作主詞，decreases 作動詞，from bottom to top 放在句尾。particles 可數，使用 number。此列整句問題只算一次。</td></tr>
+</table></div></details>
+<details class="cat" open><summary>漏字<span class="pill">13</span></summary><div class="tw"><table class="el"><tr><th>篇</th><th>✗ 我寫的</th><th>✓ 應該寫</th><th>為什麼</th></tr>
+<tr><td>①</td><td class="x">the figure stood at around 19%</td><td class="o">The figure for phones stood at around 19% at the beginning of the period</td><td>漏時間定位</td></tr>
+<tr><td>①</td><td class="x">As for the Internet, it saw a rise of 40%</td><td class="o">The internet, however, saw a significant rise of 40%</td><td>漏轉折詞，要跟前句 DVD 的下降做對比</td></tr>
+<tr><td>②</td><td class="x">each of the items saw a rise</td><td class="o">each of the items saw an overall rise</td><td>漏 overall（連續的趨勢）</td></tr>
+<tr><td>②</td><td class="x">at the beginning</td><td class="o">at the beginning of the period</td><td>漏完整片語</td></tr>
+<tr><td>③</td><td class="x">were the same, at 22%</td><td class="o">were equivalent, each at 22%</td><td>⭐兩項同數字一定加 each</td></tr>
+<tr><td>③</td><td class="x">…(12%), the percentage of distant learning was 5%</td><td class="o">…(12%), and the percentage of distant learning was 5%</td><td>漏連接詞</td></tr>
+<tr><td>③</td><td class="x">employees attended the training</td><td class="o">the majority of employees attended the training</td><td>漏主詞限定，句子才有重點</td></tr>
+<tr><td>③</td><td class="x">Business travel made up 17%</td><td class="o">At the same time, business travel made up 17%</td><td>漏銜接詞</td></tr>
+<tr><td>⑤</td><td class="x">which was one-eighth that of JetBlue Airways</td><td class="o">which was about one-eighth that of JetBlue Airways (249%)</td><td>漏約略詞＋漏被比較的數字</td></tr>
+<tr><td>⑤</td><td class="x">the growth rate for United Airlines was far lower, at 33%</td><td class="o">…at a mere 33%</td><td>老師留言：漏語氣詞。mere ＝「才這麼一點」</td></tr>
+<tr><td>⑥</td><td class="x">at 1,500,000 at the beginning</td><td class="o">at the beginning of the period, at 1,500,000</td><td>漏完整片語（第二篇犯過同一個）</td></tr>
+<tr><td>⑦</td><td class="x">(sculpture, cafe, car park and hotel)</td><td class="o">a sculpture, a café, a car park and a hotel</td><td>這些是單數可數名詞，句中各需冠詞。圖上標籤可無冠詞，放進完整句子則要補。訂正版把新增設施移到細節段，Overview 保留概括。</td></tr>
+<tr><td>⑦</td><td class="x">the heritage railway was located in the same place and was not moved.</td><td class="o">the heritage railway remained in the same place between 2000 and 2010.</td><td>不變也需要時間範圍，補上比較期間。</td></tr>
+</table></div></details>
+<details class="cat" open><summary>冗字（該省略卻寫出來）<span class="pill">16</span></summary><div class="tw"><table class="el"><tr><th>篇</th><th>✗ 我寫的</th><th>✓ 應該寫</th><th>為什麼</th></tr>
+<tr><td>①</td><td class="x">Turning to phones, the figure stood at…</td><td class="o">The figure for phones stood at…</td><td>省略</td></tr>
+<tr><td>①</td><td class="x">dropped to 15% just the next year</td><td class="o">dropped to 15% the next year</td><td>省略 just</td></tr>
+<tr><td>③</td><td class="x">Looking at the pie chart illustrating the sorts of communication training, …</td><td class="o">（整段刪掉）</td><td>過於複雜，建議直接省略</td></tr>
+<tr><td>④</td><td class="x">among those different ages from 5 to 16 years old</td><td class="o">across all age groups</td><td>冗長</td></tr>
+<tr><td>④</td><td class="x">and 12 to 16 at 40%, with the lowest figure among the others</td><td class="o">and 12 to 16 at 40%.</td><td>已經講完了，省略</td></tr>
+<tr><td>⑤</td><td class="x">The table illustrates that the numbers of passengers…</td><td class="o">The table illustrates the numbers of passengers…</td><td>後面不是子句，省略 that</td></tr>
+<tr><td>⑤</td><td class="x">the seven most popular ranking airlines</td><td class="o">the seven most popular airlines</td><td>ranking 多餘</td></tr>
+<tr><td>⑤</td><td class="x">over ten times higher than that of</td><td class="o">over ten times that of</td><td>省略 higher than</td></tr>
+<tr><td>⑤</td><td class="x">…to 1,500,000 in 2009, respectively</td><td class="o">（respectively 刪除）</td><td>兩組數據合併後語序已對應清楚，respectively 多餘</td></tr>
+<tr><td>⑥</td><td class="x">in 1999, as people spent their holiday in New Zealand, the number…</td><td class="o">（刪掉突兀句）</td><td>整張圖就是在講怎麼度假，這句是廢話</td></tr>
+<tr><td>⑦</td><td class="x">was located in the same place and was not moved</td><td class="o">remained in the same place</td><td>兩段表達同一件事，合併成 remained＋狀態；不是任何句子都必須換詞。</td></tr>
+<tr><td>⑦</td><td class="x">the centre of the popular tourist destination</td><td class="o">the centre of the site</td><td>地點已明確，使用 the site 避免重複完整名稱。</td></tr>
+<tr><td>⑦</td><td class="x">some trees planted</td><td class="o">trees planted</td><td>此處 some 可以省略；泛指複數 trees 已完整。這是簡潔度建議，不是 some trees 不合文法。</td></tr>
+<tr><td>⑧</td><td class="x">the process of how sand dunes are formed</td><td class="o">how sand dunes are formed</td><td>how 子句已表示形成過程；也可寫 the process of sand dune formation。二選一，避免重複。</td></tr>
+<tr><td>⑧</td><td class="x">the sand particles / the wind / the wet sand / the other sand dunes</td><td class="o">sand particles / wind / wet sand / other sand dunes</td><td>老師在本篇多處刪 the，合併為一條紀錄；這些位置是在泛指材料、風與沙丘。特指已介紹的沙粒或沙丘時仍可用 the，不能背成永遠不加。</td></tr>
+<tr><td>⑧</td><td class="x">Interestingly, in the second stage diagram,</td><td class="o">刪掉這段引入，直接描述圖示特徵。</td><td>老師刪 in the second stage，並要求 diagram 呼應前文或省略。本次採省略；不是所有段落都不能指出圖示階段。</td></tr>
+</table></div></details>
+<h3>B. 小字與文法細節（33）</h3>
+<details class="cat" open><summary>細節疏失（拼寫・冠詞・語序・標點・專有名詞）<span class="pill">17</span></summary><div class="tw"><table class="el"><tr><th>篇</th><th>✗ 我寫的</th><th>✓ 應該寫</th><th>為什麼</th></tr>
+<tr><td>①</td><td class="x">gradually increasing</td><td class="o">increasing gradually</td><td>副詞放動詞後面</td></tr>
+<tr><td>②</td><td class="x">re presenting</td><td class="o">representing</td><td>注意空格</td></tr>
+<tr><td>②</td><td class="x">representing a significant growth</td><td class="o">representing the most significant growth</td><td>冠詞 → 最高級</td></tr>
+<tr><td>②</td><td class="x">In 1990, the number of coats produced, at around 7 million, …</td><td class="o">The number of coats produced, at around 7 million, was the lowest … in 1990</td><td>年份建議寫後面</td></tr>
+<tr><td>②</td><td class="x">at around 7 million before it overtook</td><td class="o">at around 7 million, before it overtook（或 and it overtook）</td><td>before 前面要加逗號</td></tr>
+<tr><td>③</td><td class="x">one tenth (12%)</td><td class="o">one-tenth (12%)</td><td>分數當形容詞要加連字號</td></tr>
+<tr><td>③</td><td class="x">at 22%, which was around half as much as…</td><td class="o">at 22%, which were around half as much as…</td><td>主詞是複數</td></tr>
+<tr><td>④</td><td class="x">The less common activity was playing computer games for those three age groups: …</td><td class="o">The least common activity among the three age groups was playing computer games: …</td><td>三個年齡層擺前面</td></tr>
+<tr><td>⑤</td><td class="x">over a decade</td><td class="o">over the decade</td><td>特定的那十年，用 the</td></tr>
+<tr><td>⑤</td><td class="x">Delta Airlines</td><td class="o">Delta Air Lines</td><td>專有名詞要照抄</td></tr>
+<tr><td>⑤</td><td class="x">The remaining airlines&#x27; growth rates</td><td class="o">The growth rates of the other airlines</td><td>所有格太生硬</td></tr>
+<tr><td>⑥</td><td class="x">the number of tourists in three different countries visiting New Zealand</td><td class="o">the number of tourists visiting New Zealand from three different countries</td><td>語序錯，讀起來像「國家在拜訪紐西蘭」</td></tr>
+<tr><td>⑥</td><td class="x">over a decade</td><td class="o">over the decade</td><td>特定的那十年用 the（第五篇犯過同一個）</td></tr>
+<tr><td>⑦</td><td class="x">a famous tourist destination was constructed</td><td class="o">the tourist attraction became better equipped for visitors</td><td>前文已介紹這個景點，後文用 the。這裡寫既有景點的改變，用 became 比 was constructed to become 直接。老师建议 became more suited for tourism；本次用設施變多的可觀察描述。</td></tr>
+<tr><td>⑦</td><td class="x">The gift shop was placed by the sculpture</td><td class="o">The gift shop had been replaced by a sculpture</td><td>placed＝放置，replaced＝取代。A was replaced by B 表示 A 消失、B 取代 A，方向不能倒過來。</td></tr>
+<tr><td>⑧</td><td class="x">are pushed,  they</td><td class="o">are pushed, they</td><td>逗號後只留一個空格。這裡前面是 After 引導的子句，不是兩個獨立句以逗號硬接。</td></tr>
+<tr><td>⑧</td><td class="x">to the wet sand behind</td><td class="o">to another patch of wet sand behind the first dune</td><td>老師改 another，表示另一處濕沙；sand 不可數，補 patch 後可接 another。behind 的參照物明寫，避免位置懸空。</td></tr>
+</table></div></details>
+<details class="cat" open><summary>可數／不可數與單複數<span class="pill">8</span></summary><div class="tw"><table class="el"><tr><th>篇</th><th>✗ 我寫的</th><th>✓ 應該寫</th><th>為什麼</th></tr>
+<tr><td>①</td><td class="x">The DVD player started at around 25%</td><td class="o">DVD players started at around 25%</td><td>泛指要用複數</td></tr>
+<tr><td>②</td><td class="x">three different products (suit, dress, and coat)</td><td class="o">suits, dresses, and coats</td><td>需複數</td></tr>
+<tr><td>②</td><td class="x">well over those of dresses and coats</td><td class="o">well over that of dresses and coats</td><td>⭐production 是不可數名詞</td></tr>
+<tr><td>②</td><td class="x">Coat productions</td><td class="o">Coat production</td><td>不可數不加 s</td></tr>
+<tr><td>③</td><td class="x">participated in those training</td><td class="o">participation in this training</td><td>⭐training 是不可數名詞</td></tr>
+<tr><td>③</td><td class="x">represented similar numbers</td><td class="o">represented similar proportions</td><td>非數量，是比例</td></tr>
+<tr><td>⑧</td><td class="x">from the initial layer to the second layer</td><td class="o">from the initial layer to the following layers</td><td>老師改 following 並標複數，表示後續不只一層。following layers 與只指第二層的 second layer 範圍不同。</td></tr>
+<tr><td>⑧</td><td class="x">in the desert or on the coast</td><td class="o">in deserts or on coasts</td><td>老師改為複數以泛指這類環境；the desert / the coast 在一般英文也可表示環境類型，屬本篇措辭建議，不是絕對文法禁令。</td></tr>
+</table></div></details>
+<details class="cat" open><summary>時態與語態<span class="pill">8</span></summary><div class="tw"><table class="el"><tr><th>篇</th><th>✗ 我寫的</th><th>✓ 應該寫</th><th>為什麼</th></tr>
+<tr><td>③</td><td class="x">the figure … standing at just over one tenth</td><td class="o">the figure … stood at just over one-tenth</td><td>拆成完整句就要用過去式</td></tr>
+<tr><td>④</td><td class="x">children engaged in four distinct types of activities</td><td class="o">children engaging ／ who engaged in…</td><td>主動分詞</td></tr>
+<tr><td>④</td><td class="x">children … choose to watch TV</td><td class="o">children … watched TV</td><td>2018 是過去</td></tr>
+<tr><td>⑤</td><td class="x">With United Airlines choosing by 300,000 people</td><td class="o">With United Airlines chosen by 300,000 people</td><td>被動</td></tr>
+<tr><td>⑦</td><td class="x">the popular tourist destination added some facilities</td><td class="o">several facilities had been added to the tourist attraction</td><td>設施被新增到景點，用設施＋被動。had been added 以後一時間點回看已完成變化；單純 were added 也可依語境使用。</td></tr>
+<tr><td>⑦</td><td class="x">the number of trees in the south was increased</td><td class="o">the number of trees in the south had increased</td><td>本句報告數量變多，用主動 increase。was increased 在強調有人刻意增加時可成立，但這裡不需引入施事者。</td></tr>
+<tr><td>⑦</td><td class="x">As the river is still in the same location</td><td class="o">the river remained unchanged</td><td>比較兩個過去時間點，描述當時狀態用過去式。本次合併到不變設施段，不重複寫河的位置。</td></tr>
+<tr><td>⑧</td><td class="x">additional sand particles would be transferred</td><td class="o">additional sand particles are moved</td><td>本次補充：本文描述一般自然過程，與前後現在式一致，使用 are moved。would 可用於假設或過去視角，本段未建立這些語境；不冒稱此項是老師另行標出的錯誤。</td></tr>
+</table></div></details>
+<h3>D. 數字、比較、介系詞（17）</h3>
+<details class="cat" open><summary>介系詞用錯<span class="pill">9</span></summary><div class="tw"><table class="el"><tr><th>篇</th><th>✗ 我寫的</th><th>✓ 應該寫</th><th>為什麼</th></tr>
+<tr><td>②</td><td class="x">experiencing a peak at 23 million</td><td class="o">reaching a peak of 23 million</td><td>a peak OF</td></tr>
+<tr><td>③</td><td class="x">the proportion in part-time training</td><td class="o">the proportion of part-time training</td><td>the proportion OF</td></tr>
+<tr><td>④</td><td class="x">the highest proportion of all other activities</td><td class="o">the highest proportion among all activities</td><td>among</td></tr>
+<tr><td>④</td><td class="x">made up a high percentage of the 12–16 age group</td><td class="o">made up a high percentage among the 12–16 age group</td><td>among</td></tr>
+<tr><td>④</td><td class="x">playing computer games for those three age groups</td><td class="o">playing computer games among the three age groups</td><td>among</td></tr>
+<tr><td>⑤</td><td class="x">at 400,000 in the beginning</td><td class="o">at 400,000 at the beginning</td><td>AT the beginning</td></tr>
+<tr><td>⑤</td><td class="x">a far lower rise at 33%</td><td class="o">變化量→by 33%／終點值→to 33%／靜態值→at 33%</td><td>老師標「to? by?」</td></tr>
+<tr><td>＊</td><td class="x">a far lower rise at 33%（不確定 at / to / by）</td><td class="o">rose by only 33%</td><td>⭐老師通則：不確定介系詞 → 改用動詞</td></tr>
+<tr><td>⑥</td><td class="x">peaked in 2004, at 2,450,000</td><td class="o">peaked in 2004, with… ／ reached a peak of…</td><td>⭐peak 不用 at（第二篇犯過同一個）</td></tr>
+</table></div></details>
+<details class="cat" open><summary>倍數・分數・比較級<span class="pill">5</span></summary><div class="tw"><table class="el"><tr><th>篇</th><th>✗ 我寫的</th><th>✓ 應該寫</th><th>為什麼</th></tr>
+<tr><td>⑤</td><td class="x">over ten times higher than that of</td><td class="o">over ten times that of ／ over ten times as high as</td><td>⭐higher than ＝ B+10B ＝ 11 倍</td></tr>
+<tr><td>③</td><td class="x">reached approximately half of the amount</td><td class="o">half the amount ／ accounted for almost half of the total</td><td>⭐half 不加 of</td></tr>
+<tr><td>④</td><td class="x">approximately 20% more than that of</td><td class="o">approximately 20% higher than that of</td><td>比較用字</td></tr>
+<tr><td>④</td><td class="x">The less common activity</td><td class="o">The least common activity</td><td>三者以上用最高級</td></tr>
+<tr><td>＊</td><td class="x">rose to more than double</td><td class="o">rose to more than double its original amount</td><td>double 後面要直接接名詞</td></tr>
+</table></div></details>
+<details class="cat" open><summary>年齡句型<span class="pill">3</span></summary><div class="tw"><table class="el"><tr><th>篇</th><th>✗ 我寫的</th><th>✓ 應該寫</th><th>為什麼</th></tr>
+<tr><td>④</td><td class="x">the aged from 12 to 16</td><td class="o">children aged 12–16</td><td>⭐the aged 不能接 from</td></tr>
+<tr><td>④</td><td class="x">the aged group between 12 and 16</td><td class="o">the 12–16 age group</td><td>當形容詞要加連字號</td></tr>
+<tr><td>④</td><td class="x">the aged groups between 9 and 11</td><td class="o">the 9–11 age group</td><td>同上</td></tr>
+</table></div></details>
+<h3>E. 看圖與選材（13）</h3>
+<details class="cat" open><summary>精準度不足 / 與圖不符<span class="pill">13</span></summary><div class="tw"><table class="el"><tr><th>篇</th><th>✗ 我寫的</th><th>✓ 應該寫</th><th>為什麼</th></tr>
+<tr><td>①</td><td class="x">gradually increasing by 20%</td><td class="o">grew from 60% to 80%</td><td>「上升了 20%」不直觀，要給終點值</td></tr>
+<tr><td>②</td><td class="x">The line graph depicts the figures for three different products</td><td class="o">The line graph depicts the numbers of three different products</td><td>首句用 the figures for 太籠統</td></tr>
+<tr><td>②</td><td class="x">the most common garment</td><td class="o">the most made garment</td><td>產量不會「最普遍」，coats 本身才是最普遍</td></tr>
+<tr><td>②</td><td class="x">by far the most made garment over the period shown</td><td class="o">by far the most made garment by the end of the period</td><td>近一半時間是 suits 最高，精準度不足</td></tr>
+<tr><td>②</td><td class="x">each of the items saw a rise from 1990 to 2000</td><td class="o">each of the items saw an overall rise by 2010</td><td>與圖不符</td></tr>
+<tr><td>②</td><td class="x">Coat productions … rising from 10 million in 1990 to 15 million in 2010</td><td class="o">Dress production … （待你對圖確認）</td><td>老師標「coat? dress?」→ 數據張冠李戴</td></tr>
+<tr><td>④</td><td class="x">made up a noticeable percentage</td><td class="o">made up a high percentage</td><td>不精準（高?低?）</td></tr>
+<tr><td>⑤</td><td class="x">over ten times higher than that of JetBlue Airways, at 86,000</td><td class="o">over five times that of JetBlue Airways, at 86,000</td><td>非事實：500,700 ÷ 86,000 ≈ 5.8</td></tr>
+<tr><td>＊</td><td class="x">（數據沒帶年份）</td><td class="o">每個數據都要帶年份</td><td>老師反覆提醒：記得加年份！</td></tr>
+<tr><td>⑥</td><td class="x">in the years 1990 and 2009</td><td class="o">in 1999 and 2009</td><td>⚠️ 年代錯誤 ＋ the years 多餘</td></tr>
+<tr><td>⑥</td><td class="x">from 8,000,000 in 1999（美國）</td><td class="o">from 800,000 in 1999</td><td>⚠️ 差十倍。老師沒抓到，是自己對圖發現的</td></tr>
+<tr><td>⑦</td><td class="x">in the north-west area of the gift shop</td><td class="o">to the northeast of the gift shop</td><td>老師訂正為 northeast。to the northeast of 表示在商店外的相對方位；in the northeastern part of 表示商店內部的東北部分，兩者不能混用。</td></tr>
+<tr><td>⑦</td><td class="x">trees planted to the north of it</td><td class="o">trees planted to the south of it</td><td>老師訂正為 south；it 回指 gift shop。核對『哪個設施在誰的哪一側』，不能只背方位字。</td></tr>
+</table></div></details>
+<h3>F. 換字與重複（11）</h3>
+<details class="cat" open><summary>詞彙重複 / 缺乏變化<span class="pill">11</span></summary><div class="tw"><table class="el"><tr><th>篇</th><th>✗ 我寫的</th><th>✓ 應該寫</th><th>為什麼</th></tr>
+<tr><td>①</td><td class="x">from around 40% to just over 70% from 1995 to 1999</td><td class="o">…to just above 70% over the four years</td><td>同句不要重複同個用法</td></tr>
+<tr><td>②</td><td class="x">a period of 20 years</td><td class="o">a period of two decades</td><td>換句話說</td></tr>
+<tr><td>②</td><td class="x">had soared to 25 million</td><td class="o">had risen dramatically to 25 million</td><td>增加 lexical resource</td></tr>
+<tr><td>③</td><td class="x">taken by employees</td><td class="o">taken by the staff members</td><td>也可用 the staff / the members of staff</td></tr>
+<tr><td>③</td><td class="x">the second most popular options</td><td class="o">the second most favoured options</td><td>popular 已用過</td></tr>
+<tr><td>③</td><td class="x">was the most popular option（同篇第 3 次）</td><td class="o">Nearly 40% of employees chose…</td><td>已重複過多次</td></tr>
+<tr><td>③</td><td class="x">were the same, at 22%</td><td class="o">were equivalent, each at 22%</td><td>換字</td></tr>
+<tr><td>⑥</td><td class="x">from 1,000,000 in 1999 to 1,600,000 in 2009 and from 8,000,000 in 1999 to 1,500,000 in 2009</td><td class="o">from 1 million and 0.8 million in 1999 to 1.6 million and 1.5 million in 2009</td><td>年份重複四次 → 兩組合併成一個 from…to…</td></tr>
+<tr><td>⑥</td><td class="x">became the same</td><td class="o">became equivalent</td><td>the same 已用過（第三篇犯過同一個）</td></tr>
+<tr><td>⑦</td><td class="x">the river was in the north of the map</td><td class="o">the river lay to the north</td><td>老師要求換方式寫；lie／run／be situated 依地物選擇，並讓方位連到場地而非反覆說 of the map。</td></tr>
+<tr><td>⑧</td><td class="x">sand particles are transferred</td><td class="o">sand particles are moved</td><td>老師建議 moved，較直接描述物理移動；transferred 本身不必然錯，這列屬用詞建議。</td></tr>
+</table></div></details>
+</section>
+
+<!-- ========== 流程 ========== -->
+<section class="tab" id="flow">
+  <h2>寫前 60 秒：選材流程</h2>
+  <div class="card">
+    <ol class="steps">
+      <li><b>看軸</b>：有沒有時間軸？有 → 可以用升降詞。沒有 → 只能比較（higher / less common）。</li>
+      <li><b>找 Overview 的 2 點</b>：整體趨勢或共通模式 ＋ 最突出的一個（最高、最低、變化最大）。確認是不是<b>整段期間</b>都成立。不放數字。</li>
+      <li><b>分兩堆</b>：相似的放一起（趨勢相同、數字接近），或在轉折點切開。每段 2–4 個重點。</li>
+      <li><b>每堆挑數字</b>：起點、終點、峰值、交叉、例外。全篇 6–12 個，表格約一半的格子。</li>
+      <li><b>每個數字配一個比較</b>：Data A + comparison + Data B，或用倍數、差值。</li>
+      <li><b>劃掉</b>：中間年份、小波動、Other、原因、圖上沒有的機制、重複說過的。</li>
+      <li><b>寫完對圖</b>：每個數字回頭對一次，每個數字都有年份，倍數重算一次。</li>
+    </ol>
+  </div>
+  <div class="note">老師的總評：寫得簡單、沒有錯誤，比複雜句更有價值。選對三、四個重點並寫準，比寫滿所有數字分數更高。</div>
+</section>
+
+</div>
+<script>
+(function(){
+  var tabs=document.querySelectorAll('#tabs button');
+  function show(id){
+    tabs.forEach(function(b){b.classList.toggle('on',b.dataset.t===id)});
+    document.querySelectorAll('section.tab').forEach(function(s){s.classList.toggle('on',s.id===id)});
+    try{localStorage.setItem('t1an_tab',id)}catch(e){}
+    window.scrollTo(0,0);
+  }
+  tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.t)})});
+  try{var s=localStorage.getItem('t1an_tab');if(s&&document.getElementById(s))show(s)}catch(e){}
+  var root=document.documentElement;
+  try{var th=localStorage.getItem('t1an_theme');if(th)root.dataset.theme=th}catch(e){}
+  document.getElementById('themeBtn').addEventListener('click',function(){
+    var dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme=dark?'light':'dark';
+    try{localStorage.setItem('t1an_theme',root.dataset.theme)}catch(e){}
+  });
+  var q=document.getElementById('q'),cnt=document.getElementById('cnt');
+  function filt(){
+    var v=q.value.trim().toLowerCase(),n=0;
+    document.querySelectorAll('#all details.cat').forEach(function(dt){
+      var k=0;
+      dt.querySelectorAll('tr').forEach(function(tr,i){ if(i===0)return;
+        var m=!v||tr.textContent.toLowerCase().indexOf(v)>-1; tr.style.display=m?'':'none'; if(m)k++; });
+      dt.style.display=k?'':'none'; if(v&&k)dt.open=true; n+=k;
+    });
+    cnt.textContent=v?('找到 '+n+' 條'):'共 '+n+' 條';
+  }
+  q.addEventListener('input',filt); filt();
+  var tog=document.getElementById('tog');
+  tog.addEventListener('click',function(){
+    var ds=document.querySelectorAll('#all details.cat'),anyOpen=[].some.call(ds,function(d){return d.open});
+    ds.forEach(function(d){d.open=!anyOpen}); tog.textContent=anyOpen?'全部展開':'全部收合';
+  });
+})();
+</script>
+</body>
+</html>
