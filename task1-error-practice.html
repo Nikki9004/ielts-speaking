@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task 1 錯句訂正練習</title>
+<style>
+  body{font-family:"Segoe UI","Microsoft JhengHei",sans-serif;max-width:980px;margin:0 auto;padding:20px;background:#f7f7f5;color:#222;line-height:1.6}
+  h1{font-size:26px;margin:0 0 4px}
+  .sub{color:#666;margin:0 0 14px;font-size:14px}
+  .panel{background:#fff;border:1px solid #ddd;border-radius:10px;padding:14px 16px;margin:14px 0}
+  .panel h2{font-size:17px;margin:0 0 8px}
+  .cats{display:flex;flex-wrap:wrap;gap:6px}
+  .cats button,.tools button{border:1px solid #bbb;background:#fff;border-radius:16px;padding:4px 12px;font-size:14px;cursor:pointer}
+  .cats button.on{background:#2457a6;color:#fff;border-color:#2457a6}
+  .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:14px}
+  select{padding:5px 8px;border-radius:6px;border:1px solid #bbb;font-size:14px;max-width:100%}
+  .bar{height:10px;background:#e5e5e5;border-radius:6px;overflow:hidden;margin-top:8px}
+  .bar div{height:100%;background:#17803d;width:0}
+  table.sum{border-collapse:collapse;width:100%;font-size:13px}
+  table.sum th,table.sum td{border:1px solid #e3e3e3;padding:4px 6px;text-align:center}
+  table.sum th:first-child,table.sum td:first-child{text-align:left}
+  table.sum th{background:#eef3fb}
+  .legend{font-size:13px;color:#555;margin-top:8px}
+  .legend b{display:inline-block;min-width:22px}
+  .card{background:#fff;border:1px solid #ddd;border-left:6px solid #999;border-radius:10px;padding:12px 16px;margin:12px 0}
+  .card.done{opacity:.55}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;margin-bottom:6px}
+  .chip{border-radius:4px;padding:1px 8px;background:#eef3fb;color:#2457a6}
+  .chip.cat{color:#fff}
+  .wrong{color:#b3261e;font-size:16px}
+  .wrong::before{content:"✗ 我寫的：";color:#999;font-size:13px}
+  textarea{width:100%;box-sizing:border-box;min-height:58px;margin:8px 0;padding:8px;border:1px solid #bbb;border-radius:6px;font-size:15px;font-family:inherit}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px}
+  .row button{border:none;background:#2457a6;color:#fff;border-radius:6px;padding:5px 12px;cursor:pointer;font-size:14px}
+  .ans{display:none;margin-top:8px;border-top:1px dashed #ccc;padding-top:8px}
+  .ans.show{display:block}
+  .right{color:#17803d;font-size:16px}
+  .right::before{content:"✓ 訂正：";color:#999;font-size:13px}
+  .why{color:#5d4037;font-size:14px;margin-top:4px}
+  .why::before{content:"💡 ";}
+  .c-S{background:#b3261e}.b-S{border-left-color:#b3261e}
+  .c-W{background:#c25400}.b-W{border-left-color:#c25400}
+  .c-G{background:#6a1b9a}.b-G{border-left-color:#6a1b9a}
+  .c-D{background:#1565c0}.b-D{border-left-color:#1565c0}
+  .c-A{background:#2e7d32}.b-A{border-left-color:#2e7d32}
+  .c-R{background:#607d8b}.b-R{border-left-color:#607d8b}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<h1>Task 1 錯句訂正練習</h1>
+<p class="sub">來源：task1 題目 Nikki 錯誤.docx（老師紅字、留言，以及各篇的 Language Error Analysis）。先看錯句自己改寫，再按「看答案」對照。打勾「已掌握」後會淡化；寫的內容與勾選會自動存在這台電腦的瀏覽器裡。</p>
+
+<div class="panel">
+  <h2>錯誤類型</h2>
+  <div class="cats" id="cats"></div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <label>圖表：<select id="chart"></select></label>
+    <label><input type="checkbox" id="onlyTodo"> 只看未掌握</label>
+    <button id="openAll">全部展開答案</button>
+    <button id="closeAll">全部收起</button>
+    <button id="shuffle">隨機排序</button>
+    <button id="reset">清除我的紀錄</button>
+  </div>
+  <div class="tools" id="progressText"></div>
+  <div class="bar"><div id="progress"></div></div>
+</div>
+
+<details class="panel">
+  <summary><b>統計：每張圖犯了哪類錯</b></summary>
+  <div id="sum" style="overflow-x:auto;margin-top:8px"></div>
+</details>
+
+<div id="list"></div>
+
+<script>
+const CATS={
+  S:{name:"主詞＋動詞搭配",tip:"the figure / the number / rate 不接 saw；stood at 不接變化；has a rise、had a decrease、represented a rise → 直接用 rose / fell"},
+  W:{name:"用字與搭配",tip:"字面直翻或搭配不自然：climb、soar、peak at、give a job offer、famous by…"},
+  G:{name:"句子結構・銜接・指涉",tip:"句子破碎、with / then / which / As for 用錯、it / they 指涉不清、語序"},
+  D:{name:"文法細節",tip:"時態、語態、單複數、可數不可數、冠詞、介系詞、詞性"},
+  A:{name:"數據或圖意不符",tip:"數字抄錯、年份錯、方位錯、張冠李戴、沒有時間軸卻寫增減"},
+  R:{name:"冗字與重複",tip:"多餘的開頭、重複用字、不必要的說明"}
+};
+const CHARTS={
+  1:"Line｜美國家庭五種科技普及率（1995–1999）",
+  2:"Line｜服裝工廠三種產品產量（1990–2010）",
+  3:"Pie｜公司溝通訓練種類與參加原因",
+  4:"Bar｜日本兒童三個年齡層的四種活動（2018）",
+  5:"Table｜美國七大航空載客數與成長率（1995/2005）",
+  6:"Bar＋Line｜紐西蘭遊客來源國與度假方式（1999/2009）",
+  7:"Map｜旅遊景點設施變化（2000–2010）",
+  8:"Process｜沙丘形成",
+  9:"Line｜亞洲四國都市人口比例（1970–2040）",
+  10:"Pie｜紐西蘭家庭人數比例（1990/2000）",
+  11:"Bar｜兩所中學最喜歡的科目",
+  12:"Table｜睡眠習慣健康調查（2005–2009）",
+  13:"Diagram｜三家公司招募員工流程",
+  14:"Plan｜圖書館一樓（1998／現在）",
+  15:"Pie＋Line｜倫敦勞動人口與失業率"
+};
+// [圖, 類型, 我寫的, 訂正, 為什麼]
+const DATA=[
+[1,"G","In 1995, the proportion of washing machines was about 60%, gradually increasing by 20% over the following four years.","Between 1995 and 1999, the proportion of households with washing machines grew from 60% to 80%, marking a relatively modest increase.","先說完數字再說趨勢；副詞放後面（increasing gradually）；寫終點值 to 80% 比「上升了 20%」直觀。"],
+[1,"W","With a similar rise to washing machines, computers climbed from around 40% to just over 70% from 1995 to 1999.","Computers followed a similar trend, with a rise from around 40% to just above 70% over the four years.","電腦不會「爬」，climbed 是不當隱喻；同一句不要重複兩次 from…to…；直接說 followed a similar trend。"],
+[1,"S","Turning to phones, the figure stood at around 19%, seeing a significant rise to approximately 75% by 1999.","The figure for phones stood at around 19% at the beginning of the period, and it rose dramatically to about 75% by 1999.","⭐ the figure 不可接 saw / experienced / showed（seeing 也一樣），改用 it rose；Turning to phones 省略。"],
+[1,"D","The DVD player started at around 25% in 1995, but it dropped to 15% just the next year.","DVD players started at around 25% in 1995, but they dropped to 15% the next year.","泛指要用複數 DVD players，代名詞跟著改 they；just 省略。"],
+[1,"G","As for the Internet, it saw a rise of 40% over the period.","The internet, however, saw a significant rise of 40% over the period shown.","用 , however, 跟前一句 DVD 的下降做對比，也讓句型有變化。"],
+
+[2,"W","The line graph depicts the figures for three different products (suit, dress, and coat) produced in a garment factory over a period of 20 years.","The line graph depicts the numbers of three different products, namely suits, dresses, and coats, produced in a garment factory over a period of two decades.","首句用 the figures for 太籠統；品項要複數；用 namely 銜接；20 years → two decades。"],
+[2,"A","It is clear that the production of coats was by far the most common garment over the period shown. We can also notice that each of the items saw a rise from 1990 to 2000.","It is clear that coats were by far the most made garment by the end of the period. We can also notice that each of the items saw an overall rise by 2010.","產量不會「最普遍」；有將近一半時間是 suits 最高，over the period shown 不精準；年份與圖不符 → by 2010；補 overall。"],
+[2,"S","In 1990, the number of coats produced, at around 7 million, was the least popular item before it overtook that of dresses in 1995.","The number of coats produced, at around 7 million, was the lowest among the three items in 1990, and it overtook that of dresses in 1995.","注意主詞：主詞是「數量」，數量不能 popular；年份放後面；before 改 , and it。"],
+[2,"G","Subsequently, they surpassed the production of suits in the early 2000s.","Subsequently, coat production surpassed that of suits in the early 2000s.","they 指涉不清（前一句最近的名詞是 dresses），直接寫出主詞；production 不可數，用 it 不用 they。"],
+[2,"W","By 2010, coat production had soared to 25 million, re presenting a significant growth.","By 2010, coat production had risen dramatically to 25 million, representing the most significant growth.","soared → risen dramatically；注意空格 representing；a → the most significant。"],
+[2,"D","The production of suits stood at 15 million, which was well over those of dresses and coats at the beginning.","The production of suits stood at 15 million, which was well over that of dresses and coats at the beginning of the period.","⭐ production 是不可數 → that，不是 those；at the beginning of the period 要寫完整。"],
+[2,"W","After experiencing a peak at approximately 23 million in 1995, they started to decline until 2005, then they rebounded to almost 20 million.","After reaching a peak of approximately 23 million in 1995, it declined until 2005, and its figure rebounded to almost 20 million.","reach a peak OF（不是 experience a peak at）；started to decline → declined；⭐ 不要用 then 接句子 → , and its figure。"],
+[2,"A","Coat productions, however, followed a similar trend, rising from 10 million in 1990 to 15 million in 2010.","Dress production, however, followed a similar trend, rising from 10 million in 1990 to 15 million in 2010.","老師標「coat? dress?」：10→15 million 是 dresses 的數據，張冠李戴；production 不可數，不加 s。"],
+
+[3,"D","The pie charts depict the five different kinds of communication training taken by employees in an international company and the five distinct reasons why they participated in those training.","The pie charts depict the five different kinds of communication training taken by staff members in an international company, along with the five distinct reasons for participation in this training.","⭐ training 不可數，不能用 those；句子太長要延伸時用 along with；participation in。"],
+[3,"R","…while the second most popular options were part-time training held on weekends and self-tuition training. We can also notice that holiday travel was the main reason for the training by employees.","…while the second most favoured options were part-time training held on weekends and self-tuition training. We can also notice that holiday travel was the main reason for employees to attend training.","popular 前面已用過 → favoured；the training by employees 用法錯 → for + 人 + to attend training。"],
+[3,"R","Looking at the pie chart illustrating the sorts of communication training, part-time training in the evening was the most popular option, at 39%.","Nearly 40% of employees chose part-time training in the evening.","開頭過於複雜，直接省略；the most popular option 已重複多次；, at 39% 突兀 → 把數字寫進主句。"],
+[3,"D","The percentages of self-tuition and part-time training opened on weekends were the same, at 22%, which was around half as much as the proportion in part-time training in the evening.","The percentages of self-tuition and part-time training held on weekends were equivalent, each at 22%, which were around half as much as the proportion of part-time training in the evening.","⭐ 兩項同數字要加 each；主詞複數 → were；the proportion of（不是 in）；the same → equivalent。"],
+[3,"G","With the figure for intensive training standing at just over one tenth (12%), the percentage of distant learning was at a mere 5%.","The figure for intensive training stood at just over one-tenth (12%), and the percentage of distant learning was at a mere 5%.","with 前後要有關聯，這兩件事無因果 → 拆成 and；one-tenth 加連字號。"],
+[3,"G","Interestingly, employees attended the training due to holiday travel, which reached approximately half of the amount at 46%.","Interestingly, the majority of employees attended the training due to holiday travel, and this reason accounted for almost half of the total (46%).","which 指涉不明；half 不加 of；reached the amount 用法錯 → accounted for almost half of the total。"],
+[3,"W","Business travel made up 17%, well below that of holiday travel. In fact, the remaining three reasons represented similar numbers.","At the same time, business travel made up 17%, well below holiday travel. In fact, the remaining three reasons represented similar proportions.","比較的就是 business travel 本身，that of 要省略；不是數量 → proportions。"],
+
+[4,"G","The bar chart depicts the proportion of three different age groups of Japanese children engaged in four distinct types of activities in 2018.","The bar chart depicts the proportion of Japanese children in three age groups who engaged in four types of activities in 2018.","比例是「兒童」的比例，不是「年齡層」的；改成 who engaged in 的完整關係子句。"],
+[4,"A","It is clear that watching TV was the most popular activity among those different ages from 5 to 16 years old. We can also notice that playing computer games represented a significant decline as children grew older.","It is clear that watching TV was the most popular activity across all age groups. We can also notice that playing computer games became less common as children grew older.","⭐ 不同年齡層互相比較，沒有時間軸，不能講增減 → became less common；冗長 → across all age groups。"],
+[4,"D","Over 90% of Japanese children aged between 5 and 8 choose to watch TV, the highest proportion of all other activities.","Over 90% of Japanese children aged between 5 and 8 watched TV, the highest proportion among all activities.","2018 是過去 → watched；小孩看電視不用「選擇」看；of all other → among all activities。"],
+[4,"S","At the same time, children who watched TV saw the same percentages of the aged from 9 to 11 years old, and the aged from 12 to 16, each at 80%.","The percentages of children aged 9–11 and 12–16 who watched TV each stood at 80%.","⭐ 沒有上升下降不用 saw；句子文法破碎；the aged 不能接 from → children aged 9–11。"],
+[4,"S","Reading also saw the equivalent figure for the children aged 9 to 11 and aged 12 to 16, with the exception of the children aged 5 to 8.","Reading also followed the same pattern, with 70% of children in both the 9–11 and 12–16 age groups choosing this activity.","活動不會 saw a figure；改成 followed the same pattern + with + 數字補述。"],
+[4,"W","Riding the bike, however, made up a noticeable percentage of the aged group between 12 and 16, which was approximately 20% more than that of the aged groups between 9 and 11, and between 5 and 8, each at around 62%.","Riding a bike, however, made up a high percentage among the 12–16 age group, which was approximately 20% higher than that of the other two age groups, each at around 62%.","noticeable 不精準（高？低？）→ high；of → among；the aged group → the 12–16 age group；百分比用 higher 不用 more；兩個較少的一起說 → the other two age groups。"],
+[4,"D","The less common activity was playing computer games for those three age groups: aged from 5 to 8 at 60%, aged from 9 to 11 at about 55%, and aged 12 to 16 at 40%, with the lowest figure among the others.","The least common activity among the three age groups was playing computer games: children aged 5 to 8 at 60%, 9 to 11 at about 55%, and 12 to 16 at 40%.","三者以上用最高級 least；for those → among the；結尾 with the lowest figure 已講過，省略。"],
+
+[5,"G","The table illustrates that the numbers of passengers who took the seven most popular ranking airlines in the US in 1995 and 2005 and the rate grew over a decade.","The table illustrates the numbers of passengers who took the seven most popular airlines in the US in 1995 and 2005, along with the growth rate over the decade.","that 省略（後面不是子句）；ranking 多餘；and the rate grew 是破碎句 → along with the growth rate；特定十年用 the decade。"],
+[5,"S","However, the growth rate of JetBlue Airways stood at a dramatic increase from 1995 to 2005.","However, the growth rate of JetBlue Airways saw a dramatic increase from 1995 to 2005.","⭐ stood at 只接靜態數值，不接變化量。"],
+[5,"A","In 1995, there was the largest number of people opting for Delta Air Lines at 500,700, which was over ten times higher than that of JetBlue Airways, at 86,000, and Hawaiian Airlines at 100,000.","In 1995, there was the largest number of people opting for Delta Air Lines at 500,700, which was over five times that of JetBlue Airways, at 86,000.","500,700 ÷ 86,000 ≈ 5.8，不是十倍；⭐ X times higher than 意思不清 → 用 X times that of；後面補 Hawaiian 突兀。"],
+[5,"D","Southwest Airlines was the second most popular choice at 400,000 in the beginning. With United Airlines choosing by 300,000 people in 1995, it was more than double the numbers of American Airlines (150,000) and Alaska Airlines (120,000).","Southwest Airlines was the second most popular choice at 400,000 at the beginning. With United Airlines chosen by 300,000 people in 1995, its figure was more than double the figures for American Airlines (150,000) and Alaska Airlines (120,000).","at the beginning（不是 in）；航空公司是「被選」→ chosen；it 指涉不明 → its figure；the numbers of → the figures for。"],
+[5,"G","Noticeably, the number of passengers for JetBlue Airways increased rapidly to 300,000 in 2005, which showed a huge growth rate at 249%.","Noticeably, the number of passengers flying with JetBlue Airways increased rapidly to 300,000 in 2005, marking a remarkable 249% growth rate.","which 主詞不明 → 用 marking + 數字補述；for → flying with。"],
+[5,"S","By contrast, the growth rate for United Airlines saw a far lower rise at 33%, which was one-eighth that of JetBlue Airways.","By contrast, the growth rate for United Airlines was far lower, at 33%, which was about one-eighth that of JetBlue Airways (249%).","⭐ rate 不可接 saw；變化量用 by、終點用 to、靜態值用 at；分數比較加 about 並補被比較的數字。"],
+[5,"W","The remaining airlines’ growth rates were more than 100% but lower than 151%: Hawaiian Airlines at 150%, American Airlines at 127%, Alaska Airlines at 114%, and Delta Air Lines at 113%.","The growth rates of the other airlines ranged from 100% to 150%: Hawaiian Airlines at 150%, American Airlines at 127%, Alaska Airlines at 114%, and Delta Air Lines at 113%.","所有格太中文直翻 → the growth rates of the other airlines；區間直接用 ranged from X to Y。"],
+
+[6,"G","The bar chart depicts the number of tourists in three different countries visiting New Zealand in the years 1990 and 2009.","The bar chart depicts how many tourists from three different countries visited New Zealand in 1999 and 2009.","語序錯：讀起來像「國家在拜訪紐西蘭」→ tourists from…；年份 1990 寫錯 → 1999；the years 多餘。"],
+[6,"S","…the numbers of tourists from the UK and the US showed a significant increase over a decade…","…the numbers of tourists from the UK and the US rose significantly over the decade…","⭐ the number of 後不接 showed / experienced / saw → rose significantly；特定那十年用 the decade。"],
+[6,"A","…from 1,000,000 in 1999 to 1,600,000 in 2009 and from 8,000,000 in 1999 to 1,500,000 in 2009, respectively.","…from 1 million and 0.8 million in 1999 to 1.6 million and 1.5 million in 2009.","8,000,000 寫錯（應為 800,000，差十倍）；兩組數據合併成一個 from…to…，年份各寫一次，respectively 刪掉。"],
+[6,"S","Japanese tourists had the highest number, at 1,500,000 at the beginning, decreasing to…","The figure for Japanese tourists was the highest at the beginning of the period, at 1,500,000, decreasing to…","老師：「遊客不會有最高數字」→ 主詞用 the figure for；兩個 at 連在一起很卡；at the beginning of the period。"],
+[6,"R","Looking at the line graph, in 1999, as people spent their holiday in New Zealand, the number of tourists who opted to stay at resorts, at about 1,600,000, was…","Looking at the line graph, the number of tourists who opted to stay at resorts in 1999, at about 1,650,000, was…","as people spent their holiday in New Zealand 是突兀句，整張圖就在講度假，刪掉；年份移進主句。"],
+[6,"W","The figure for tourists choosing to stay at resorts peaked in 2004, at 2,450,000.","The figure for tourists choosing to stay at resorts reached a peak of 2,450,000 in 2004.","⭐ peak 不接 at：peaked in 2004 ／ peaked in 2004, with 2,450,000 ／ reached a peak of 2,450,000。"],
+[6,"W","…the numbers of tourists staying at resorts and backpacking became the same, at around 1,005,000 in 2009.","…the numbers of tourists staying at resorts and backpacking became equivalent, each at around 1,050,000 in 2009.","the same → equivalent；兩項同數字加 each；1,005,000 可能漏一位，請對圖。"],
+
+[7,"W","It is clear that a famous tourist destination was constructed to become more suitable for visitors…","It is clear that the tourist attraction became better equipped for visitors…","前文已介紹過 → the；destination → attraction；was constructed to become 繞，直接用 became。"],
+[7,"D","…with more amenities sited (sculpture, cafe, car park and hotel) over the ten years.","…with several new amenities built, namely a sculpture, a café, a car park and a hotel, over the ten years.","單數可數名詞放進句子都要冠詞；sited 強調選址，新建用 built / added。"],
+[7,"R","We can also notice that the heritage railway was located in the same place and was not moved.","We can also notice that the heritage railway remained in the same place between 2000 and 2010.","兩段說同一件事 → remained；不變也要寫時間範圍。"],
+[7,"R","…the centre of the popular tourist destination…","…the centre of the site…","地點已明確，不要重複完整名稱。"],
+[7,"A","…in the north-west area of the gift shop…","…to the northeast of the gift shop…","方位與圖不符；to the northeast of＝在外面的相對方位，in the northeastern part of＝在內部。"],
+[7,"A","…some trees planted to the north of it.","…trees planted to the south of it.","方位與圖不符（應為 south）；some 可省略。"],
+[7,"W","The heritage railway was situated in the east of the map, and the river was in the north of the map.","The heritage railway lay on the eastern side, and the river lay to the north.","side 配 on → on the eastern side；不要一直寫 of the map；換用 lie / run。"],
+[7,"W","Both sites, however,  remained in the same location between 2000 and 2010.","Both features remained unchanged between 2000 and 2010.","河流和鐵路合稱 features 較貼切；沒有轉折不必用 however；刪多餘空格。"],
+[7,"D","…the popular tourist destination added some facilities…","…several facilities had been added to the tourist attraction…","設施是「被加」到景點 → 被動語態。"],
+[7,"W","The gift shop was placed by the sculpture.","The gift shop had been replaced by a sculpture.","placed＝放置，replaced＝取代；A was replaced by B：A 消失、B 取代。"],
+[7,"D","…the number of trees in the south was increased.","…the number of trees in the south had increased.","報告數量變多用主動 increased，不需要被動。"],
+[7,"D","As the river is still in the same location, …","…the river remained unchanged.","比較兩個過去時間點 → 過去式。"],
+[7,"W","…the guardrail was positioned in the north to isolate the popular tourist area.","…a guardrail had been built along the river.","沿河比 in the north 清楚；isolate 暗示隔離目的，圖上看不出來。"],
+
+[8,"R","The diagram illustrates the process of how sand dunes are formed.","The diagram illustrates how sand dunes are formed.","how 子句已表示過程，the process of 重複；或寫 the process of sand dune formation，二選一。"],
+[8,"W","…the formation of sand dunes falls into three stages…","…the formation of sand dunes involves three main stages…","搭配建議 involves / contains three main stages。"],
+[8,"G","…, and they are shaped by wind.","…, and sand dunes are formed mainly with the help of wind.","they 緊接 stages，會被誤讀成「階段」→ 直接重提 sand dunes。"],
+[8,"D","the sand particles / the wind / the wet sand / the other sand dunes","sand particles / wind / wet sand / other sand dunes","泛指材料、風、沙丘時不加 the（特指前面提過的才加）。"],
+[8,"W","…wet sand, which is included in the dry ground…","…wet sand, which is surrounded by dry ground…","included in＝被包含在內，要表達「四周是乾地」→ surrounded by。"],
+[8,"D","…from the initial layer to the second layer…","…from the initial layer to the following layers…","後續不只一層 → following layers（複數）。"],
+[8,"G","…after the first one is higher than the second one…","…after the first dune becomes higher than the others…","first one / second one 指涉不清 → 寫出 dune；比較對象是其餘所有沙丘 → the others。"],
+[8,"R","Interestingly, in the second stage diagram, …","（刪掉這段引入，直接描述圖上的特徵）","不需要「在第二張小圖中」這種引入。"],
+[8,"S","…each layer of sand particles from bottom to top shows a descending amount of sand particles.","…the number of sand particles in each layer decreases from bottom to top.","數量當主詞 + decreases；particles 可數用 number 不用 amount；from bottom to top 放句尾。"],
+[8,"G","While the number of sand particles does not align with the regulation, …","Sand particles are then moved by the wind to another patch of wet sand behind the first dune.","regulation 語意不清，圖上沒有這個條件 → 刪掉，直接寫下一步。"],
+[8,"D","…additional sand particles would be transferred…","…additional sand particles are moved…","描述一般自然過程用現在式；moved 比 transferred 直接。"],
+[8,"D","…to the wet sand behind.","…to another patch of wet sand behind the first dune.","sand 不可數，用 a patch of；behind 要寫參照物。"],
+[8,"W","…sand dunes are almost complete.","…sand dunes are formed.","almost complete 像工程快完工；沙丘是「形成」。"],
+[8,"D","…in the desert or on the coast.","…in deserts or on coasts.","泛指這類環境用複數。"],
+
+[9,"S","After overtaking the figure for Philippines in 2000, it represented a dramatic rise to about 75% in 2020.","After overtaking the figure for the Philippines in 2000, the figure then rose significantly to around 75% in 2020.","比例不能 represent a rise → 直接用 rose；國名 the Philippines 要加 the。"],
+[9,"A","The share of the population in Philippines fluctuated to about 41% over the 40 years.","The figure for the Philippines peaked at just under 50% in 1990 before falling to around 43% in 2010.","fluctuated to 不成立，而且數據描述不準：先升到近 50% 再降到約 43%。"],
+[9,"D","…it was presumed to become the second high figure at roughly 60% in 2040.","…it is expected to become the second-highest figure at roughly 60% in 2040.","詞性：second-highest（最高級＋連字號）；預測用 is expected to。"],
+[9,"G","As for the proportion of people in Thailand showed a slight rise…","As for Thailand, the proportion rose slightly… ／ The proportion in Thailand rose slightly…","As for X 後面要接完整句，不能直接接 showed。"],
+
+[10,"G","One person per household represented the least proportion, this figure declined well over then one-fifth of total from 17% to 2%.","By contrast, the proportion of one-person households fell sharply from 17% to just 2%.","逗號硬接兩個句子；well over then one-fifth of total 無法理解，也不需要另算比例。"],
+[10,"S","…5 people per household has a rise…","…the proportion of five-person households rose…","has a rise 不自然 → rose / increased；主詞寫成 the proportion of five-person households。"],
+[10,"A","…a rise to 16%.","…rose from 8% to 13%.","圖上是 13%，不是 16%。"],
+
+[11,"G","…the subject which middle school students love the most shows a noticeable difference…","Students at the two schools showed markedly different subject preferences.","太繞；overview 的重點是「兩校偏好很不同」。"],
+[11,"W","…the most attractive subject…","…the most popular subject…","attractive 不用來形容最喜歡的科目。"],
+[11,"S","Just over 70% of students’ favorite subject … is Sport.","Just over 70% of students at School A chose sport as their favourite subject.","70% 指的是「學生」，不是「學生最喜歡的科目」。"],
+[11,"W","…seven times as much as high…","…around seven times as high as the figure for School B…","as much as 和 as high as 混在一起。"],
+[11,"W","Drawing and Literature are much more famous by students…","Drawing and literature were much more popular among students at School B.","科目不是 famous by students → popular among / with students。"],
+[11,"A","Drawing: about 38% for school B ／ Literature: roughly 50% for school B","Drawing accounted for around 50% in School B, while literature stood at around 37%.","Drawing 和 Literature 的數字寫反了，影響 Task Achievement。"],
+[11,"D","Science … was … but it is…","Science, however, is the least…","時態前後不一致；圖沒有時間 → 全篇用現在式最簡單。"],
+[11,"G","As for the figure for Math represented…","Math showed the smallest difference between the two schools…","As for X 後面不能直接接 represented。"],
+[11,"W","…the lowest distinction…","…the smallest difference…","distinction 不是「數值差距」。"],
+
+[12,"W","…took well over the figure for women…","…was three times the figure for women…","數字不會 take over 另一個數字。"],
+[12,"D","…over ten-time then that of 2007…","…more than ten times the 2007 figure…","times 不是 time；than 不是 then；331,000 只比 32,000 的十倍多一點。"],
+
+[13,"W","…they all give a job offer. ／ The last step is giving a job offer.","…they all make a job offer. ／ The final step is making a job offer.","搭配是 make a job offer。"],
+[13,"G","For Company A, it starts with… ／ For Company C, it uses external recruitment.","Company A’s process starts with… ／ Company C uses external recruitment.","For X, it… 結構多餘，公司本身不會 start → 直接用主詞。"],
+[13,"D","There are advertisement by agents…","This involves advertising by agents…","advertisement 可數要加冠詞或複數；改用 involves advertising 更自然。"],
+[13,"W","…the process reaches the job offer.","…the process ends with a job offer.","流程是 ends with，不是 reaches。"],
+[13,"D","…the same with the other companies.","…the same as in the other companies.","the same as，不是 the same with。"],
+
+[14,"W","…the entrance still stays at the same position.","…the entrance remains in the same position.","remain in the same position。"],
+[14,"D","…a coffee table is put in this area.","…there is now a coffee table in this area. ／ …a coffee table now occupies this area.","is put 聽起來像正在放；描述現況用 there is now。"],
+[14,"W","…the local reference books have changed to new books.","…the local reference books have been replaced by new books.","設施不會 change to 別的東西 → have been replaced by。"],
+[14,"D","…its position is more near the back.","…it is located further towards the back.","比較級錯：more near ✗ → further towards。"],
+[14,"S","The book display also has a change of its size and position.","The book display has also changed in size and position.","不要把動詞變成 has a change 的名詞片語 → 直接用 changed。"],
+
+[15,"D","The figure of non-English-speaking people… ／ The figure of native Londoners…","The figure for non-English-speaking people… ／ The figure for native Londoners…","⭐ 重複犯：the figure FOR，不是 of。"],
+[15,"S","…it had a decrease to 2%.","…it fell to 2%.","had a decrease 不自然 → 直接用 fell。"],
+[15,"W","…their unemployment rate kept in the lowest level.","…their unemployment rate remained the lowest.","keep in the lowest level 不是英文的說法 → remained the lowest。"]
+];
+
+const KEY="task1-error-practice-v1";
+let store={};
+try{store=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+let curCat="ALL";
+const list=document.getElementById("list");
+
+// category buttons
+const catsEl=document.getElementById("cats");
+function count(c){return DATA.filter(d=>c==="ALL"||d[1]===c).length}
+[["ALL","全部"],...Object.entries(CATS).map(([k,v])=>[k,v.name])].forEach(([k,name])=>{
+  const b=document.createElement("button");
+  b.textContent=`${name}（${count(k)}）`;b.dataset.k=k;
+  if(k==="ALL")b.classList.add("on");
+  b.onclick=()=>{curCat=k;[...catsEl.children].forEach(x=>x.classList.toggle("on",x===b));apply()};
+  catsEl.appendChild(b);
+});
+document.getElementById("legend").innerHTML=Object.entries(CATS).map(([k,v])=>`<div><span class="chip cat c-${k}">${v.name}</span> ${v.tip}</div>`).join("");
+
+// chart select
+const sel=document.getElementById("chart");
+sel.innerHTML=`<option value="ALL">全部圖表</option>`+Object.entries(CHARTS).map(([k,v])=>`<option value="${k}">${k}. ${v}（${DATA.filter(d=>d[0]==k).length}）</option>`).join("");
+sel.onchange=apply;
+document.getElementById("onlyTodo").onchange=apply;
+
+// summary table
+(function(){
+  let h="<table class='sum'><tr><th>圖表</th>"+Object.values(CATS).map(c=>`<th>${c.name}</th>`).join("")+"<th>合計</th></tr>";
+  Object.entries(CHARTS).forEach(([k,v])=>{
+    const rows=DATA.filter(d=>d[0]==k);
+    h+=`<tr><td>${k}. ${v}</td>`+Object.keys(CATS).map(c=>{const n=rows.filter(d=>d[1]===c).length;return `<td>${n||""}</td>`}).join("")+`<td><b>${rows.length}</b></td></tr>`;
+  });
+  h+="<tr><td><b>合計</b></td>"+Object.keys(CATS).map(c=>`<td><b>${DATA.filter(d=>d[1]===c).length}</b></td>`).join("")+`<td><b>${DATA.length}</b></td></tr></table>`;
+  document.getElementById("sum").innerHTML=h;
+})();
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+DATA.forEach((d,i)=>{
+  const [ch,cat,wrong,right,why]=d;
+  const st=store[i]||{};
+  const el=document.createElement("div");
+  el.className=`card b-${cat}`+(st.done?" done":"");
+  el.dataset.i=i;el.dataset.cat=cat;el.dataset.chart=ch;
+  el.innerHTML=`<div class="meta"><span class="chip">#${i+1}</span><span class="chip">${ch}. ${CHARTS[ch]}</span><span class="chip cat c-${cat}">${CATS[cat].name}</span></div>
+  <div class="wrong">${esc(wrong)}</div>
+  <textarea placeholder="在這裡寫你的訂正句…">${esc(st.text||"")}</textarea>
+  <div class="row"><button class="toggle">看答案</button><label><input type="checkbox" class="done" ${st.done?"checked":""}> 已掌握</label></div>
+  <div class="ans"><div class="right">${esc(right)}</div><div class="why">${esc(why)}</div></div>`;
+  el.querySelector("textarea").oninput=e=>{store[i]={...(store[i]||{}),text:e.target.value};save()};
+  el.querySelector(".toggle").onclick=e=>{const a=el.querySelector(".ans");a.classList.toggle("show");e.target.textContent=a.classList.contains("show")?"收起答案":"看答案"};
+  el.querySelector(".done").onchange=e=>{store[i]={...(store[i]||{}),done:e.target.checked};save();el.classList.toggle("done",e.target.checked);apply()};
+  list.appendChild(el);
+});
+
+function apply(){
+  const c=sel.value,todo=document.getElementById("onlyTodo").checked;
+  let shown=0;
+  [...list.children].forEach(el=>{
+    const i=el.dataset.i,ok=(curCat==="ALL"||el.dataset.cat===curCat)&&(c==="ALL"||el.dataset.chart===c)&&(!todo||!(store[i]||{}).done);
+    el.classList.toggle("hide",!ok);if(ok)shown++;
+  });
+  const done=Object.values(store).filter(s=>s.done).length;
+  document.getElementById("progressText").textContent=`顯示 ${shown} 句｜已掌握 ${done} / ${DATA.length}`;
+  document.getElementById("progress").style.width=(done/DATA.length*100)+"%";
+}
+document.getElementById("openAll").onclick=()=>list.querySelectorAll(".card:not(.hide)").forEach(el=>{el.querySelector(".ans").classList.add("show");el.querySelector(".toggle").textContent="收起答案"});
+document.getElementById("closeAll").onclick=()=>list.querySelectorAll(".card").forEach(el=>{el.querySelector(".ans").classList.remove("show");el.querySelector(".toggle").textContent="看答案"});
+document.getElementById("shuffle").onclick=()=>{const a=[...list.children];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}a.forEach(x=>list.appendChild(x))};
+document.getElementById("reset").onclick=()=>{if(confirm("確定清除所有訂正句與勾選？")){store={};save();location.reload()}};
+apply();
+</script>
+</body>
+</html>

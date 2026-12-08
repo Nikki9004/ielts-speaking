@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task 2 錯句訂正練習</title>
+<style>
+  body{font-family:"Segoe UI","Microsoft JhengHei",sans-serif;max-width:980px;margin:0 auto;padding:20px;background:#f7f7f5;color:#222;line-height:1.6}
+  h1{font-size:26px;margin:0 0 4px}
+  .sub{color:#666;margin:0 0 14px;font-size:14px}
+  .panel{background:#fff;border:1px solid #ddd;border-radius:10px;padding:14px 16px;margin:14px 0}
+  .panel h2{font-size:17px;margin:0 0 8px}
+  .panel summary{cursor:pointer}
+  .cats{display:flex;flex-wrap:wrap;gap:6px}
+  .cats button,.tools button{border:1px solid #bbb;background:#fff;border-radius:16px;padding:4px 12px;font-size:14px;cursor:pointer}
+  .cats button.on{background:#2457a6;color:#fff;border-color:#2457a6}
+  .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:14px}
+  select{padding:5px 8px;border-radius:6px;border:1px solid #bbb;font-size:14px;max-width:100%}
+  .bar{height:10px;background:#e5e5e5;border-radius:6px;overflow:hidden;margin-top:8px}
+  .bar div{height:100%;background:#17803d;width:0}
+  table.sum{border-collapse:collapse;width:100%;font-size:13px}
+  table.sum th,table.sum td{border:1px solid #e3e3e3;padding:4px 6px;text-align:center}
+  table.sum th:first-child,table.sum td:first-child{text-align:left}
+  table.sum th{background:#eef3fb}
+  .legend{font-size:13px;color:#555;margin-top:8px}
+  .card{background:#fff;border:1px solid #ddd;border-left:6px solid #999;border-radius:10px;padding:12px 16px;margin:12px 0}
+  .card.done{opacity:.55}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;margin-bottom:6px}
+  .chip{border-radius:4px;padding:1px 8px;background:#eef3fb;color:#2457a6}
+  .chip.cat{color:#fff}
+  .wrong{color:#b3261e;font-size:16px}
+  .wrong::before{content:"✗ 我寫的：";color:#999;font-size:13px}
+  .q{color:#555;font-size:13px;margin-top:4px}
+  textarea{width:100%;box-sizing:border-box;min-height:58px;margin:8px 0;padding:8px;border:1px solid #bbb;border-radius:6px;font-size:15px;font-family:inherit}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px}
+  .row button{border:none;background:#2457a6;color:#fff;border-radius:6px;padding:5px 12px;cursor:pointer;font-size:14px}
+  .ans{display:none;margin-top:8px;border-top:1px dashed #ccc;padding-top:8px}
+  .ans.show{display:block}
+  .right{color:#17803d;font-size:16px}
+  .right::before{content:"✓ 訂正：";color:#999;font-size:13px}
+  .why{color:#5d4037;font-size:14px;margin-top:4px}
+  .why::before{content:"💡 ";}
+  .c-T{background:#b3261e}.b-T{border-left-color:#b3261e}
+  .c-L{background:#c25400}.b-L{border-left-color:#c25400}
+  .c-W{background:#1565c0}.b-W{border-left-color:#1565c0}
+  .c-G{background:#6a1b9a}.b-G{border-left-color:#6a1b9a}
+  .c-M{background:#607d8b}.b-M{border-left-color:#607d8b}
+  ul.tight{margin:4px 0 0 18px;padding:0;font-size:14px}
+  ul.tight li{margin:2px 0}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<h1>Task 2 錯句訂正練習</h1>
+<p class="sub">來源：task2／Task2 Nikki.docx 裡老師的紅字批改（12 篇大作文＋中文論點大綱），以及食物浪費、犯罪坐牢 vs 工作兩篇的 6.5 分批改。先看錯句，自己改寫或寫出問題在哪，再按「看答案」對照。打勾「已掌握」後會淡化；寫的內容與勾選會自動存在這台電腦的瀏覽器裡（請直接用 Chrome／Edge 開檔）。</p>
+
+<div class="panel">
+  <h2>錯誤類型</h2>
+  <div class="cats" id="cats"></div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <label>文章：<select id="essay"></select></label>
+    <label><input type="checkbox" id="onlyTodo"> 只看未掌握</label>
+    <button id="openAll">全部展開答案</button>
+    <button id="closeAll">全部收起</button>
+    <button id="shuffle">隨機排序</button>
+    <button id="reset">清除我的紀錄</button>
+  </div>
+  <div class="tools" id="progressText"></div>
+  <div class="bar"><div id="progress"></div></div>
+</div>
+
+<details class="panel">
+  <summary><b>老師總評與你反覆出現的問題</b></summary>
+  <h2 style="margin-top:10px">你最常犯的六類小錯（老師整理）</h2>
+  <ul class="tight">
+    <li>① 單複數、可數／不可數（behaviour、art、clothing、support 不加 s）</li>
+    <li>② 主詞動詞一致（clothing suits、this helps）</li>
+    <li>③ 拼字（individuals、Western、different、white、countries）</li>
+    <li>④ 冠詞 a / an / the</li>
+    <li>⑤ 介系詞（dress in、on different occasions、play a role in）</li>
+    <li>⑥ 比較級（easier，不是 more easy）</li>
+    <li>＋ 單字之間的空格錯誤很頻繁（ca n be、cult ural）</li>
+  </ul>
+  <h2 style="margin-top:12px">內容與邏輯的共同問題</h2>
+  <ul class="tight">
+    <li>兩個問句的題目，常漏答其中一問。</li>
+    <li>一段塞太多不同中心，讀起來像清單。</li>
+    <li>常從 A 直接跳到 C，缺中間的「為什麼／怎麼會」。</li>
+    <li>例子只和主題有關，沒有真正證明上一句。</li>
+    <li>過度換字、用花俏大字，搭配反而不自然；老師多次提醒「AI 味太重」。</li>
+  </ul>
+  <h2 style="margin-top:12px">固定檢查法</h2>
+  <p style="font-size:14px;margin:4px 0">Topic sentence → Why? → What does this lead to? → Example（有用才放）→ 回扣題目。一句話一個點子，主詞＋動詞，越簡單越好。</p>
+  <h2 style="margin-top:12px">各篇老師總評</h2>
+  <ul class="tight" id="overall"></ul>
+</details>
+
+<details class="panel">
+  <summary><b>統計：每篇犯了哪類錯</b></summary>
+  <div id="sum" style="overflow-x:auto;margin-top:8px"></div>
+</details>
+
+<div id="list"></div>
+
+<script>
+const CATS={
+  T:{name:"審題與立場",tip:"漏答其中一問、離題、沒有選邊站、說 several reasons 卻只寫一點"},
+  L:{name:"邏輯與段落",tip:"缺 topic sentence、重複敘述、A 直接跳 C、例子對不上、點子沒延伸或沒回扣題目"},
+  W:{name:"用字與搭配",tip:"過度換字、模糊大字、中式英文、太口語、多餘的字"},
+  G:{name:"文法",tip:"單複數／可數、主謂一致、時態、被動、介系詞、冠詞、詞序、代名詞指代不清"},
+  M:{name:"拼字・空格・標點",tip:"拼字、單字間空格、逗號、大小寫、拼法前後不一致"}
+};
+const ESSAYS={
+  1:"Parenting｜父母給孩子一切",
+  2:"Robots｜機器人做家事與工作",
+  3:"Clothing｜西式服裝取代傳統服裝",
+  4:"Government｜年輕人擔任政府要職",
+  5:"Advertising｜廣告與商品銷量",
+  6:"Cooperation A｜國際合作：貿易 vs 環保",
+  7:"Cooperation B｜重大問題需要國際合作",
+  8:"Respect｜缺乏尊重與反社會行為",
+  9:"Museums｜博物館展本國 vs 外國藝術",
+  10:"Tourism｜遊客能否負責任",
+  11:"Consumer goods｜商品生產與環境",
+  12:"Cosmetic surgery｜整形手術",
+  13:"Crime｜教育預防犯罪",
+  14:"中文論點大綱｜ABC 邏輯練習",
+  15:"Food waste｜食物浪費的原因與解決（6.5）",
+  16:"Prison vs work｜罪犯坐牢 vs 強制工作（6.5）"
+};
+const OVERALL={
+  1:"點子過於重複、贅句過多；一句話一個點子、主詞＋動詞、越簡單越好。",
+  2:"結論段過於侷限；需寫得很針對性。",
+  3:"第二段寫得稍雜亂、論點不夠強、句子太長；單複數、拼字問題持續存在。",
+  4:"連結鏈非常微弱，塞了很多大字但論點不足。",
+  5:"① 沒有 topic sentence ② 代名詞不清楚 ③ 主詞不清楚。",
+  7:"整篇 AI 味過重，用了過多花俏寫法；重點仍出在點子；空格錯誤過於頻繁。",
+  8:"缺少 topic sentence；AI 味稍重，建議先用自己有限的文法書寫——原本寫得不錯，依靠 AI 反而會漏寫。",
+  9:"試著刪減贅字、贅句。寫得很好。",
+  10:"寫得很好，注意舉例問題，七分水準。",
+  15:"預估 6.5（TR 6／CC 7／LR 6／GRA 6）。結構清楚、兩問都有回答，原因寫得不錯；弱點是用字搭配、文法控制，以及解決方法不夠實際。簡單、實際、解釋清楚的方法，比野心大但推理弱的政策更有價值。",
+  16:"預估 6.5（TR 6／CC 7／LR 6／GRA 6）。結構清楚，「有工作 → 不再犯罪」的因果很有說服力，也沒把論點推太遠。最大問題是審題：題目比的是「坐牢」vs「不坐牢、改成強制工作」，你第二段卻寫成「在監獄裡學技能」。另外搭配詞不準（secure a skill、support their living cost）。"
+};
+// [文章, 類型, 我寫的, 訂正, 為什麼]
+const DATA=[
+// 1 Parenting
+[1,"T","People have different perspectives about how much parents should provide for their children and how much their children can do.","改寫題目時只講題目的主題，不要自己加入「孩子能做多少」。","老師：小離題。Introduction 第一句要緊扣題目。"],
+[1,"T","I believe this definitely has several negative impacts on young people, resulting in the younger generation not having the ability to distinguish between needs and wants.","開頭要同時回答題目的兩個問句。","老師：沒回答到第二個問號。兩問題目在 Introduction 就要兩問都表態。"],
+[1,"G","…several negative impacts on young people, resulting in the younger generation not having the ability…","…several negative impacts on young people, which results in young people not being able to…","老師：指代不清，用 which results；the younger generation 要用複數、非指定。"],
+[1,"W","If children grow up in an environment that is built wrongly by parents…","If children grow up in an unhealthy environment created by their parents…","環境不會「建造」，wrongly 也不清楚是什麼錯。"],
+[1,"G","…they will have negative effects and detrimental influences in the long run.","…children could be negatively affected in the long run.","孩子不會「擁有」影響，要用被動；and 前後意思一樣，擇一即可。"],
+[1,"L","For example, children should follow the queue waiting for lunch, but spoiled pupils do not follow the sequence and cut the line.","刪掉後半句，例子要直接和「父母教育」有關。","老師：與前句意思重疊，此段和父母教育沒有直接關聯。"],
+[1,"W","…but this behavior is annoying to others.","…but this behaviour can annoy others.","用動詞 annoy 更直接。"],
+[1,"G","Since spoiled children's behaviors are hated by others…","Since spoiled children's behaviour…","behaviour 不可數，不加 s。"],
+[1,"L","…are hated by others…","刪除，或改成較溫和、且有新資訊的說法。","老師：過於強烈，且和前一句意思相同。"],
+[1,"G","…they hardly would build friendships…","…they would hardly build friendships…","詞序：助動詞 would 放在 hardly 前面。"],
+[1,"G","…lack socialization in their childhood and school time.","…in their childhoods and school years.","主詞是複數 they → childhoods；school time 改 school years。"],
+[1,"G","This may impact a child's personal development as they become an adult.","When they become adults, they might engage in criminal behaviour due to an unsupported personal development at an early age.","a child's 和 they 前後不一致，全部用複數。"],
+[1,"L","As parents overindulge their children, these children may become too self-centered because their parents continually fulfill their desires…","先寫一句 topic sentence 說出這段要證明什麼，再解釋；as 和 because 只留一個。","老師：缺少 topic sentence；連接詞太多，as 和 because 意思一樣，前後句子一樣。"],
+[1,"W","As a result, they may not only find it difficult to build good relationships but also be less willing to help others.","As a result, they may find it difficult to build good relationships and be less willing to help others.","老師：not only…but also 在這裡不建議用。"],
+[1,"W","If these kinds of people keep increasing…","If the number of such people keeps increasing…","「種類」不會上升，是人數上升。"],
+[1,"W","…people will support each other less…","（建議）…mutual support in society may weaken…","老師：中式英文。"],
+// 2 Robots
+[2,"G","People have different perspectives about robots which help individuals do a range of housework and jobs.","It is true that robots can help individuals do a range of housework and jobs. ／ …about whether robots can help…","老師：首句建議用 It is true that…；which 改 whether robots can。"],
+[2,"W","Although robots can make people's lives more convenient, I believe there are several negative influences.","Although robots can make our daily lives more convenient, I believe they have several negative influences.","people's 省略；there are 改 they have，主詞清楚。"],
+[2,"M","…humans have heavy dependency on robots such as vacuum robots…","…on robots, such as vacuum robots…","such as 前面加逗號。"],
+[2,"W","…automatic vacuum cleaners are very common that most families would buy at least one robot at home.","…automatic vacuum cleaners are so common that most families have one at home.","very…that ✗ → so…that；buy at least one robot 改 have one。"],
+[2,"W","…saving people's time to do more meaningful things.","…saving our time so we can do more meaningful things.",""],
+[2,"L","For example, when there is an infant at home, parents need to change a diaper or take care of their baby.","For example, when time is saved, parents can focus on taking care of their children rather than spending time doing tedious chores.","老師：太突兀、不連貫，例子要接回「省時間」。"],
+[2,"G","Compared with human manually assemble products, industrial robots not only manufacture them more efficiently but also have significantly higher production.","In addition, compared with humans, industrial robots can not only assemble products more efficiently but also significantly increase production.","compared with 後面接名詞；動詞要一致清楚。"],
+[2,"W","If the demand for smart machineries is constantly increasing…","If the demand for robots is constantly increasing…","老師：過度換字，machinery 也不可數。"],
+[2,"G","Firstly, people rely on those automatic vacuum cleaners, resulting in people losing basic abilities and decreasing opportunities for family interaction.","Firstly, when people rely on automatic vacuum cleaners, they might lose…","basic abilities 過度模糊；人不會 decrease，要說清楚是什麼減少。"],
+[2,"G","…doing housework is the way to encourage family relationships…","…doing housework is a way to encourage family relationships…","不是唯一方法 → a way。"],
+[2,"G","…whereas automatic robots finish all of the housework which may affect family bonding time.","…whereas when robots finish housework, it may lead to less family time.","非限定要加逗號；automatic、all of the 省略；這個點子可以直接當 Firstly。"],
+[2,"L","Secondly, with numerous industrial robots used by companies, this may cause pollution to air, soil and groundwater.","…air, soil and water pollution may be caused…（並且要解釋機器人為什麼造成污染）","老師：改成被動，而且此段沒有解釋。"],
+[2,"G","While we live in this polluted environment, it would have negative impacts on our health…","If we lived in this polluted environment, it would have negative impacts on our health…","假設語氣：If + 過去式 + would。"],
+[2,"G","…allow people to have higher quality of life…","…allow people to have a higher quality of life…","a higher quality of life 要冠詞。"],
+[2,"W","…over-reliance on robots may lead to influencing relationships between family members…","…may lead to the deterioration of relationships between family members…","lead to 後面接名詞，influencing 意思也太空。"],
+[2,"W","…may pose environmental issues and people's health.","…may pose environmental threats to our health.","pose a threat to 是固定搭配。"],
+// 3 Clothing
+[3,"G","This is an Western style…","This is a Western-style…","Western 子音開頭用 a；Western-style 當形容詞要連字號、W 大寫。"],
+[3,"G","…people are more likely to dress western style clothes…","…people are more likely to dress in Western-style clothes…","dress in ＋衣服，或直接用 wear。"],
+[3,"T","Although preserving traditional attire is crucial, I believe this offers a positive development for several reasons.","開頭先回答「為什麼會這樣」，再表態；this 要指清楚；offers 改 represents。","老師：沒回答到第一個問號（原因）；this 指什麼不清楚。"],
+[3,"W","…traditional clothing is not really practical to wear on a daily basis.","…traditional clothing is not particularly practical to wear on a daily basis.","really 太口語。"],
+[3,"W","…when I went to work, it was kind of weird to discover one of my colleagues wearing his traditional clothing…","For example, when I was at work, formal attire was required. However, one of my colleagues was wearing traditional clothing, which was seen as disrespectful in the workplace.","kind of weird 極不正式；例子要和「不實際」有關聯。"],
+[3,"G","…a range of the details of garments depend on intricate handiwork such as sewing skills.","…a range of details of these garments depend on intricate handiwork and advanced sewing skills.","the 省略；such as 後面沒有真正舉例。"],
+[3,"G","…the price of attire becomes too high for people to purchease.","…the prices of such attire become too high for people to afford.","price 複數、動詞跟著改；purchease 拼錯，「買不起」用 afford。"],
+[3,"G","Moreover, various traditional clothing uses animal fur…","Moreover, some traditional garments are made from animal fur…","various 只能接可數名詞；clothing 不可數。"],
+[3,"T","…uses animal fur, which may represent bravery but seriously harm innocent animals.","刪掉這個論點。","老師：意義不明；整理時也提到 animal fur 偏離主要問題。"],
+[3,"L","Body 1 同時寫了：不實穿＋價格貴＋動物毛皮。","一段只寫一個中心：Topic sentence → Explanation → Result → Example。","老師：一段有三個不同中心，讀起來像清單，不是推導。"],
+[3,"L","As for whether this is a positive development, I firmly believe western style clothing suit modern lifestyle better.","On the other hand, I believe Western-style clothing suits modern lifestyles better.","老師：As for… 這句沒有用處；firmly 省略。"],
+[3,"G","…western style clothing suit modern lifestyle better.","…Western-style clothing suits modern lifestyles better.","clothing 不可數視為單數 → suits；lifestyles 複數。"],
+[3,"G","…since western style clothing become dominant in modern society…","…since Western-style clothing has become dominant in modern society…","since 表示到現在的變化 → 現在完成式。"],
+[3,"G","…it is way more easy to get them such as online shopping and physical clothing store.","…it is much easier to get them through online shopping and physical clothing stores.","比較級 easier；way 太口語；such as 後面沒有東西可舉例 → through；stores 複數。"],
+[3,"G","…they can be mixed and matched in differect occasion.","…they can be worn on different occasions without compromising formality and comfort.","on occasions；occasions 複數；differect 拼錯。"],
+[3,"M","…with a basic combination: whilte t-shirt and jeans…","…with a basic combination: a white T-shirt and jeans…","white 拼字；T-shirt 的 T 大寫；加 a。"],
+[3,"G","…I can save my time to enjoy a leisurely breakfast…","…I can save time and enjoy a leisurely breakfast…","my 省略；to 改 and。"],
+[3,"G","…as western style dress is produced on a large scale, it offe an affordable price for people to buy.","As Western-style clothing is produced on a large scale, it is available at affordable prices.","it 主詞不明（衣服不會提供價格）；offers 拼錯；prices 複數。"],
+[3,"M","…a positive development for individauls to wear westetn style clothing more.","…a positive development for individuals to wear Western-style clothing more often.","拼字；more often 是「更常穿」，more 是「穿更多」。"],
+// 4 Government
+[4,"W","…I believe appointing young people to such positions…","…I believe appointing young adults to such positions…",""],
+[4,"W","…experienced seniors have some benefits for important positions in the government.","…experienced seniors can bring certain benefits when holding important positions in the government.","「有經驗的員工有優勢給職位」不通順。"],
+[4,"G","Firstly, with accumulating extensive experience…","Firstly, with accumulated extensive experience…","已經累積 → 過去分詞 accumulated。"],
+[4,"L","…they may have a better understanding of political procedures.","…they may have a better understanding of political procedures, leading to an increase in efficiency.","老師：好處？要寫出結果。"],
+[4,"W","Secondly, the experienced elderly would gain support…","Secondly, experienced employees would gain support…",""],
+[4,"L","…would gain support from different groups to some extent…","…would gain support, such as financial and administrative help, from different groups…","老師：to some extent 沒有實質資訊，要寫清楚是什麼支援。"],
+[4,"G","…which can implement policies more effectively.","…which can help the government implement policies more effectively.","which 指 support，支援本身不會執行政策。"],
+[4,"G","Lastly, as those experience, they consider issues from different perspectives.","Lastly, senior officials can work on issues from different perspectives, thereby coping with issues more easily.","老師：文法錯誤、單複數錯誤；they 是誰要寫出來。"],
+[4,"W","…experienced individuals handle disputes calmly leading to giving the public greater confidence in their native country.","…experienced government workers can handle disputes calmly, leading to greater public confidence.","加逗號；giving the public、in their native country 省略。"],
+[4,"G","On the other hand, employing vital positions for younger people brings several advantages.","On the other hand, employing younger people for vital positions brings several advantages.","employ 的受詞是人。"],
+[4,"G","When younger people take on a key role in the government, this can represent the views of younger generation…","When younger people take on key roles in the government, they can develop policies from a younger generation's perspective…","複數一致；this 不會代表意見。"],
+[4,"L","…such as housing affordability and job opportunities for younger people.","…such as housing affordability and job opportunities, helping ease the burdens of young people.","老師：好處？要寫出結果。"],
+[4,"G","As more members of younger generation involve in public affairs, this prevents government policies from becoming outdated…","As more members of the younger generation are involved in public affairs, this can prevent government policies from becoming outdated…","be involved in；can prevent 語氣較合理。"],
+[4,"L","…this prevents government policies from becoming outdated, which can help the government adapt…","補上原因：年輕人帶來創新想法、比較靈活，所以政策不會過時。","老師：連結薄弱，為什麼參與公共事務就能預防？"],
+[4,"L","…which would help build a more cohesive society without barriers between generations.","刪掉或拆開，先說清楚為什麼會更有凝聚力。","老師：連結斷裂、為何？整句太長，且和上一個點子是同一個延伸。"],
+[4,"G","…allowing them to hold important positions in government…","…important positions in the government…",""],
+// 5 Advertising
+[5,"L","It is often argued that the sales of famous consumer products are high, because those products are promoted heavily by advertisement instead of coming from the necessity of the public.","It is often argued that the high sales of well-known consumer products are due to powerful advertisements rather than consumers' real needs.","老師：句子過長。"],
+[5,"W","Although advertisements influence people's desire to purchase items, I agree with this view for some reasons.","I believe that advertisements encourage people to purchase items, and I agree with the view for two main reasons.","廣告影響的是人，不是慾望；「雖然…但是」前後不通順。"],
+[5,"L","Firstly, advertising has strongly influenced people's shopping habits.","The first reason why advertising has strongly influenced people's shopping habits is the rise of social media.","老師：需要 topic sentence，原句只是重複主題，沒有提出原因。"],
+[5,"G","There are various of social media using algorithms…","There are various social media platforms using algorithms…","various 直接接名詞；social media 不可數 → platforms。"],
+[5,"L","This allows customers to see advertisements based on what they search online, which may increase their desire to buy them.","刪掉前半句；them 要寫出是什麼。","老師：和上一句概念重複；them 是什麼？廣告嗎？"],
+[5,"L","This can encourage them to buy those products even if they do not really need them.","They might not be able to resist the urge to buy them even if they do not really need them.","老師：為什麼會鼓勵？要寫出機制。"],
+[5,"L","Secondly, advertisements can make people want to buy products because they want to follow popular trends.","The second reason for this phenomenon is that people tend to follow the latest trends.","缺 topic sentence；want to 省略；they 是誰？"],
+[5,"W","Companies would invite famous people to promote their products, which can attract their fans.","Companies would invite public figures to promote their products, which can attract these celebrities' fans.","famous people 改 public figures；their 是誰的？"],
+[5,"L","Also, they may believe that because of the same phone will make them feel more connected to their favourite celebrity.","刪掉 Also；把主詞寫清楚，例如 Fans may believe that owning the same phone makes them feel…","同一點子延伸不用 also；because of 後面只能接名詞；will 時態錯；they 是誰？"],
+[5,"L","As a result, they may buy new smartphones even if their current phones are still in good condition.","刪除。","老師：都是同一個點子，過度解釋；手機好壞和明星代言無關。"],
+[5,"W","…persuasive advertising plays a crucial role to boost customers to purchase products which are unnecessary.","…persuasive advertising plays a crucial role in influencing people to purchase products they do not need.","play a role in；boost 不能接人。"],
+// 6 Cooperation A
+[6,"G","…because some problems such as climate change cannot be solved by any single country.","…because problems such as climate change cannot be solved by any single country.","some 省略。"],
+[6,"W","If one country reduces its emission while the others still continue to pollute…","…while the others still continue to release pollutants…","emissions 也要複數。"],
+[6,"G","By implementing such a policy, the government can regulate the carbon emissions of their companies.","By implementing such a policy, governments can regulate carbon emissions released by local companies.","the government 和 their 不一致 → governments。"],
+[6,"W","As a result, global emissions can fall much more than if only one country acted alone.","As a result, global emissions could fall much more if all countries worked together.",""],
+[6,"M","By contrast, companies can trade witho ut government, but countries cannot protect the environment alone.","…without government intervention…（這句也可以刪）","空格錯誤；老師：此句稍嫌多餘。"],
+[6,"W","…although international cooperation truly helps businesses to trade…","…although international cooperation helps businesses to trade to some extent…","truly 省略。"],
+[6,"W","…I believe protecting the environment is a better value that no country can solve on its own.","…I believe protecting the environment is a more crucial benefit, as no country can solve environmental concerns on its own.",""],
+// 7 Cooperation B
+[7,"G","It is often argued that the majority of the critical issues are difficult to solve without national cooperation.","It is often argued that the majority of critical issues are difficult to solve without cooperation between nations.","the 省略；national 意思錯（變成「國內的」）。"],
+[7,"T","I agree that most of the problems need international collaboration to fix them for several reasons.","I agree that most problems need international collaboration to be addressed…","老師：你只提了一個點子、只有一個原因，卻寫 several reasons。"],
+[7,"M","While some problems ca n be solved by a country's own government…","While some minor problems can be solved by local authorities, other more severe issues require…","空格錯誤；a country's own government 改 local authorities。"],
+[7,"L","However, if the damage was a disastrous problem that the government no longer supported, this may lead to serious healthcare shortages and a lack of funds.","However, if the damage caused large-scale casualties which the local government was unable to respond to effectively, subsequent healthcare shortages and a lack of funds might be anticipated.","老師：為什麼？中間的連結被跳過了；政府不會「支援問題」。"],
+[7,"G","In this circumstance, national assistance can provide money supplies and medical care…","In this circumstance, international assistance could provide additional monetary aid and medical care…","national 語意錯；都是假設 → could；money supplies → monetary aid。"],
+[7,"L","…and the damaged home and communities can be rebuilt.","先交代家園為什麼會毀損，再寫可以重建。","老師：為什麼會發生？哪來的？"],
+[7,"M","…help counties become self-reliant again.","…help countries become self-reliant again.","拼字。"],
+[7,"W","Admittedly, by having international cooperation, critical problems can be tackled efficiently.","Having international cooperation can help countries tackle significant concerns efficiently.","老師：避免使用 AI 常用字（Admittedly）。"],
+[7,"G","If travellers who return home are infected, they would infect other people, resulting in their countries being also affected.","If travellers who return home were infected, they would infect other people, resulting in a potential widespread outbreak.","假設語氣用 were；後半句不通順。"],
+[7,"L","…causing the outbreak may become too serious before a vaccine is developed.","…a single country may not have enough resources, such as manpower, technology, and access to the sharing of data, to deal with sudden outbreaks, and this might make the situation uncontrollable.","causing 後面要接 to；老師：不通順且沒有關聯。"],
+[7,"G","Therefore, countries should share experts, technology and data, which shorten the time to develop a vaccine and slow the spread of the disease.","Therefore, global cooperation can help countries share knowledge, technology and data, which helps shorten the time… and slow the spread of the disease.","重點是國際合作；share experts 不自然；which 指整件事 → helps；什麼疾病要提到。"],
+[7,"M","international cooperation … international co-operation","全篇統一寫 cooperation。","老師：寫法需一致。"],
+[7,"L","這一段全部在寫疾病和疫苗。","說 most problems 就要提出不同的點子，不要一個例子寫到底。","老師：此點子到後面已經過於牽強。"],
+// 8 Respect
+[8,"W","I believe this phenomenon is attributed to several reasons…","I believe this phenomenon is attributed to several factors…","attributed to factors 搭配較自然。"],
+[8,"M","…to mitigat e t his issue.","…to mitigate this issue.","空格錯誤。"],
+[8,"L","One possible cause of this problem is social media, which influences how people view and react to others.","把下面「演算法只推薦相同觀點」那句接在這句後面，延伸這個點子。","老師：此點子未延伸；後面 algorithms 那句不連貫，應該和第一句合併。"],
+[8,"L","Having fewer opportunities for face-to-face interaction leads to developing weaker interpersonal skills.","…leads to weaker interpersonal skills, which makes people less respectful towards others.（要切回主題）","developing 省略；老師：未切回主題。"],
+[8,"L","In addition, as income inequality widens, rich people may struggle to understand the difficulties faced by poorer families.","可以刪除。","老師：這兩句連結稍斷。"],
+[8,"L","（段落結尾沒有總結）","All of the aforementioned examples show why people in modern society develop anti-social behaviour as well as disrespect towards others.","老師補上段落收尾，回扣題目。"],
+[8,"G","To tackle these issues, both the government and society should…","To tackle this issue, the government should…","單數一致；老師也標註 both…society 不清楚。"],
+[8,"G","Secondly, the governments should reduce income inequality…","Secondly, the government should reduce income inequality…","前面用單數，這裡也要單數。"],
+[8,"L","These measures could improve their living conditions and give them more opportunities to succeed.","再補一句說明這如何讓人更尊重他人。","老師：所以呢？"],
+[8,"W","As a result, this could improve people to treat others with greater consideration.","As a result, this could help people treat others with greater consideration.","improve 不能接人＋to V；help sb V。老師也說這句稍多餘。"],
+[8,"G","…the increased gap between rich and poor lead to less respect for others.","…the increased gap between the rich and the poor lead to less respect for others.","the rich / the poor 要加 the。"],
+// 9 Museums
+[9,"G","…whether art galleries and museums should exhibit more traditional artwork and decrease the artworks from other countries.","…exhibit more traditional artwork than artwork from other countries.","artwork 不可數；and decrease 改 than。"],
+[9,"G","…I disagree that museums should reduce foreign exhibits and decrease the opportunities of cultural exchange on arts.","…reduce the number of foreign exhibits and the opportunities for cultural exchange through art.","opportunities for；through art；art 不可數。"],
+[9,"G","…there are certain benefits to hosting more traditional cultural artworks in art galleries and museums.","…there are certain benefits to art galleries and museums hosting more exhibitions that display traditional cultural artworks.","主詞要清楚是誰在辦展。"],
+[9,"W","By displaying extra traditional artworks, the public can have access to understand their culture deeply and younger generations may…","By displaying traditional artworks, the public can have access to understand their culture, and younger generations may…","extra、deeply 省略；建議加逗號。"],
+[9,"W","…strengthen their sense of local cultural identity.","…strengthen their sense of local identity.","cultural 省略。"],
+[9,"G","Having this experience helps me become closer to local culture…","Having this experience helped me become closer to the local culture…","過去的經驗用過去式；加 the。"],
+[9,"M","…my teacher took our class to visit the national history museum.","…to visit the National History Museum.","專有名詞大寫；travelers 也統一成英式 travellers。"],
+[9,"G","However, foreign artworks offer valuable opportunities for learning and artistic exchange.","However, foreign artworks offer valuable opportunities to learn about different forms of art.",""],
+[9,"W","International artworks exhibitions give local residents easy access to a foreign culture, making them acquainted with different cultures without traveling abroad.","International art exhibitions give local residents easy access to foreign cultures, helping them gain a better understanding of different cultures without having to travel abroad.","art exhibitions；cultures 複數。"],
+[9,"W","…introduce local artists to unfamiliar techniques and material, which allows local arts to integrate foreign techniques into new forms of art.","…introduce local artists to foreign techniques and materials, which allows them to integrate what they have learnt into new forms of art.","materials 複數；arts → artists；避免重複 foreign techniques。"],
+[9,"M","…international airworks can encourage cult ural exchange…","…international art exhibitions can encourage cultural exchange…","airworks 拼錯；空格錯誤。"],
+// 10 Tourism
+[10,"G","…whether it is possible that tourists would take responsibility to preserve both culture and the environment…","…take responsibility for preserving both culture and the environment…","take responsibility for + V-ing。"],
+[10,"W","Although some individuals may not behave to some extent, I believe that responsible tourists still exist when they travel to different places.","…I believe that there are responsible tourists…",""],
+[10,"W","On the one hand, there are some certain reasons that some people visiting those cultural places cannot behave appropriately.","On the one hand, there are certain reasons why some people visiting those cultural places cannot behave appropriately.","some / certain 擇一；reasons why。"],
+[10,"G","…they might be reluctant to know how important are protecting the environment and causing the environmental issues…","…they might not know how important it is to protect the environment and prevent environmental issues.","間接問句語序：how important it is to…；causing 意思相反。"],
+[10,"L","…such as littering the food garbage in the national park which would deteriorate natural habitats.","For example, littering in national parks would damage natural habitats.（例子要接得上前一句）","老師：此例子和前面有點沒關聯。"],
+[10,"L","In addition, without sufficient knowledge about local customs, tourists may…","補充為什麼沒有足夠的知識，例如 due to a lack of cultural education in school。","老師：可補充一下為什麼沒有足夠的知識。"],
+[10,"W","…tourists may cause offence and disrespect for local traditions.","…tourists may offend local people and show disrespect for local traditions.",""],
+[10,"L","For example, some temples do not allow people to wear sneakers or shorts, but foreigners do not follow the rules and go into the temple, leading to cultural misunderstandings.","例子要符合前一句「缺乏當地習俗知識」：說明遊客因為不知道規定才穿錯。","老師：例子須符合前句。"],
+[10,"L","Finally, national parks can provide short educational videos before allowing visitors to enter protected areas.","補一句說明怎麼做到、為什麼有效。","老師：怎麼完成的？"],
+// 11 Consumer goods
+[11,"T","There is one reasons why the increasing number of customer products leads to environmental problems…","題目問 What are the causes，要寫出不只一個原因。","老師：單數錯；題目是 what are，不能只寫一個。"],
+[11,"W","…the production of customer goods is increasing…","…the production of consumer goods is increasing…","老師：過度換字；題目的 consumer goods 不要改。"],
+[11,"G","It is obvious that merchants would want to earn a substantial amount of money.","It is obvious that merchants want to earn a substantial amount of money.","要肯定語氣，配合後面時態。"],
+[11,"L","When they find that customers are more likely to buy one specific product, companies will try their best to increase the production.","When businesses have found that…, they will try their best to increase production.","老師：連結斷裂，merchants 和 companies 主詞要一致。"],
+[11,"W","…companies may require more industrial factories which may need to destroy natural habitats to construct and decrease the carbon emission.","…they may build more factories, which may destroy natural habitats as well as produce carbon emissions.","require 改 build；industrial 省略；加逗號；decrease 意思相反。"],
+[11,"W","As a result, these outcomes cause the environment to become worse such as global warming and damaged ecosystems.","The environment suffers considerable damage as a result of these factors, including global warming and ecosystem degradation.","become worse 改 deteriorate；舉例沒有對應。"],
+[11,"G","However, there are several approaches to tackle this environmental issue.","However, there are several approaches to tackling these environmental issues.","approach to + V-ing；issues 複數。"],
+[11,"G","…increase the tax on those companies who emit carbon dioxide.","…increase the tax on those companies which emit excessive carbon dioxide.","公司用 which。"],
+[11,"W","If those companies are charged a lot of money, they may start to find the solution to decrease their emission and be willing to develop their methods using renewable resources…","If those companies are heavily taxed, they may start to find solutions to decreasing their emissions and be willing to develop alternatives using renewable resources…","heavily taxed；emissions 複數；their methods 改 alternatives。"],
+[11,"G","Secondly, restricting important natural areas cannot be used by companies, which can prevent our natural environment from being destroyed.","（建議）Secondly, governments could stop companies from using important natural areas, which can prevent…","老師標出整句結構有問題：主詞和動詞接不起來。"],
+[11,"G","…promoting sustainable practices to the public allows them to have stronger environmental awareness to change their habits…","…allows them to have stronger environmental awareness, which can help change their habits…",""],
+[11,"W","…we can decrease the consumption of disposable tableware, which helps decrease the number of factories and saves natural habitats.","…we can reduce the consumption of disposable tableware, which helps reduce the number of factories producing such products.","decrease 改 reduce；and saves natural habitats 省略。"],
+[11,"W","…although profit motives would allow companies to construct more industrial factories…","（建議）…although profit motives drive companies to construct more factories…","老師：不是「允許」。"],
+[11,"G","…increasing the tax on carbon emission, restricting using areas, and educating the public…","…increasing the tax on carbon emissions, restricting the exploitation of natural habitats, and educating the public…",""],
+[11,"T","（另一篇森林題）What are the causes of this? → 只回答「吸收二氧化碳的樹林減少」","題目問為什麼會這樣，要舉出三個不同的原因。","老師：你知道應該用三個不同點子，但目前一次都沒用過。"],
+// 12 Cosmetic surgery
+[12,"G","It is true that having cosmetic surgeries has become more popular for individual s in recent years.","It is true that cosmetic surgeries have become more popular for individuals in recent years.","having 省略；individuals；空格錯誤。"],
+[12,"G","Although there are several reasons causing people to change their looks by plastic surgery…","Although there are several reasons why people change their looks through plastic surgery…","reasons why；through。"],
+[12,"G","The reason why people are willing to change their appearance is influenced by social media and unrealistic beauty standards in society.","The reasons why people are willing to change their appearance are social media and unrealistic beauty standards in society.","兩個原因 → reasons…are；influenced by 省略。"],
+[12,"W","At present, people would use their phone everyday and usually they scroll through social media…","At present, people use their phones every day and scroll through social media…","usually they 省略。"],
+[12,"W","As people want to be complimentary to others, they would consider conducting cosmetic procedures to advance their look.","As people tend to seek superficial validation from strangers, they would consider undergoing cosmetic procedures…","be complimentary 意思錯；undergo surgery 是固定搭配。"],
+[12,"W","…the majority of retouched photos make individuals look unrealistic, which people may not notice, leading them to pursue beauty…","…leading people to follow such beauty standards…","which people may not notice 省略；them 改 people。"],
+[12,"G","…a toxic trend which definitely would have negative impacts on society.","…a toxic trend which would definitely have negative impacts on society.","副詞放助動詞後面。"],
+[12,"W","…makes them forget that what matters most is learning.","…makes them forget that the current objective should be learning.",""],
+[12,"W","…if people have too many plastic surgeries…","…if people undergo too many plastic surgeries…",""],
+[12,"W","As the number of unhealthy individuals boosts significantly…","As the number of unhealthy individuals increases significantly…","boost 是及物動詞，數量自己上升用 increase。"],
+[12,"G","…although there are certain reasons that drive people to modify their appearance…","…although there are certain reasons why people modify their appearance…",""],
+// 13 Crime
+[13,"L","For example, my neighbour could not find a stable job, because he skipped high school. As a result, he did not learn professional skills in school, so he stole money from a bank in order to make ends meet.","例子要把前因後果交代清楚，並和「道德教育」連起來。","老師：故事前因後果未提出；而且這段在講職業技能，和開頭的道德教育沒接上。"],
+[13,"W","pressure on financial security","financial pressure","老師：過度花俏。"],
+[13,"L","they have financial pressure, so they have the issue of living costs","they cannot afford basic living costs","老師：重複敘述。"],
+// 15 Food waste
+[15,"W","…a substantial amount of food brought in supermarkets…","…a substantial amount of food bought in supermarkets…","brought 是 bring 的過去分詞，bought 才是 buy；這篇錯了兩次。food bought in supermarkets = food which is bought in supermarkets。"],
+[15,"W","Although there are certain reasons leading to this issue, …","There are several reasons for this problem, …","前後沒有對比，不需要 although。"],
+[15,"W","…this problem can be tackled by some measures.","…several measures can be taken to address it.","搭配是 take measures to tackle a problem。"],
+[15,"G","The reason why some people would waste a lot of food…","One reason why people waste food…","說明一般行為用現在簡單式，不要 would。"],
+[15,"W","…even if food is brought by themselves…","…even when they have paid for it themselves…","你要說的是「自己花錢買的」，不是「自己帶來的」。"],
+[15,"G","…is they do not appreciate food.","…is that they do not appreciate the value of food.","正式寫作保留 that 比較清楚。"],
+[15,"W","…people in well developed countries…","…people in developed countries…","developed countries 是固定說法。"],
+[15,"W","…have enough income and resources to afford their living cost.","…earn enough to cover their living costs.","living costs（複數）或 the cost of living。"],
+[15,"W","By having continuous quality of life, …","As a result of enjoying a comfortable standard of living, …","continuous quality of life 不是英文說法。quality of life 是整體幸福感；standard of living 才是物質生活水準。"],
+[15,"W","…people may forget to appreciate.","…people may begin to take food for granted.","appreciate 後面缺受詞；take something for granted = 習以為常而不珍惜，很多題目都能用。"],
+[15,"W","…they may order a lot of cuisines…","…they may order more dishes than they can finish.","cuisine 是「一種料理風格」（Italian cuisine）；一道道的菜是 dishes。"],
+[15,"W","…but do not consider that they may not finish all of them.","…without considering whether they can finish them.","意思對但太囉唆。"],
+[15,"W","…they may waste the food.","…much of the food may be left uneaten.","寫得更具體。"],
+[15,"W","Instead of evaluating how much they can eat…","Instead of estimating how much food they actually need…","這裡用 estimate 或 consider 比較自然。"],
+[15,"G","…buy food in shops and put food until they have expired…","…leave food in the fridge until it goes off.","put 一定要接地點；food 不可數，用 it 不用 they；go off = 食物壞掉。"],
+[15,"W","…there are two approaches that can be executed.","…there are two measures that could be taken.","approaches 用 adopt，measures 用 take／implement；execute 太花俏。"],
+[15,"W","…the government can impose laws to punish those people who waste a lot of food.","…the government could introduce regulations and impose penalties on people who waste a lot of food.","introduce laws／regulations；impose penalties／taxes／fines／restrictions。"],
+[15,"W","…people are reluctant to be punished…","…people would want to avoid financial penalties…","「想避免罰款」比「不情願被罰」自然。"],
+[15,"W","…think twice as they buy their ingredients and beverages.","…think twice before buying more food than they need.","固定用法：think twice before + V-ing。"],
+[15,"G","This can contribute to the declining number of wasted food.","This can contribute to a reduction in the amount of food wasted.","food 不可數 → amount，不是 number。"],
+[15,"W","With the limitation of food purchasing, …","By limiting the amount of food customers can purchase, …","名詞片語很生硬，改用 By + V-ing。"],
+[15,"W","…buy an excess amount of food…","…buy excessive amounts of food…","excessive amounts 較道地。"],
+[15,"W","…leading to people thinking how much food they should purchase.","…encouraging people to consider how much food they actually need.","結構可以但很累贅。"],
+[15,"G","Ultimately, it would prevent food from wasting.","Ultimately, it would prevent food from being wasted.","食物是「被浪費」→ prevent + 物 + from being + p.p.；主動是 prevent consumers from wasting food。"],
+[15,"G","…the lack of appreciation of food and miscalculate the amount of food…","…a lack of appreciation for food and poor estimates of how much is needed…","平行結構：and 前面是名詞片語，後面也要是名詞片語，不能接動詞。"],
+[15,"W","…are reasons for wasting food…","…are the causes of food waste…","更精簡。"],
+[15,"W","…imposing laws by the government…","…introducing government regulations…","impose 不接 laws。"],
+[15,"W","…are the best solutions.","…could be effective solutions.","沒有和其他方法比較過，不要說 the best。"],
+[15,"L","原因一：已開發國家的人收入足夠 → 生活水準高 → 不珍惜食物 → 點太多吃不完","補上中間一步：食物隨手可得、價格相對便宜，浪費一點對荷包影響不大，所以人們不在意浪費多少。","收入夠不代表一定會浪費，要補上中間的解釋。"],
+[15,"T","First of all, the government can impose laws to punish those people who waste a lot of food.","Local authorities could charge households according to the amount of food waste they produce, which could encourage consumers to plan their meals more carefully.","處罰本身沒錯，但要說明怎麼執行（怎麼監測家庭垃圾、怎麼區分可避免的浪費）。改成具體的「依廚餘量收費」較實際。"],
+[15,"T","Secondly, shops can limit the number of food items per individual.","Supermarkets could offer food in smaller quantities and avoid promotions that encourage customers to buy more than they need.","每個家庭需求不同（獨居、六口之家、一週採買一次），限購會讓負責任的消費者不便，也不一定減少浪費。"],
+[15,"L","兩個解決方法（處罰、限購）沒有對應前面的兩個原因。","原因一「不珍惜食物」→ 公眾教育，讓人了解浪費的金錢和環境成本；原因二「沒規劃就亂買」→ 鼓勵列購物清單、規劃餐點、提供小份量。","Causes + Solutions 題最重要：每個方法都要直接解決前面提出的原因。"],
+// 16 Prison vs compulsory work
+[16,"T","…whether those criminals who have better skills should be sent to work.","…whether offenders with useful skills should be required to work instead.","題目的對比是「坐牢」vs「不坐牢、改去工作」，要寫出 instead；better skills 太模糊 → useful skills。"],
+[16,"T","I believe allowing some criminals who have abilities to work brings more benefits.","I believe requiring some offenders with useful skills to work can bring more benefits.","allow = 允許（好像是福利）；題目 made to work = 強制 → require。"],
+[16,"T","If criminals can secure a valuable skill during prison time, they could use those practical skills when they return to society.","If offenders can develop valuable skills through compulsory work, they could use them to find employment after completing their sentences.","during prison time 變成在講「監獄職訓」，偏離題目的「用工作取代坐牢」。這是這篇 TR 只有 6 的主因。"],
+[16,"T","I believe the advantages of lawbreakers to work outweigh the advantages of sending them to prison.","Although imprisonment is necessary for dangerous criminals, I believe compulsory work is a more constructive form of punishment for minor offenders.","不用說「所有犯人都該去工作」：暴力犯就算有技能也該坐牢。有條件的立場（重罪坐牢、輕罪工作）更有說服力。"],
+[16,"L","It is essential for some talented criminals to work, since they could have opportunities to give back to society.","For example, offenders with experience in construction could be required to repair public buildings, allowing them to make amends for their wrongdoing.","essential 說得太強，又沒解釋「怎麼回饋社會」。加一個日常例子（修公共建築）就具體了。"],
+[16,"L","Lastly, as criminals are sent to prison, they would have a sense of awareness of what they have done…","刪掉這點，或補上：prisons can provide counselling and educational programmes that help offenders reflect on their actions.","光坐牢不一定會反省，要補上「怎麼做到」。第一段兩個強論點（保護大眾、嚇阻）就夠了。"],
+[16,"L","This also can reduce crime rate in the long run.","This could reduce the likelihood of reoffending in the long run.","你講的是「已經犯過罪的人」→ reoffending（再犯）比 crime rate 精準。"],
+[16,"W","People have different perspectives about whether criminals should go to jail…","People have different views about whether offenders should be sent to prison…","be sent to prison 比 go to jail 正式；views 較直接。"],
+[16,"W","…sending criminals to prison gives some benefits.","…sending offenders to prison has several benefits.","benefits 搭配 have／offer，不用 give。"],
+[16,"W","…if the government puts the lawbreakers into prison…","…if the government sends dangerous offenders to prison…","固定說法 send sb to prison。"],
+[16,"G","…this can prevent those criminals from harming the society, leading to a safer society.","…this can prevent them from harming the public, thereby improving public safety.","泛指社會不加 the（society）；society 重複兩次 → public safety。"],
+[16,"W","…when the public sees punishments on lawbreakers…","…when members of the public see offenders being punished…","see sb being punished；或 penalties imposed on sb。"],
+[16,"W","…it can remind the public to follow laws…","…it can encourage people to obey the law…","obey the law 是固定搭配；the law 單數泛指法律。"],
+[16,"W","…they would have a sense of awareness of what they have done…","…they may reflect on their actions…","a sense of awareness 太繞 → reflect on one's actions。"],
+[16,"W","…and have a chance to improve themselves.","…and have an opportunity to change their behaviour.","寫得更具體：改變行為。"],
+[16,"W","…there are more advantages in choosing those lawbreakers who have talents to work.","…there are more advantages to requiring offenders with useful skills to work.","advantages to + Ving；choosing 不是題目的意思（required）。"],
+[16,"W","…secure a valuable skill…","…acquire / develop valuable skills…","secure 接 employment／a job／funding；技能用 acquire／develop。"],
+[16,"G","…with being educated and having work experiences…","…by receiving training and gaining work experience…","with being 不自然 → by + Ving；work experience（工作經驗）不可數。"],
+[16,"W","…those criminals may be inspired to discover their interests.","…those offenders may discover their strengths and interests.","inspired to 多餘；strengths and interests 更完整。"],
+[16,"W","…find a job to support their living cost.","…find a job to cover their living costs. / …earn an honest living.","cover living costs（複數）；support 接 family／oneself。"],
+[16,"G","This also can reduce crime rate…","This could also reduce crime rates…","can also 語序；crime rate 單數要加 a／the，或用複數。"],
+[16,"G","…the advantages of lawbreakers to work…","…the advantages of requiring lawbreakers to work…","advantages of 後面接動名詞片語。"],
+[16,"W","Secondly, when the public sees punishments on lawbreakers, it can remind the public to follow laws as they do not want to be punished.","Secondly, prison sentences may act as a deterrent: people who fear losing their freedom may be less likely to break the law.","嚇阻 = act as a deterrent，犯罪題必背。"],
+[16,"W","criminals／lawbreakers／those criminals 一直換","整篇主要用 offenders","不用硬換同義字；offender 最適合講判刑與更生。"],
+// 14 中文大綱
+[14,"T","I believe all sorts of education matter.","選一邊表態，例如 I believe … is more important.","老師：建議選邊站。"],
+[14,"T","有好有壞","選一邊表態。","老師：建議選邊站。"],
+[14,"T","I believe young people should be free to pursue their interests, but they should also consider their financial needs…","明確給出自己的意見和評論。","老師：選邊站，你要給出自我意見。"],
+[14,"L","長期而言，收入不穩定可能造成經濟壓力，降低生活品質，使他們難以維持財務","長期而言，收入不穩定可能造成經濟壓力，使失業率上升","老師：「收入不穩定」「難以維持財務」重複；生活品質不是重點。"],
+[14,"W","政府資助成人識字課程，可以幫助這些成年人獲得基本技能，改善就業機會","…增加就業機會","用字要精準。"],
+[14,"L","從小受教育可以讓年輕人更有機會變成有思考能力的人","寫出具體是什麼能力：思辨能力、數學能力…","老師：什麼思考能力？只有思考能力？"],
+[14,"L","因為無人駕駛的車壞掉時所造成的傷害可能比有人駕駛還高；沒人開車在意外發生時沒有人可以即時處理","寫出無人車「特有」的問題。","老師：普通車輛不會嗎？"],
+[14,"L","如果剩下的食物沒有被打包保存，餐廳或消費者就可能直接丟棄 → 當這種情況每天在大量餐廳發生時，就會累積成嚴重的食物浪費問題","刪掉第二句，或合併成一句。","老師：與上句重複；「沒有」改「無法」。"],
+[14,"L","當更多餐廳採取這種方式時，每天產生的剩食量可能逐漸下降","和上一句合併。","老師：點子重複。"],
+[14,"L","當主辦單位有足夠的資金舉辦及宣傳活動時，就有機會吸引更多民眾參與 → 隨著活動曝光度提高… → 如果活動能持續吸引觀眾…","第一步補「為什麼」；第二步和前句合併；刪掉第三步開頭的重複。","老師：為什麼？／跟前句合併／重複。"],
+[14,"L","當重大事件發生時，人們可以及時了解情況，並根據最新資訊做出適當決定","刪掉，和前一句重複。","老師：跟前句重複。"],
+[14,"L","網路新聞的即時性與便利性，可以為個人和社會帶來實際好處","寫出是什麼好處：資訊流通、資訊多樣化、讓更多人了解社會、資訊普及。","老師：個人？社會？什麼好處？"],
+[14,"L","當民眾更容易取得醫療服務及交通資源時，生活品質可能改善，並為國家的長期發展建立更好的基礎","具體寫出：壽命更長 → 勞動年限更長；交通方便 → 通勤時間縮短 → 工作時間增加。","老師：和前句沒有直接關聯，且有點模糊。"],
+[14,"L","適當的監禁制度可以保護公共安全，並確保嚴重犯罪者為自己的行為承擔法律責任","刪掉重複的前半句；說明為什麼只有監禁才算承擔責任。","老師：與前句重複；為什麼？逼他們工作也是承擔法律責任。"],
+[14,"T","對於犯下輕微罪行且不構成重大公共安全威脅的犯罪者，政府可以考慮安排社會勞動，而不是一律監禁","如果是有條件同意，要在第一段就指出。","老師：所以是有條件同意？"],
+[14,"L","如果博物館減少外國藝術作品，可能限制民眾接觸不同文化及藝術風格的機會","…進而導致藝術風格無法創新、變得單一。","老師補上結果。"],
+[14,"L","這些作品可以呈現過去的生活方式、藝術技巧及文化價值，使年輕世代更容易了解本國的歷史與傳統","刪掉後半句。","老師：與前句重複。"],
+[14,"L","當更多人重視傳統藝術時，社會可能更願意支持文化保存、藝術教育及相關傳承活動","補上最後的結果，回扣題目。","老師：所以呢？"],
+[14,"L","然而，保存本國文化並不代表必須減少外國藝術的展示。博物館可以同時推廣本國傳統藝術…","刪掉，和第二段概念相同。","老師：與第二段概念相似，且重複敘述此段重點。"],
+[14,"L","因此，即使部分遊客可能忽視文化規範，也不能因此認為所有人都無法成為負責任的遊客","結論要接著這段的內容推出來。","老師：跟你這段講的完全沒有關聯。"],
+[14,"L","遊客可以透過遵守自然景點的環境保護規定，減少旅遊活動對當地環境造成的負面影響；例如避免亂丟垃圾、減少使用一次性塑膠用品","先寫為什麼有人做不到，再寫怎麼做；一次性塑膠也要說為什麼。","老師：為什麼有人做不到？為什麼？"],
+[14,"L","由於違規可能帶來額外成本，企業會有更強的誘因遵守環境規範 → 如果這些規定能有效執行，就能減少森林砍伐 → 完善的環境法規可以減少商品生產對森林造成的破壞","三步都在講同一件事，換成不同的點子：降低工廠開發、做好垃圾分類、找到替代方案。","老師：重複敘述且離題。"],
+[14,"L","這種比較可能使人們對自己的外貌產生不滿，甚至感到焦慮或缺乏自信","刪掉「不滿」這段重複，直接寫焦慮與缺乏自信。","老師：重複敘述。"],
+[14,"L","當整形手術的增加主要受到社會壓力推動時，這可能是一種負面的社會發展","寫出是哪方面負面：審美變得單一、失去多樣性；也不要忽略科技發展這個原因。","老師：什麼方面？為什麼？"],
+[14,"L","當年輕人能根據興趣選擇工作時，他們可以透過實際工作經驗了解自己的優勢 → 有助於找到符合興趣的工作，而不是被迫從事缺乏熱情的職業","刪掉「實際」；最後半句不要寫在這段。","老師：重點不是實際；後半句不應寫在這段，和你第一段論點牴觸。"],
+[14,"L","當收入不足以負擔基本開銷時，他們可能需要削減其他支出，或承受額外的經濟壓力 → 如果經濟不穩定持續存在，就可能影響生活品質及長期規劃","刪掉「削減支出」和重複的經濟壓力；最後寫出具體會怎麼樣。","老師：多餘／重複敘述／會怎麼樣？"]
+];
+
+const KEY="task2-error-practice-v1";
+let store={};
+try{store=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+let curCat="ALL";
+const list=document.getElementById("list");
+
+const catsEl=document.getElementById("cats");
+function count(c){return DATA.filter(d=>c==="ALL"||d[1]===c).length}
+[["ALL","全部"],...Object.entries(CATS).map(([k,v])=>[k,v.name])].forEach(([k,name])=>{
+  const b=document.createElement("button");
+  b.textContent=`${name}（${count(k)}）`;b.dataset.k=k;
+  if(k==="ALL")b.classList.add("on");
+  b.onclick=()=>{curCat=k;[...catsEl.children].forEach(x=>x.classList.toggle("on",x===b));apply()};
+  catsEl.appendChild(b);
+});
+document.getElementById("legend").innerHTML=Object.entries(CATS).map(([k,v])=>`<div><span class="chip cat c-${k}">${v.name}</span> ${v.tip}</div>`).join("");
+document.getElementById("overall").innerHTML=Object.entries(OVERALL).map(([k,v])=>`<li><b>${ESSAYS[k]}</b>：${v}</li>`).join("");
+
+const sel=document.getElementById("essay");
+sel.innerHTML=`<option value="ALL">全部文章</option>`+Object.entries(ESSAYS).map(([k,v])=>`<option value="${k}">${k}. ${v}（${DATA.filter(d=>d[0]==k).length}）</option>`).join("");
+sel.onchange=apply;
+document.getElementById("onlyTodo").onchange=apply;
+
+(function(){
+  let h="<table class='sum'><tr><th>文章</th>"+Object.values(CATS).map(c=>`<th>${c.name}</th>`).join("")+"<th>合計</th></tr>";
+  Object.entries(ESSAYS).forEach(([k,v])=>{
+    const rows=DATA.filter(d=>d[0]==k);
+    h+=`<tr><td>${k}. ${v}</td>`+Object.keys(CATS).map(c=>{const n=rows.filter(d=>d[1]===c).length;return `<td>${n||""}</td>`}).join("")+`<td><b>${rows.length}</b></td></tr>`;
+  });
+  h+="<tr><td><b>合計</b></td>"+Object.keys(CATS).map(c=>`<td><b>${DATA.filter(d=>d[1]===c).length}</b></td>`).join("")+`<td><b>${DATA.length}</b></td></tr></table>`;
+  document.getElementById("sum").innerHTML=h;
+})();
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+DATA.forEach((d,i)=>{
+  const [es,cat,wrong,right,why]=d;
+  const st=store[i]||{};
+  const el=document.createElement("div");
+  el.className=`card b-${cat}`+(st.done?" done":"");
+  el.dataset.i=i;el.dataset.cat=cat;el.dataset.essay=es;
+  const hint=(cat==="T"||cat==="L")?"這句的問題在哪？可以怎麼改？":"在這裡寫你的訂正句…";
+  el.innerHTML=`<div class="meta"><span class="chip">#${i+1}</span><span class="chip">${es}. ${ESSAYS[es]}</span><span class="chip cat c-${cat}">${CATS[cat].name}</span></div>
+  <div class="wrong">${esc(wrong)}</div>
+  <textarea placeholder="${hint}">${esc(st.text||"")}</textarea>
+  <div class="row"><button class="toggle">看答案</button><label><input type="checkbox" class="done" ${st.done?"checked":""}> 已掌握</label></div>
+  <div class="ans"><div class="right">${esc(right)}</div>${why?`<div class="why">${esc(why)}</div>`:""}</div>`;
+  el.querySelector("textarea").oninput=e=>{store[i]={...(store[i]||{}),text:e.target.value};save()};
+  el.querySelector(".toggle").onclick=e=>{const a=el.querySelector(".ans");a.classList.toggle("show");e.target.textContent=a.classList.contains("show")?"收起答案":"看答案"};
+  el.querySelector(".done").onchange=e=>{store[i]={...(store[i]||{}),done:e.target.checked};save();el.classList.toggle("done",e.target.checked);apply()};
+  list.appendChild(el);
+});
+
+function apply(){
+  const c=sel.value,todo=document.getElementById("onlyTodo").checked;
+  let shown=0;
+  [...list.children].forEach(el=>{
+    const i=el.dataset.i,ok=(curCat==="ALL"||el.dataset.cat===curCat)&&(c==="ALL"||el.dataset.essay===c)&&(!todo||!(store[i]||{}).done);
+    el.classList.toggle("hide",!ok);if(ok)shown++;
+  });
+  const done=Object.values(store).filter(s=>s.done).length;
+  document.getElementById("progressText").textContent=`顯示 ${shown} 題｜已掌握 ${done} / ${DATA.length}`;
+  document.getElementById("progress").style.width=(done/DATA.length*100)+"%";
+}
+document.getElementById("openAll").onclick=()=>list.querySelectorAll(".card:not(.hide)").forEach(el=>{el.querySelector(".ans").classList.add("show");el.querySelector(".toggle").textContent="收起答案"});
+document.getElementById("closeAll").onclick=()=>list.querySelectorAll(".card").forEach(el=>{el.querySelector(".ans").classList.remove("show");el.querySelector(".toggle").textContent="看答案"});
+document.getElementById("shuffle").onclick=()=>{const a=[...list.children];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}a.forEach(x=>list.appendChild(x))};
+document.getElementById("reset").onclick=()=>{if(confirm("確定清除所有訂正句與勾選？")){store={};save();location.reload()}};
+apply();
+</script>
+</body>
+</html>

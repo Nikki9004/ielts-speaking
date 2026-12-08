@@ -1,0 +1,996 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS Task 1｜七種圖表看圖填空</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1d2433;--muted:#667085;--line:#e3e6ee;--accent:#5b5bd6;--accent-soft:#ececff;--ok:#1f8a4c;--ok-soft:#e6f6ec;--bad:#c0392b;--bad-soft:#fdecea;--box:#e7eefc;--boxline:#7d8fc0;--hl:#ffd98a;--hlline:#c98a00;--road:#cfd4de;--tip:#fff8e6;--tipline:#f0c36d}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#14161c;--card:#1d2029;--ink:#e6e8ef;--muted:#9aa1b2;--line:#2e3240;--accent:#9d9bff;--accent-soft:#2a2a48;--ok:#5fd18f;--ok-soft:#173326;--bad:#ff8a7a;--bad-soft:#3a1d1a;--box:#26304a;--boxline:#6f80b3;--hl:#6b5520;--hlline:#e0b44a;--road:#3a3f4d;--tip:#2b2617;--tipline:#7a6430}}
+:root[data-theme="dark"]{--bg:#14161c;--card:#1d2029;--ink:#e6e8ef;--muted:#9aa1b2;--line:#2e3240;--accent:#9d9bff;--accent-soft:#2a2a48;--ok:#5fd18f;--ok-soft:#173326;--bad:#ff8a7a;--bad-soft:#3a1d1a;--box:#26304a;--boxline:#6f80b3;--hl:#6b5520;--hlline:#e0b44a;--road:#3a3f4d;--tip:#2b2617;--tipline:#7a6430}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:16px 14px 60px}
+a{color:var(--accent)}
+.top{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.top a{text-decoration:none}
+.top .theme{margin-left:auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:2px 10px;cursor:pointer;font:inherit}
+h1{font-size:23px;margin:6px 0 2px;line-height:1.3}
+.sub{color:var(--muted);font-size:14px;margin:0 0 10px}
+.sibs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.sibs a{font-size:13.5px;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:3px 12px}
+.sibs a.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 6px;border-bottom:1px solid var(--line)}
+.prog{display:flex;align-items:center;gap:10px;font-size:14px}
+.meter{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.toc{display:flex;gap:6px;overflow-x:auto;margin-top:6px;padding-bottom:2px;scrollbar-width:none}
+.toc a{flex:none;font-size:13px;text-decoration:none;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:3px 10px;font-size:13.5px}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+section{margin-top:26px;scroll-margin-top:90px}
+h2{font-size:18px;margin:0 0 8px;padding-left:10px;border-left:4px solid var(--accent)}
+.tip{background:var(--tip);border:1px solid var(--tipline);border-radius:10px;padding:8px 12px;font-size:14px;margin:8px 0 12px}
+.tip b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;gap:12px;align-items:center;transition:border-color .2s,background .2s}
+.q.ok{border-color:var(--ok)}
+.q.bad{border-color:var(--bad)}
+.q .fig{flex:none;width:250px}
+.q .fig svg{display:block;width:100%;height:auto}
+.q .body{flex:1;min-width:0}
+.n{font-size:12px;color:var(--muted)}
+.zh{font-size:13px;color:var(--muted)}
+.sent{font-size:15.5px;line-height:2}
+.sent input{font:inherit;font-size:15px;border:none;border-bottom:2px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:4px 4px 0 0;padding:1px 6px;min-width:80px;max-width:100%}
+.sent input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.q.ok input{border-bottom-color:var(--ok);background:var(--ok-soft)}
+.q.bad input{border-bottom-color:var(--bad);background:var(--bad-soft)}
+.acts{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap;align-items:center}
+.fb{font-size:13.5px;margin-top:2px;overflow-wrap:anywhere}
+.fb:empty{display:none}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}.fb.ans{color:var(--accent)}
+.note{font-size:13px;color:var(--muted);margin-top:4px;border-top:1px dashed var(--line);padding-top:4px;display:none}
+.q.ok .note,.q.shown .note{display:block}
+@media(max-width:560px){.q{flex-direction:column;align-items:stretch}.q .fig{width:100%;max-width:320px;margin:0 auto}}
+.only-wrong .q.ok{display:none}
+.gridq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.cells{display:grid;gap:6px}
+.cell{background:var(--box);border-radius:8px;padding:6px;min-height:58px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:2px solid transparent}
+.cell.ok{border-color:var(--ok)}.cell.bad{border-color:var(--bad)}
+.cell input{width:100%;font:inherit;font-size:14px;text-align:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:4px}
+.cell small{font-size:12px;min-height:1em}
+.cell.ctr{background:transparent;font-weight:700;color:var(--muted)}
+.cell .zh{font-size:12px}
+.only-wrong .gridq.allok{display:none}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--card);border-radius:10px;overflow:hidden;margin:8px 0}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.tw{overflow-x:auto}
+.pat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+.pat h3{font-size:15.5px;margin:0 0 4px;color:var(--accent)}
+.pat p{margin:0}
+.pat .zh{display:block}
+details.ref{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0}
+details.ref summary{cursor:pointer;font-weight:600}
+.tr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.tr p{margin:0 0 4px}
+.tr textarea{width:100%;min-height:62px;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink)}
+.tr details{font-size:14.5px;margin-top:4px}
+.tr details summary{cursor:pointer;color:var(--accent)}
+.tr .refans{background:var(--ok-soft);border-radius:6px;padding:4px 8px;margin-top:4px}
+.foot{color:var(--muted);font-size:13px;margin-top:30px}
+/* svg */
+svg text{fill:var(--ink);font-family:inherit}
+svg .bx{fill:var(--box);stroke:var(--boxline);stroke-width:1.5}
+svg .hl{fill:var(--hl);stroke:var(--hlline);stroke-width:2}
+svg .ghost{fill:none;stroke:var(--boxline);stroke-width:1.5;stroke-dasharray:4 3}
+svg .frame{fill:none;stroke:var(--muted);stroke-width:1.5}
+svg .road{stroke:var(--road);fill:none}
+svg .ar{stroke:var(--muted);stroke-width:2;fill:none}
+svg .arh{fill:var(--muted)}
+svg .mut{fill:var(--muted)}
+svg .acc{fill:var(--accent)}
+svg .tree{fill:#7cc48e;stroke:#3f8f57}
+svg .water{fill:#9cc7f0;stroke:#4a86c5}
+.types{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}.tbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font-size:14px}.tbtn small{color:var(--muted);font-size:12px}.tbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}.tbtn.on small{color:#fff;opacity:.85}.tbtn.done small{color:var(--ok)}.tbtn.on.done small{color:#fff}.tot{font-size:12.5px;color:var(--muted);white-space:nowrap}.multi{font-size:12.5px;color:var(--muted);margin:2px 0 0}.sent.more{margin-top:2px}.num{color:var(--accent);font-weight:700;font-size:14px}.sent input.iok,.cell input.iok{border-bottom-color:var(--ok);background:var(--ok-soft)}.sent input.ibad,.cell input.ibad{border-bottom-color:var(--bad);background:var(--bad-soft,rgba(220,60,60,.12))}.cell input+input{margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="index.html">‹ 首頁</a><span>· IELTS Academic Writing Task 1</span><button class="theme" id="themeBtn" type="button">🌓</button></div>
+<h1>✍️ Task 1 看圖填空：七種圖表一次練</h1>
+<p class="sub" id="sub"></p>
+<div class="types" id="types"></div>
+<div class="bar">
+<div class="prog"><b id="score">0 / 0</b><span id="total" class="tot"></span><div class="meter"><i id="meter"></i></div>
+<div class="tools"><button class="btn" id="wrongBtn" type="button">只看未答對</button><button class="btn" id="resetBtn" type="button">重設</button></div></div>
+<nav class="toc" id="toc"></nav>
+</div>
+<div id="app"></div>
+<p class="foot">輸入後按 Enter 或「檢查」。大小寫、連字號（north-west = northwest）、句尾標點都不影響對錯。進度存在這台裝置的瀏覽器。</p>
+</div>
+<script>
+/* ---------- SVG helpers ---------- */
+const S=(inner,vb='0 0 300 150')=>`<svg viewBox="${vb}" role="img" aria-hidden="true">${inner}</svg>`;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||12}" text-anchor="${o.a||'middle'}" ${o.c?`class="${o.c}"`:''} ${o.w?`font-weight="${o.w}"`:''}>${esc(s)}</text>`;
+const B=(x,y,label,o={})=>{const w=o.w||66,h=o.h||30;return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" class="${o.c||'bx'}"/>`+(label?T(x+w/2,y+h/2+4.5,label,{fs:Math.min(o.fs?o.fs+1.5:13.5,w*1.75/String(label).length)}):'')};
+const NORTH=(x=282,y=10)=>`<path d="M${x} ${y+16}V${y}" class="ar"/><path d="M${x-4} ${y+5}L${x} ${y-2}L${x+4} ${y+5}Z" class="arh"/>${T(x,y+28,'N',{fs:11,w:700})}`;
+const FRAME=(x=14,y=6,w=254,h=138)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" class="frame"/>`;
+const ARROW=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1),L=7;const p=(t)=>`${x2-L*Math.cos(a+t)} ${y2-L*Math.sin(a+t)}`;return `<path d="M${x1} ${y1}L${x2} ${y2}" class="ar"/><path d="M${x2} ${y2}L${p(.5)}L${p(-.5)}Z" class="arh"/>`};
+const ROAD=(d,w=16)=>`<path d="${d}" class="road" stroke-width="${w}"/>`;
+const TREE=(x,y,r=7)=>`<circle cx="${x}" cy="${y}" r="${r}" class="tree"/>`;
+/* before → after panels */
+const BA=(left,right,l1='Before',l2='After')=>S(`${T(70,14,l1,{fs:11,c:'mut',w:700})}${T(230,14,l2,{fs:11,c:'mut',w:700})}<rect x="8" y="20" width="124" height="122" rx="6" class="frame"/><rect x="168" y="20" width="124" height="122" rx="6" class="frame"/>${ARROW(138,81,162,81)}${left}${right}`);
+/* flow of steps, hl = index to highlight (or -1) */
+function FLOW(steps,hl=-1,o={}){const n=steps.length,gap=o.gap||14,W=300,w=(W-10-(n-1)*gap)/n,y=o.y||58,h=o.h||36;let s='';steps.forEach((t,i)=>{const x=5+i*(w+gap);s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" class="${i===hl?'hl':'bx'}"/>`;const lines=String(t).split('\n');lines.forEach((ln,j)=>s+=T(x+w/2,y+h/2+4+(j-(lines.length-1)/2)*12,ln,{fs:Math.min(n>4?11:13,w*1.75/ln.length)}));s+=T(x+w/2,y-8,i+1,{fs:10,c:'mut',w:700});if(i<n-1)s+=ARROW(x+w+1,y+h/2,x+w+gap-1,y+h/2)});if(o.cap)s+=T(150,y+h+22,o.cap,{fs:12,c:'mut'});return S(s,`0 ${y-22} 300 ${h+(o.cap?52:30)}`)}
+/* input --verb--> output */
+function ACT(a,verb,b,zh){return S(`${B(8,58,a,{w:84,h:34,fs:11})}${B(208,58,b,{w:84,h:34,fs:11,c:'hl'})}${ARROW(98,75,202,75)}${T(150,64,zh||'',{fs:14,c:'acc',w:700})}${T(150,96,verb?'?':'',{fs:14,c:'acc',w:700})}`)}
+/* cycle */
+function CYCLE(steps,hl=-1){const n=steps.length,cx=150,cy=76,R=52;let s=`<circle cx="${cx}" cy="${cy}" r="${R}" class="ghost"/>`;const pts=steps.map((_,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+R*1.55*Math.cos(a)*1.25,cy+R*Math.sin(a)]});for(let i=0;i<n;i++){const a1=-Math.PI/2+(i+.32)*2*Math.PI/n,a2=-Math.PI/2+(i+.68)*2*Math.PI/n;s+=ARROW(cx+R*Math.cos(a1),cy+R*Math.sin(a1),cx+R*Math.cos(a2),cy+R*Math.sin(a2))}steps.forEach((t,i)=>{const[x,y]=pts[i];s+=B(x-36,y-13,t,{w:72,h:26,fs:11,c:i===hl?'hl':'bx'})});return S(s,'0 0 300 152')}
+/* pie chart */
+const PAL=['#a9b4cc','#c9d0de','#8e9ab4','#d8dde8','#b8c1d4'];const HLC='#f29a3c';
+function PIE(sl,o={}){const cx=o.cx||75,cy=o.cy||75,r=o.r||62;let a=-Math.PI/2,s='',lab='';const tot=sl.reduce((t,x)=>t+x.v,0);sl.forEach((x,i)=>{const da=2*Math.PI*x.v/tot,a2=a+da,big=da>Math.PI?1:0;const p1=[cx+r*Math.cos(a),cy+r*Math.sin(a)],p2=[cx+r*Math.cos(a2),cy+r*Math.sin(a2)];const col=x.hl?HLC:PAL[i%PAL.length];const op='';s+=da>=2*Math.PI-1e-6?`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col}"${op} stroke="var(--card)" stroke-width="2"/>`:`<path d="M${cx} ${cy}L${p1[0]} ${p1[1]}A${r} ${r} 0 ${big} 1 ${p2[0]} ${p2[1]}Z" fill="${col}"${op} stroke="var(--card)" stroke-width="2"/>`;const m=a+da/2,lr=r*(x.v<8?1.18:.62);if(x.lab!==false)lab+=`<text x="${cx+lr*Math.cos(m)}" y="${cy+lr*Math.sin(m)+4}" font-size="${x.v<8?11:14}" text-anchor="middle" font-weight="700" ${x.v<8?'':'style="fill:#1d2433"'}>${x.show||x.v+'%'}</text>`;a=a2});return s+lab}
+function PIE1(sl,o={}){let leg='';sl.forEach((x,i)=>{if(!x.l)return;const y=40+i*26;leg+=`<rect x="152" y="${y-11}" width="14" height="14" rx="3" fill="${x.hl?HLC:PAL[i%PAL.length]}"/>${T(172,y,x.l,{fs:14,a:'start',w:x.hl?700:400})}`});return S(PIE(sl,{dim:true,...o})+leg)}
+function PIE2(a,b,y1,y2){const g1=PIE(a,{cx:72,cy:80,r:56,dim:true}),g2=PIE(b,{cx:228,cy:80,r:56,dim:true});return S(T(72,15,y1,{fs:14,w:700})+T(228,15,y2,{fs:14,w:700})+g1+g2+(a.find(x=>x.hl)?T(150,148,a.find(x=>x.hl).l||'',{fs:14,c:'acc',w:700}):''),'0 0 300 150')}
+/* bar chart: d=[{l,v,hl,show}] */
+function BAR(d,o={}){const n=d.length,x0=10,x1=292,y0=126,y1=22,max=o.max||Math.max(...d.map(x=>x.v))*1.08,step=(x1-x0)/n,bw=step*.6;let s=`<path d="M${x0} ${y0}H${x1}" class="ar" stroke-width="1.2"/>`;
+ if(o.title)s+=T(x0,12,o.title,{fs:11,a:'start',c:'mut'});
+ d.forEach((x,i)=>{const h=Math.max(1,x.v/max*(y0-y1)),bx=x0+i*step+(step-bw)/2;s+=`<rect x="${bx}" y="${y0-h}" width="${bw}" height="${h}" rx="2" fill="${x.hl?HLC:PAL[0]}"/>`;s+=T(bx+bw/2,y0-h-4,x.show||(x.v+(o.unit||'')),{fs:12,w:x.hl?700:400});s+=T(bx+bw/2,y0+16,x.l,{fs:Math.min(13,step*1.7/x.l.length),w:x.hl?700:400})});
+ return S(s)}
+/* grouped bar: g=[{l,a,b}], names=[nameA,nameB] */
+function GBAR(g,names,o={}){const n=g.length,x0=10,x1=292,y0=126,y1=30,max=o.max||Math.max(...g.flatMap(x=>[x.a,x.b]))*1.08,step=(x1-x0)/n,bw=step*.32,C=['#8e9ab4',HLC];let s=`<path d="M${x0} ${y0}H${x1}" class="ar" stroke-width="1.2"/>`;
+ names.forEach((nm,j)=>{s+=`<rect x="${150+j*72-60}" y="4" width="12" height="12" rx="2" fill="${C[j]}"/>`+T(150+j*72-44,14,nm,{fs:12,a:'start'})});
+ g.forEach((x,i)=>{[x.a,x.b].forEach((v,j)=>{const h=Math.max(1,v/max*(y0-y1)),bx=x0+i*step+step*.18+j*bw;s+=`<rect x="${bx}" y="${y0-h}" width="${bw-2}" height="${h}" rx="2" fill="${C[j]}"/>`;s+=T(bx+bw/2-1,y0-h-3,v,{fs:10})});s+=T(x0+i*step+step/2,y0+16,x.l,{fs:Math.min(13,step*1.7/x.l.length),w:x.hl?700:400})});
+ return S(s)}
+/* line graph: ser=[{p:[..],l,hl}], o={xs,seg:[a,b],dots:[[si,i,label]],proj:i,max,min} */
+function LINE(ser,o={}){const n=ser[0].p.length,x0=16,x1=284,y0=124,y1=24,all=ser.flatMap(s=>s.p),max=o.max??Math.max(...all)*1.12,min=o.min??0;const X=i=>x0+i*(x1-x0)/(n-1),Y=v=>y0-(v-min)/(max-min)*(y0-y1);
+ const xs=o.xs||['2000','2005','2010','2015','2020','2025','2030'].slice(0,n);
+ let s=`<path d="M${x0} ${y1-6}V${y0}H${x1+8}" class="ar" stroke-width="1.2"/>`;
+ xs.forEach((t,i)=>{if(t)s+=T(X(i),y0+16,t,{fs:n>6?10:11.5,c:'mut'})});
+ const C=['#8e9ab4','#5aa9c9','#b07fc7'];
+ ser.forEach((sr,si)=>{const col=sr.hl||ser.length===1?HLC:C[si%3];const pts=sr.p.map((v,i)=>[X(i),Y(v)]);
+  const solidEnd=o.proj!=null?o.proj:n-1;
+  s+=`<polyline points="${pts.slice(0,solidEnd+1).map(p=>p.join(' ')).join(' ')}" fill="none" stroke="${col}" stroke-width="${o.seg&&(sr.hl||ser.length===1)?2:3}" stroke-linejoin="round" ${o.seg&&(sr.hl||ser.length===1)?'opacity=".45"':''}/>`;
+  if(o.proj!=null)s+=`<polyline points="${pts.slice(o.proj).map(p=>p.join(' ')).join(' ')}" fill="none" stroke="${col}" stroke-width="3" stroke-dasharray="6 4"/>`;
+  if(o.seg&&(sr.hl||ser.length===1))s+=`<polyline points="${pts.slice(o.seg[0],o.seg[1]+1).map(p=>p.join(' ')).join(' ')}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  if(ser.length>1&&sr.l)s+=T(pts[0][0]+4,pts[0][1]+(si%2?14:-7),sr.l,{fs:12,a:'start',w:700})});
+ (o.dots||[]).forEach(([si,i,lab])=>{const x=X(i),y=Y(ser[si].p[i]);s+=`<circle cx="${x}" cy="${y}" r="4.5" fill="${HLC}" stroke="var(--card)" stroke-width="1.5"/>`;if(lab)s+=T(Math.min(Math.max(x,22),278),y<40?y+18:y-9,lab,{fs:12,w:700})});
+ if(o.title)s+=T(x0+6,12,o.title,{fs:11,a:'start',c:'mut'});
+ return S(s)}
+/* table: head=[..], rows=[[..]], hl=[[r,c]] strong cells, o={col:c, row:r} soft highlight */
+function TBL(head,rows,hl=[],o={}){const nc=head.length,nr=rows.length+1,x0=3,x1=297,W=x1-x0,fw=W*(nc>4?.28:.34),cw=(W-fw)/(nc-1),rh=Math.min(26,144/nr),y0=(150-rh*nr)/2;
+ const cx=c=>c===0?x0:x0+fw+(c-1)*cw,cwid=c=>c===0?fw:cw;let s='';
+ s+=`<rect x="${x0}" y="${y0}" width="${W}" height="${rh}" fill="var(--accent-soft)"/>`;
+ if(o.col!=null)s+=`<rect x="${cx(o.col)}" y="${y0+rh}" width="${cwid(o.col)}" height="${rh*(nr-1)}" class="hl" opacity=".45" stroke="none"/>`;
+ if(o.row!=null)s+=`<rect x="${x0}" y="${y0+rh*(o.row+1)}" width="${W}" height="${rh}" class="hl" opacity=".45" stroke="none"/>`;
+ hl.forEach(([r,c])=>s+=`<rect x="${cx(c)+1}" y="${y0+rh*(r+1)+1}" width="${cwid(c)-2}" height="${rh-2}" rx="3" fill="${HLC}"/>`);
+ for(let r=0;r<=nr;r++)s+=`<path d="M${x0} ${y0+r*rh}H${x1}" stroke="var(--line)" stroke-width="1"/>`;
+ for(let c=1;c<nc;c++)s+=`<path d="M${cx(c)} ${y0}V${y0+nr*rh}" stroke="var(--line)" stroke-width="1"/>`;
+ const cell=(t,c,y,bold,dark)=>{t=String(t);const w=cwid(c);const fs=Math.min(rh*.5,13,w*1.8/Math.max(t.length,1));return `<text x="${c===0?cx(0)+6:cx(c)+w/2}" y="${y+rh/2+fs*.36}" font-size="${fs}" text-anchor="${c===0?'start':'middle'}" ${bold?'font-weight="700"':''} ${dark?'style="fill:#1d2433"':''}>${esc(t)}</text>`};
+ head.forEach((h,c)=>s+=cell(h,c,y0,1));
+ rows.forEach((row,r)=>row.forEach((v,c)=>{const isH=hl.some(([a,b])=>a===r&&b===c);s+=cell(v,c,y0+rh*(r+1),isH||c===0&&o.row===r,isH)}));
+ return S(s)}
+/* two charts stacked; f=1 focus top, f=2 focus bottom */
+function MIX(a,b,f,la,lb){const e=(s,y,dim)=>s.replace('<svg ',`<svg x="0" y="${y}" width="300" height="150" ${dim?'opacity=".3"':''} `);
+ return S(e(a,8,f===2)+`<path d="M6 161H294" stroke="var(--line)" stroke-dasharray="4 3"/>`+e(b,166,f===1)+(la?T(294,10,la,{fs:11,a:'end',c:'acc',w:700}):'')+(lb?T(294,170,lb,{fs:11,a:'end',c:'acc',w:700}):''),'0 0 300 318')}
+</script>
+<script>
+const PAGES=[];
+PAGES.push((function(){
+const PAGE={k:'map',key:'t1-map-practice-v1',sections:[
+{id:'compass',short:'八大方位',title:'① 八大方位 Compass points',
+ tip:'先把 8 個方位拼對。英式英文常見寫法：<b>north-west / northwest</b> 都可以（這裡兩種都算對）。形容詞加 <b>-ern</b>：northern, south-eastern。',
+ items:[{title:'看位置填方位名詞',cols:3,cells:[
+  {a:'northwest',zh:'西北'},{a:'north',zh:'北'},{a:'northeast',zh:'東北'},
+  {a:'west',zh:'西'},{html:'<svg viewBox="0 0 60 60" width="54">'+NORTH(30,14)+'</svg>Centre'},{a:'east',zh:'東'},
+  {a:'southwest',zh:'西南'},{a:'south',zh:'南'},{a:'southeast',zh:'東南'}]}]},
+
+{id:'corner',short:'四個角落',title:'② 四個角落 Corners',
+ tip:'角落一定用 <b>in the … corner</b>，方位用形容詞：<b>in the north-western corner</b>（in the north-west corner 也可以，但形容詞版最自然）。整句要寫完整片語。',
+ items:[{title:'填完整片語（例：in the …ern corner）',cols:2,gap:'34px 10px',cells:[
+  {a:'in the northwestern corner|in the northwest corner',zh:'西北角'},{a:'in the northeastern corner|in the northeast corner',zh:'東北角'},
+  {a:'in the southwestern corner|in the southwest corner',zh:'西南角'},{a:'in the southeastern corner|in the southeast corner',zh:'東南角'}]}]},
+
+{id:'prep',short:'in / to / on / at',title:'③ In / To / On / At 的差別',
+ tip:'口訣：<b>in</b> 在範圍裡面 · <b>to</b> 在外面、朝某方向 · <b>on</b> 貼著邊 / 在路上 / 在某一面 · <b>at</b> 一個點（入口、路口、盡頭）。<br><b>in the north of X</b>：在 X <u>裡面</u>的北邊。<b>to the north of X</b>：在 X <u>外面</u>、北方。<b>on the western side of X</b>：貼著 X 的西側。<b>at the entrance to X</b>：特定一個點。',
+ items:[
+ {fig:S(FRAME()+B(108,16,'Library')+T(141,128,'Campus',{fs:11,c:'mut'})+NORTH()),zh:'圖書館在校園「內」的北部',s:'The library is located ___ the campus.',a:'in the north of|in the northern part of',note:'圖書館在校園框框裡面 → <b>in</b>。也可說 in the northern part of the campus。'},
+ {fig:S(B(108,12,'Library')+B(84,88,'Stadium',{w:114,h:46})+NORTH()),zh:'圖書館在體育場「外」的北方',s:'The library is located ___ the stadium.',a:'to the north of',note:'兩個獨立設施比相對位置 → <b>to the north of</b>。'},
+ {fig:S(B(10,58,'Clinic',{w:56})+FRAME(74,6,194,138)+T(171,80,'Campus',{fs:11,c:'mut'})+NORTH()),zh:'診所在校園西側（緊貼外側）',s:'The clinic is situated ___ the campus.',a:'on the western side of|on the west side of|to the west of',note:'貼著邊 → <b>on the western side of</b>；只說方向用 to the west of 也算對。'},
+ {fig:S(FRAME()+T(141,60,'Campus',{fs:11,c:'mut'})+`<rect x="118" y="132" width="46" height="14" class="hl"/>`+T(141,124,'Entrance',{fs:10})+NORTH()),zh:'接待櫃台在校園入口',s:'A reception desk is located ___ the campus.',a:'at the entrance to|at the entrance of',note:'特定一點用 <b>at</b>；entrance <b>to</b> 比 of 更道地。'},
+ {fig:S(FRAME()+`<rect x="16" y="8" width="250" height="40" class="hl" opacity=".7"/>`+T(141,33,'Hotel zone',{fs:12})+T(141,110,'Town',{fs:11,c:'mut'})+NORTH()),zh:'旅館區在城鎮「內」的北部',s:'Hotels were built ___ the town.',a:'in the north of|in the northern part of',note:'在範圍<u>裡面</u> → <b>in</b> the north of。'},
+ {fig:S(FRAME(70,30,140,110)+T(140,90,'Town',{fs:11,c:'mut'})+B(214,60,'Farm',{w:56,c:'hl'})+NORTH()),zh:'農場在城鎮「外」的東方',s:'There was a farm ___ the town.',a:'to the east of|east of',note:'在範圍<u>外面</u> → <b>to</b> the east of。'},
+ {fig:S(FRAME()+`<rect x="196" y="8" width="70" height="134" class="hl" opacity=".7"/>`+T(231,80,'Forest',{fs:12})+NORTH()),zh:'森林在島的東部（島內）',s:'A forest covers the land ___ the island.',a:'in the east of|in the eastern part of',note:'森林在島<u>上</u>（框內）→ <b>in</b>。'},
+ {fig:S(FRAME(14,20,200,120)+T(114,84,'Island',{fs:11,c:'mut'})+`<rect x="240" y="60" width="26" height="22" rx="4" class="hl"/>`+T(253,100,'Rock',{fs:10})+NORTH()),zh:'岩石在島的東邊（海上，島外）',s:'A small rock lies ___ the island.',a:'to the east of|off the east coast of|east of',note:'在島<u>外面</u> → <b>to</b> the east of；在海岸外也可說 <b>off the east coast of</b>。'},
+ {fig:S(ROAD('M14 75H286',22)+B(30,24,'Bank')+B(110,24,'Shop')+B(190,24,'Hotel',{c:'hl'})+NORTH()),zh:'旅館在主要道路上（沿路的一間）',s:'The hotel is ___ the main road.',a:'on|along|beside|next to',note:'「在某條路上」用 <b>on</b>：on Main Street, on the main road。'},
+ {fig:S(ROAD('M14 75H286',22)+ROAD('M150 6V146',22)+`<circle cx="150" cy="75" r="14" class="hl"/>`+T(150,79,'!',{fs:12,w:700})+NORTH()),zh:'紅綠燈設在十字路口',s:'Traffic lights were installed ___ the junction.',a:'at',note:'一個<u>點</u>（路口、入口、終點）→ <b>at</b>：at the junction / at the crossroads。'},
+ {fig:S(FRAME()+ROAD('M14 75H268',14)+`<rect x="226" y="62" width="40" height="26" class="hl"/>`+T(246,56,'Car park',{fs:10})+NORTH()),zh:'停車場在道路的盡頭',s:'A car park was built ___ the road.',a:'at the end of',note:'路的盡頭是一個點 → <b>at the end of</b>。'},
+ {fig:S(`<path d="M14 120 Q80 80 150 110 T286 100" class="road" stroke-width="10" style="stroke:var(--accent-soft)"/>`+B(120,40,'Café',{c:'hl'})+T(150,140,'River',{fs:11,c:'mut'})+NORTH()),zh:'咖啡廳在河邊',s:'A café was opened ___ the river.',a:'on the bank of|beside|by|next to|alongside',note:'在河岸 → <b>on the bank of</b> the river，或 beside / by the river。'},
+ {fig:S(FRAME()+B(108,58,'Fountain',{c:'hl',fs:11})+NORTH()),zh:'噴泉在公園正中央',s:'A fountain stands ___ the park.',a:'in the centre of|in the middle of|at the centre of',note:'正中央 → <b>in the centre of</b>（英式拼 centre）。'},
+ {fig:S(FRAME()+`<path d="M268 6V144" class="road" stroke-width="4" style="stroke:var(--accent)"/>`+T(141,80,'Site',{fs:11,c:'mut'})+NORTH()),zh:'圍牆沿著基地的東側邊界',s:'A wall runs ___ the site.',a:'along the eastern edge of|along the east side of|along the eastern side of|along the eastern boundary of',note:'沿著邊界延伸 → <b>along</b> the eastern edge of。'},
+ {fig:S(ARROW(40,75,250,75)+B(250,60,'Port',{w:44,c:'hl',fs:11})+T(140,64,'road',{fs:10,c:'mut'})+NORTH()),zh:'新的道路通往港口',s:'A new road leads ___ the port.',a:'to',note:'方向、目的地 → <b>to</b>：leads to / goes to / was extended to。'},
+ {fig:S(FRAME()+`<rect x="60" y="40" width="160" height="70" class="frame"/>`+T(140,80,'Building',{fs:11,c:'mut'})+`<rect x="122" y="104" width="36" height="12" class="hl"/>`+NORTH()),zh:'入口在建築物的南面（牆上）',s:'The entrance is ___ the south side of the building.',a:'on',note:'在某一<u>面 / 側</u> → <b>on</b> the south side。'}]},
+
+{id:'relative',short:'相對位置',title:'④ 兩個設施之間的相對位置',
+ tip:'next to / adjacent to（緊鄰）· opposite（隔著路對面，<b>不加 to</b>）· between A and B · along the road · immediately to the north of（正北方、緊貼）· surrounded by。',
+ items:[
+ {fig:S(B(76,58,'A')+B(142,58,'B',{c:'hl'})+NORTH()),zh:'A 緊鄰 B',s:'A is ___ B.',a:'adjacent to|next to|beside',note:'adjacent to 比 next to 更正式。'},
+ {fig:S(ROAD('M150 6V146',22)+B(40,58,'A')+B(194,58,'B',{c:'hl'})+NORTH()),zh:'A 在 B 的對面（隔著路）',s:'A is located ___ B.',a:'opposite|across the road from',note:'opposite 是介系詞，<b>不能</b>寫 opposite to B。'},
+ {fig:S(B(18,58,'A')+B(117,58,'B',{c:'hl'})+B(216,58,'C')+NORTH()),zh:'B 在 A 和 C 之間',s:'B is situated ___ A and C.',a:'between'},
+ {fig:S(ROAD('M120 6V146',22)+B(146,10,'Shop',{c:'hl'})+B(146,58,'Shop',{c:'hl'})+B(146,106,'Shop',{c:'hl'})+NORTH()),zh:'沿著道路建了幾間店',s:'Several shops were built ___ the road.',a:'along'},
+ {fig:S(B(117,40,'A',{c:'hl'})+B(117,72,'B')+NORTH()),zh:'A 緊貼在 B 的正北方',s:'A is ___ B.',a:'immediately to the north of|directly to the north of|directly north of|immediately north of',note:'<b>immediately / directly</b> 強調「緊貼、正」。'},
+ {fig:S(TREE(110,40)+TREE(150,34)+TREE(190,40)+TREE(96,75)+TREE(204,75)+TREE(110,110)+TREE(150,116)+TREE(190,110)+B(122,62,'Park',{w:56,h:26,c:'hl'})+NORTH()),zh:'公園被樹包圍',s:'The park is ___ trees.',a:'surrounded by|encircled by'},
+ {fig:S(ROAD('M14 75H286',22)+B(117,22,'Café',{c:'hl'})+NORTH()),zh:'咖啡廳在道路北側',s:'The café is located ___ the road.',a:'on the north side of|on the northern side of|to the north of',note:'在路的一側 → <b>on the north side of</b> the road。'}]},
+
+{id:'change',short:'設施變化',title:'⑤ 設施變化核心動詞（被動）',
+ tip:'地圖題比較兩個年份 → 多用<b>過去式被動</b>：was replaced by / was converted into / was demolished。<br><b>replace</b>＝拆掉換新的；<b>convert</b>＝保留建築、改用途。<b>remain</b> 前面<b>不加 be</b>。',
+ items:[
+ {fig:BA(B(37,66,'Dining hall',{fs:10}),B(197,66,'Student ctr',{fs:10,c:'hl'})),zh:'餐廳被學生中心取代',s:'The dining hall ___ a student centre.',a:'was replaced by|made way for',note:'A was replaced by B：A 是舊的、B 是新的。'},
+ {fig:BA(B(37,66,'Shop'),B(197,66,'Café',{c:'hl'})),zh:'商店被改建成咖啡廳',s:'The shop ___ a café.',a:'was converted into|was turned into',note:'建築還在、用途改變 → convert into。'},
+ {fig:BA(B(80,100,'Car park',{w:46,fs:9}),B(176,28,'Car park',{w:46,fs:9,c:'hl'})+`<rect x="240" y="100" width="46" height="30" rx="5" class="ghost"/>`),zh:'停車場被搬到西北',s:'The car park ___ to the north-west.',a:'was relocated|was moved',note:'relocated from the south-east to the north-west。'},
+ {fig:BA(B(30,62,'Office',{w:50}),B(190,62,'Office',{w:90,c:'hl'})),zh:'辦公大樓向東擴建',s:'The office building ___ eastwards.',a:'was extended|was expanded|was enlarged'},
+ {fig:BA(B(22,52,'Stadium',{w:92,h:58}),B(196,66,'Stadium',{w:60,c:'hl',fs:10})),zh:'體育場面積縮小',s:'The stadium ___ .',a:'was reduced in size|was downsized|shrank|was made smaller'},
+ {fig:BA(B(37,66,'Old bldg',{fs:10}),`<rect x="197" y="66" width="66" height="30" rx="5" class="ghost"/>`),zh:'舊建築被拆除',s:'The old building ___ .',a:'was demolished|was knocked down|was pulled down|was torn down'},
+ {fig:BA('',B(197,66,'Library',{c:'hl'})),zh:'新建了一座圖書館',s:'A new library ___ .',a:'was constructed|was built|was erected',note:'也可說 A new library was added / opened。'},
+ {fig:BA(B(37,66,'Playground',{fs:10}),B(197,66,'Playground',{fs:10})),zh:'操場維持不變',s:'The playground ___ .',a:'remained unchanged|remained the same|stayed the same',note:'remain 不加 be：<s>was remained</s>。'},
+ {fig:BA(TREE(40,50)+TREE(70,50)+TREE(100,50)+TREE(40,90)+TREE(70,90)+TREE(100,90),TREE(200,50)),zh:'樹被砍掉',s:'Most of the trees ___ .',a:'were cut down|were removed|were felled|were chopped down'},
+ {fig:BA(ROAD('M14 81H126',6),ROAD('M174 81H286',20)),zh:'道路被拓寬',s:'The main road ___ .',a:'was widened'},
+ {fig:BA(B(37,66,'Farm'),B(176,40,'Houses',{w:52,fs:10,c:'hl'})+B(234,40,'Houses',{w:52,fs:10,c:'hl'})+B(176,90,'Houses',{w:52,fs:10,c:'hl'})+B(234,90,'Houses',{w:52,fs:10,c:'hl'})),zh:'農地被開發成住宅區',s:'The farmland ___ a housing estate.',a:'was developed into|was converted into|was replaced by|made way for'}]},
+
+{id:'forms',short:'詞性變化',title:'⑥ 方位詞性：名詞 / 形容詞 / 副詞',
+ tip:'<b>名詞</b>：in the north / to the north / in the north-west of · <b>形容詞</b>：the northern part / side / edge / corner · <b>副詞（移動方向）</b>：moved / extended / expanded northwards（英式加 -s，eastward 也算對）。<br>常見錯誤：<s>in the northern of</s>、<s>to the northern</s>、<s>moved north-western</s>。',
+ items:[
+ {title:'方位詞性表：填形容詞和副詞',cols:3,cells:[
+  {t:'名詞'},{t:'形容詞'},{t:'副詞（移動方向）'},
+  {t:'north'},{a:'northern',zh:'北部的'},{a:'northwards/northward',zh:'往北'},
+  {t:'south'},{a:'southern',zh:'南部的'},{a:'southwards/southward',zh:'往南'},
+  {t:'east'},{a:'eastern',zh:'東部的'},{a:'eastwards/eastward',zh:'往東'},
+  {t:'west'},{a:'western',zh:'西部的'},{a:'westwards/westward',zh:'往西'},
+  {t:'north-east'},{a:'northeastern',zh:'東北部的'},{a:'northeastwards/northeastward',zh:'往東北'},
+  {t:'south-west'},{a:'southwestern',zh:'西南部的'},{a:'southwestwards/southwestward',zh:'往西南'}]},
+ {fig:S(FRAME()+`<rect x="16" y="8" width="250" height="56" class="hl" opacity=".7"/>`+T(141,40,'Housing',{fs:12})+NORTH()),zh:'住宅在城鎮北部（形容詞）',s:'Housing was built in the ___ part of the town.',a:'northern'},
+ {fig:S(B(150,60,'School',{c:'hl'})+`<rect x="70" y="60" width="66" height="30" rx="5" class="ghost"/>`+ARROW(140,75,146,75)+NORTH()),zh:'學校往東搬（副詞）',s:'The school was moved ___ .',a:'eastwards/eastward|to the east'},
+ {fig:S(B(30,60,'Factory',{w:58})+B(88,60,'',{w:60,c:'hl'})+T(118,108,'+ new',{fs:10,c:'acc'})+NORTH()),zh:'工廠往東擴建（副詞）',s:'The factory was extended ___ .',a:'eastwards/eastward|to the east'},
+ {fig:S(FRAME()+`<rect x="16" y="88" width="120" height="54" class="hl" opacity=".7"/>`+T(76,120,'Park',{fs:12})+NORTH()),zh:'公園在西南部（形容詞）',s:'A park now occupies the ___ part of the site.',a:'southwestern|south western'},
+ {fig:S(FRAME()+`<rect x="196" y="8" width="70" height="134" class="hl" opacity=".7"/>`+T(231,80,'Park',{fs:12})+NORTH()),zh:'公園在東邊（名詞）',s:'The park is located in the ___ of the town.',a:'east',note:'<b>in the + 名詞</b>：in the east。不能寫 in the eastern of。'},
+ {fig:S(FRAME()+`<rect x="196" y="8" width="70" height="134" class="hl" opacity=".7"/>`+T(231,80,'Park',{fs:12})+NORTH()),zh:'公園在東部（形容詞 + part）',s:'The park is located in the ___ part of the town.',a:'eastern',note:'<b>the + 形容詞 + part / side / edge</b>：the eastern part。'},
+ {fig:S(FRAME()+`<rect x="16" y="8" width="70" height="134" class="hl" opacity=".7"/>`+T(51,80,'Shops',{fs:12})+NORTH()),zh:'西邊那一側有商店（形容詞 + side）',s:'Shops lined the ___ side of the square.',a:'western|west',note:'side 前面用形容詞 western 最自然，west side 也很常見。'},
+ {fig:S(FRAME()+`<rect x="16" y="88" width="120" height="54" class="hl" opacity=".7"/>`+T(76,120,'Farm',{fs:12})+NORTH()),zh:'農場佔據西南角（形容詞 + corner）',s:'Farmland occupied the ___ corner.',a:'southwestern|southwest',note:'corner 前用形容詞：the south-western corner。'},
+ {fig:S(B(40,60,'Road',{w:120,c:'hl'})+`<rect x="160" y="60" width="110" height="30" rx="5" class="ghost"/>`+ARROW(162,75,262,75)+NORTH()),zh:'道路往東延伸（副詞）',s:'The road was extended ___ to the coast.',a:'eastwards/eastward',note:'動作的方向用 <b>副詞</b>：extended eastwards（不用 to the east 也可以直接接 to the coast）。'},
+ {fig:S(B(150,20,'Town',{c:'hl'})+`<rect x="150" y="90" width="66" height="30" rx="5" class="ghost"/>`+ARROW(183,88,183,56)+NORTH()),zh:'城鎮往北擴張（副詞）',s:'The town expanded ___ .',a:'northwards/northward|to the north',note:'expand / spread / move + <b>northwards</b>。'},
+ {fig:S(FRAME()+`<rect x="16" y="8" width="250" height="40" class="hl" opacity=".7"/>`+T(141,33,'Beach',{fs:12})+NORTH()),zh:'海灘在北邊（north 當名詞）',s:'There is a beach to the ___ .',a:'north',note:'<b>to the north</b>（名詞）＝ northwards 的位置說法；不寫 to the northern。'},
+ {fig:S(FRAME()+B(30,20,'School',{c:'hl'})+NORTH()),zh:'學校位於西北（north-west 當名詞）',s:'The school is situated in the ___ of the village.',a:'northwest',note:'<b>in the north-west of</b> the village（名詞）。'}]},
+
+{id:'patterns',short:'必背句型',title:'⑦ 地圖題必背句型',html:`
+<div class="pat"><h3>A + be located / situated + 方位</h3><p>The library was located to the south of the playground.<span class="zh">描述位置；不可漏掉 be。</span></p></div>
+<div class="pat"><h3>A + occupy + 地點</h3><p>The playground occupied the north-eastern corner.<span class="zh">被動：The north-eastern corner was occupied by the playground.</span></p></div>
+<div class="pat"><h3>A + be relocated + from X + to Y</h3><p>The car park was relocated from the south-east to the north-west.</p></div>
+<div class="pat"><h3>A + be replaced by + B ／ A + make way for + B</h3><p>The dining hall was replaced by a student centre.<span class="zh">A 是舊設施，B 是新設施。</span></p></div>
+<div class="pat"><h3>A + be constructed + on the site of + B</h3><p>A student centre was constructed on the site of the original dining hall.<span class="zh">在原址建造</span></p></div>
+<div class="pat"><h3>A + remain unchanged / remain in the same location</h3><p>The playground remained unchanged throughout the period.<span class="zh">remain 不加 be。</span></p></div>
+<div class="pat"><h3>By + 過去時間, S + had been + Vpp</h3><p>By 2015, the office building had been extended eastwards.<span class="zh">截至過去某時已完成的變化</span></p></div>
+<div class="pat"><h3>Overview 萬用</h3><p>Overall, the campus underwent substantial redevelopment, with the most notable changes being the addition of … and the removal of ….<span class="zh">總結：整體大幅改造，最明顯是新增了…、移除了…</span></p></div>
+<details class="ref"><summary>時態對照</summary><div class="tw"><table><tr><th>時態</th><th>結構</th><th>何時用</th></tr>
+<tr><td>過去簡單式</td><td>was / were + Vpp</td><td>兩個過去年份比較</td></tr><tr><td>過去完成式</td><td>had been + Vpp</td><td>By 2015, … had been built</td></tr>
+<tr><td>現在完成式</td><td>has / have been + Vpp</td><td>過去 → 現在</td></tr><tr><td>未來被動</td><td>will be + Vpp / is planned to be</td><td>規劃圖（proposed）</td></tr></table></div></details>`},
+
+{id:'words',short:'搭配詞',title:'⑧ 高分搭配詞與方位表',html:`
+<div class="tw"><table><tr><th>English</th><th>中文</th></tr>
+<tr><td>undergo significant / substantial changes</td><td>經歷顯著變化</td></tr><tr><td>undergo substantial redevelopment</td><td>經歷大規模重新開發</td></tr>
+<tr><td>add new facilities / the addition of</td><td>新增設施</td></tr><tr><td>remove existing facilities / the removal of</td><td>移除既有設施</td></tr>
+<tr><td>make way for</td><td>騰出空間給</td></tr><tr><td>remain in the same location</td><td>維持在原位</td></tr>
+<tr><td>remain largely unchanged</td><td>大致維持不變</td></tr><tr><td>occupy the north-eastern corner</td><td>佔據東北角</td></tr>
+<tr><td>increase in size / be reduced in size</td><td>面積變大 / 縮小</td></tr><tr><td>on the site of</td><td>在…的原址</td></tr>
+<tr><td>the original layout</td><td>原本的配置</td></tr><tr><td>throughout the period / over the decade</td><td>整段期間 / 這十年間</td></tr></table></div>
+<details class="ref"><summary>方位詞性總表</summary><div class="tw"><table><tr><th>名詞</th><th>形容詞</th><th>移動方向</th></tr>
+<tr><td>north</td><td>northern</td><td>northwards</td></tr><tr><td>south</td><td>southern</td><td>southwards</td></tr><tr><td>east</td><td>eastern</td><td>eastwards</td></tr><tr><td>west</td><td>western</td><td>westwards</td></tr>
+<tr><td>north-east</td><td>north-eastern</td><td>north-eastwards</td></tr><tr><td>north-west</td><td>north-western</td><td>north-westwards</td></tr><tr><td>south-east</td><td>south-eastern</td><td>south-eastwards</td></tr><tr><td>south-west</td><td>south-western</td><td>south-westwards</td></tr></table></div></details>
+<details class="ref"><summary>角落說法</summary><div class="tw"><table><tr><th>English</th><th>中文</th></tr><tr><td>in the north-western corner</td><td>西北角</td></tr><tr><td>in the north-eastern corner</td><td>東北角</td></tr><tr><td>in the south-western corner</td><td>西南角</td></tr><tr><td>in the south-eastern corner</td><td>東南角</td></tr><tr><td>in the opposite corner</td><td>對角</td></tr><tr><td>in the upper left-hand corner</td><td>左上角（沒有指南針時）</td></tr><tr><td>in the lower right-hand corner</td><td>右下角（沒有指南針時）</td></tr></table></div><p class="zh">有指南針時優先用地理方位。</p></details>`},
+
+{id:'translate',short:'中翻英',title:'⑨ 中翻英句型練習',tip:'參考答案不是唯一正解，重點是有沒有用對被動、介系詞和方位詞性。',tr:[
+ ['停車場從校園的東南角被搬遷至西北角。','The car park was relocated from the south-eastern corner to the north-western corner of the campus.'],
+ ['操場在這十年間維持不變。','The playground remained unchanged over the decade.'],
+ ['一座新的圖書館被建造在操場的南方。','A new library was built to the south of the playground.'],
+ ['診所位於辦公大樓的北方。','The clinic was located to the north of the office building.'],
+ ['原本的餐廳被學生中心取代。','The original dining hall was replaced by a student centre.'],
+ ['截至 2015 年，辦公大樓已向東擴建。','By 2015, the office building had been extended eastwards.'],
+ ['三棟校舍位於校園的西北部。','Three school buildings were situated in the north-western part of the campus.'],
+ ['學生中心被建造在原本餐廳的所在地。','A student centre was constructed on the site of the original dining hall.'],
+ ['體育場向南搬遷，且面積縮小。','The stadium was moved southwards and reduced in size.'],
+ ['整體而言，校園經歷了大規模的重新開發。','Overall, the campus underwent substantial redevelopment.'],
+ ['圖書館位於校園北部。','The library is located in the north of the campus.'],
+ ['診所位於校園西側。','The clinic is situated on the western side of the campus.'],
+ ['A 位於 B 的對面。','A is located opposite B.'],
+ ['數間商店沿著道路建造。','Several shops were built along the road.'],
+ ['大部分的樹被砍掉，以騰出空間給住宅。','Most of the trees were cut down to make way for housing.'],
+ ['商店被改建成咖啡廳。','The shop was converted into a café.']]}
+]};
+
+PAGE.label='🗺️ 地圖';PAGE.sub='八大方位、四個角落、in / to / on / at、相對位置、設施變化被動動詞；附必背句型、搭配詞、中翻英。';return PAGE})());
+PAGES.push((function(){
+const TEA=['Pick','Dry','Roll','Pack'];
+const PAGE={k:'process',key:'t1-process-practice-v1',sections:[
+{id:'seq',short:'順序連接詞',title:'① 順序連接詞 Sequencing',
+ tip:'流程圖的骨架就是「順序詞 + 被動」。開頭：<b>First / To begin with / Initially</b>；中間：<b>Next / Then / Subsequently / After that / Following this</b>；結尾：<b>Finally / In the final stage</b>。<br>同一篇不要每句都用 Then，輪流換。',
+ items:[
+ {fig:FLOW(TEA,0),zh:'第 1 步：先採茶',s:'___, the tea leaves are picked by hand.',a:'First|Firstly|To begin with|Initially|In the first stage|At the first stage|First of all'},
+ {fig:FLOW(TEA,1),zh:'第 2 步：接著曬乾',s:'___, the leaves are dried in the sun.',a:'Next|Then|After that|Subsequently|Following this|Afterwards|In the second stage|At the second stage|Secondly'},
+ {fig:FLOW(TEA,2),zh:'第 3 步（句中副詞）',s:'The leaves are ___ rolled by machines.',a:'then|subsequently|next',note:'放在 be 動詞和 p.p. 中間：are <b>then</b> rolled。'},
+ {fig:FLOW(TEA,3),zh:'最後一步：包裝',s:'___, the tea is packed and sent to shops.',a:'Finally|Lastly|In the final stage|At the final stage|In the last stage',note:'Finally 是「最後一步」；In conclusion 是文章結尾，不能混用。'},
+ {fig:FLOW(TEA,2),zh:'一旦曬乾了，就…',s:'___ the leaves have been dried, they are rolled.',a:'Once|After|When',note:'<b>Once</b> + 現在完成被動（have been dried）＝高分句型。'},
+ {fig:FLOW(TEA,3),zh:'被揉捻之後（動名詞）',s:'___ being rolled, the leaves are packed.',a:'After',note:'After + <b>being</b> + p.p.，主詞要相同（the leaves）。'},
+ {fig:FLOW(TEA,1),zh:'在被揉捻之前',s:'The leaves are dried ___ being rolled.',a:'before|prior to'},
+ {fig:FLOW(TEA,1),zh:'採完之後再曬乾（關係詞連句）',s:'The leaves are picked, ___ which they are dried.',a:'after'},
+ {fig:FLOW(['Mix','Bake','Cool','Pack'],2,{cap:'Meanwhile: boxes are printed'}),zh:'同一時間另一條線在進行',s:'___, the boxes are printed in a separate factory.',a:'Meanwhile|At the same time|Simultaneously|In the meantime'}]},
+
+{id:'verbs',short:'被動動詞',title:'② 流程圖常用動詞（現在式被動）',
+ tip:'人造流程（manufacturing）幾乎都用 <b>is / are + p.p.</b>。看中文填 p.p.（過去分詞），注意不規則：<b>ground</b>（grind）、<b>fed</b>（feed）。',
+ items:[
+ {fig:ACT('Crops','','Harvest','收成'),s:'The crops are ___ in autumn.',a:'harvested|gathered|picked'},
+ {fig:ACT('Grapes','','Juice','壓碎'),s:'The grapes are ___ to extract the juice.',a:'crushed|pressed|squeezed'},
+ {fig:ACT('Beans','','Powder','磨成粉'),s:'The roasted beans are ___ into a fine powder.',a:'ground',note:'grind – ground – <b>ground</b>（不規則）。'},
+ {fig:ACT('Water','','100°C','加熱'),s:'The water is ___ to 100°C.',a:'heated|boiled'},
+ {fig:ACT('Flour','','Dough','與…混合'),s:'The flour is ___ water to form dough.',a:'mixed with|combined with|blended with'},
+ {fig:ACT('Liquid','','Clean','過濾'),s:'The liquid is ___ to remove impurities.',a:'filtered|purified'},
+ {fig:ACT('Mixture','','Moulds','倒入'),s:'The mixture is ___ moulds.',a:'poured into|placed into|put into',note:'英式拼法 <b>mould</b>（美式 mold）。'},
+ {fig:ACT('Bricks','','Dry','乾燥'),s:'The bricks are left to ___ for 48 hours.',a:'dry',note:'be left to + <b>原形</b>：are left to dry / cool / set。'},
+ {fig:ACT('Hot glass','','Cool','冷卻'),s:'The glass is ___ before being cut.',a:'cooled|cooled down'},
+ {fig:ACT('Rubbish','','Groups','分類'),s:'The waste is ___ by type.',a:'sorted|separated|categorised/categorized'},
+ {fig:ACT('Sheet','','Pieces','切成'),s:'The sheet is ___ small pieces.',a:'cut into|sliced into|chopped into'},
+ {fig:ACT('Clay','','Machine','送入'),s:'The clay is ___ a machine.',a:'fed into|put into|placed into|loaded into',note:'feed – fed – <b>fed</b>。'},
+ {fig:ACT('Juice','','Tanks','儲存'),s:'The juice is ___ in large tanks.',a:'stored|kept|held'},
+ {fig:ACT('Juice','','Wine','發酵'),s:'The juice is ___ for several weeks.',a:'fermented|left to ferment'},
+ {fig:ACT('Bottles','','Boxes','包裝'),s:'The bottles are ___ and labelled.',a:'packaged|packed|boxed|wrapped'},
+ {fig:ACT('Products','','Shops','運送'),s:'Finally, the products are ___ to supermarkets.',a:'transported|delivered|distributed|shipped|sent|taken'},
+ {fig:ACT('Boxes','','Lorry','裝上車'),s:'The boxes are ___ lorries.',a:'loaded onto|loaded into|put onto',note:'英式 lorry ＝ 美式 truck。'}]},
+
+{id:'struct',short:'句構與介系詞',title:'③ 句構與介系詞',
+ tip:'把兩步併成一句才會有 Band 7 的句構：<b>Once … have been p.p.</b> / <b>After being p.p.</b> / <b>…, after which …</b> / <b>…, where …</b> / <b>…, which is then …</b>。',
+ items:[
+ {fig:FLOW(['Roast','Grind'],0),zh:'一旦被烘焙完',s:'Once the beans ___ roasted, they are ground.',a:'have been'},
+ {fig:FLOW(['Wash','Refill'],0),zh:'被清洗後',s:'After ___ washed, the bottles are refilled.',a:'being'},
+ {fig:FLOW(['Heat','Cool'],1),zh:'在這之後',s:'The milk is heated, ___ it is cooled rapidly.',a:'after which|following which'},
+ {fig:FLOW(['Pour','Set'],1),zh:'在那裡（模具裡）',s:'The mixture is poured into moulds, ___ it is left to set.',a:'where|in which'},
+ {fig:FLOW(['Mix','Cut','Pack'],1),zh:'混合物「接著」被切（關係子句）',s:'The ingredients are mixed into a paste, ___ is then cut into bars.',a:'which'},
+ {fig:ACT('Clay','','Bricks','做成'),s:'The clay is shaped ___ bricks.',a:'into'},
+ {fig:ACT('Water','','100°C','加熱到'),s:'The water is heated ___ 100°C.',a:'to'},
+ {fig:ACT('Bricks','','48 h','持續'),s:'The bricks are left to dry ___ 24 to 48 hours.',a:'for'},
+ {fig:ACT('Juice','','Ready','直到'),s:'The juice is stored in tanks ___ it is ready to be bottled.',a:'until|till'},
+ {fig:ACT('Glass','','Crushed','由機器'),s:'The glass is crushed ___ a machine.',a:'by|using|with'},
+ {fig:FLOW(['Clean','Fill','Seal'],0),zh:'名詞化：清洗「這件事」',s:'The ___ of the bottles takes place in a separate area.',a:'cleaning|washing'},
+ {fig:ACT('Waste','','Plant','被送到'),s:'The waste is then ___ to a recycling plant.',a:'taken|sent|transported|delivered|carried'}]},
+
+{id:'overview',short:'Overview',title:'④ Overview：幾個步驟、起點終點、哪種流程',
+ tip:'Overview 只寫三件事：<b>幾個步驟</b>、<b>從哪開始到哪結束</b>、<b>線性 linear / 循環 cyclical、人造 man-made / 自然 natural</b>。不要寫細節數字。',
+ items:[
+ {fig:FLOW(['Pods','Ferment','Dry','Roast','Grind','Shops']),zh:'數一數有幾個步驟',s:'Overall, the process consists of ___ distinct stages.',a:'six/6',note:'也可：there are six stages in the process / it comprises six steps。'},
+ {fig:FLOW(['Pods','Ferment','Dry','Roast','Grind','Shops'],0),zh:'從採收可可豆開始',s:'The process ___ the harvesting of cocoa pods.',a:'begins with|starts with|commences with'},
+ {fig:FLOW(['Pods','Ferment','Dry','Roast','Grind','Shops'],5),zh:'以運送到店家結束',s:'…and ___ the delivery of chocolate to shops.',a:'ends with|culminates in|concludes with|finishes with',note:'<b>culminates in</b> 是高分替換字（介系詞是 in）。'},
+ {fig:CYCLE(['Collect','Sort','Melt','Bottle']),zh:'會一直重複的流程',s:'Overall, it is a ___ process which repeats itself continuously.',a:'cyclical|cyclic|circular'},
+ {fig:FLOW(['Raw','Make','Pack','Sell']),zh:'有起點也有終點',s:'Overall, it is a ___ process with a clear beginning and end.',a:'linear|sequential'},
+ {fig:FLOW(['Machines','Product'],0),zh:'用機器做的',s:'Cement production is a ___ process involving heavy machinery.',a:'manmade|man made|manufacturing|industrial|mechanical'},
+ {fig:CYCLE(['Sea','Cloud','Rain','River']),zh:'大自然的',s:'The water cycle is a ___ process.',a:'natural'},
+ {fig:FLOW(['?','?','?'],-1,{cap:'The diagram ______ how …'}),zh:'Introduction 改寫題目',s:'The diagram ___ how glass bottles are recycled.',a:'illustrates|shows|depicts|outlines|demonstrates',note:'題目寫 shows → 你改成 illustrates；how 後面接直述句語序。'}]},
+
+{id:'natural',short:'自然流程',title:'⑤ 自然流程：水循環、生命週期',
+ tip:'自然流程多用<b>主動語態</b>（water evaporates，不是 is evaporated）。生命週期常用：<b>hatch, develop into, grow into, lay eggs</b>。',
+ items:[
+ {fig:CYCLE(['Sea','Vapour','Cloud','Rain'],1),zh:'水因太陽熱而蒸發',s:'Water ___ from the sea due to heat from the sun.',a:'evaporates'},
+ {fig:CYCLE(['Sea','Vapour','Cloud','Rain'],2),zh:'水蒸氣凝結成雲',s:'The water vapour ___ to form clouds.',a:'condenses|cools and condenses'},
+ {fig:CYCLE(['Sea','Vapour','Cloud','Rain'],3),zh:'以雨或雪的形式落下',s:'It then ___ as rain or snow.',a:'falls|falls back to the ground'},
+ {fig:CYCLE(['Sea','Vapour','Cloud','Rain'],0),zh:'雨水流進河裡再回到海',s:'Rainwater ___ into rivers and back to the sea.',a:'flows|runs|drains'},
+ {fig:CYCLE(['Eggs','Tadpole','Froglet','Frog'],1),zh:'卵孵化成蝌蚪',s:'The eggs ___ into tadpoles.',a:'hatch'},
+ {fig:CYCLE(['Eggs','Tadpole','Froglet','Frog'],2),zh:'蝌蚪逐漸發育成青蛙',s:'The tadpoles gradually ___ into frogs.',a:'develop|grow|turn|transform|change'},
+ {fig:CYCLE(['Eggs','Tadpole','Froglet','Frog'],0),zh:'成蛙產卵',s:'The adult frogs ___ eggs, and the cycle begins again.',a:'lay|produce'},
+ {fig:CYCLE(['Eggs','Larva','Pupa','Adult'],-1),zh:'週期重新開始（結尾句）',s:'At this point, the cycle ___ .',a:'begins again|starts again|repeats itself|repeats|begins anew'},
+ {fig:CYCLE(['Eggs','Larva','Pupa','Adult'],2),zh:'週期分幾個階段',s:'The life cycle of the insect comprises ___ main stages.',a:'four/4'}]},
+
+{id:'template',short:'寫作模板',title:'⑥ 流程圖寫作模板',html:`
+<div class="pat"><h3>Introduction</h3><p>The diagram illustrates how … are produced / the process by which … is made.<span class="zh">改寫題目：shows → illustrates；how + 主詞 + 動詞</span></p></div>
+<div class="pat"><h3>Overview</h3><p>Overall, there are [six] main stages in the process, beginning with … and culminating in ….<span class="zh">步驟數 + 起點 + 終點（＋ linear / cyclical、man-made / natural）</span></p></div>
+<div class="pat"><h3>Body 1（前半段步驟）</h3><p>To begin with, … are … . Once they have been …, they are … . Subsequently, … .</p></div>
+<div class="pat"><h3>Body 2（後半段步驟）</h3><p>Following this, … , after which … . In the final stage, … are … before being transported to … .</p></div>
+<details class="ref" open><summary>順序詞分級</summary><div class="tw"><table><tr><th>位置</th><th>基本</th><th>升級</th></tr>
+<tr><td>開始</td><td>First</td><td>To begin with / Initially / In the first stage</td></tr>
+<tr><td>中間</td><td>Next / Then</td><td>Subsequently / Following this / After this / At the next stage</td></tr>
+<tr><td>同時</td><td>At the same time</td><td>Meanwhile / Simultaneously</td></tr>
+<tr><td>結尾</td><td>Finally</td><td>In the final stage / Lastly</td></tr>
+<tr><td>連兩步</td><td>and then</td><td>Once … have been p.p., … / After being p.p., … / …, after which …</td></tr></table></div></details>
+<details class="ref"><summary>常見錯誤</summary><div class="tw"><table><tr><th>✗</th><th>✓</th></tr>
+<tr><td>The beans are grinded.</td><td>The beans are <b>ground</b>.</td></tr>
+<tr><td>Water is evaporated from the sea.</td><td>Water <b>evaporates</b>（自然流程用主動）</td></tr>
+<tr><td>After washed, the bottles…</td><td>After <b>being</b> washed, …</td></tr>
+<tr><td>The process culminates with…</td><td>culminates <b>in</b></td></tr>
+<tr><td>The diagram shows how are bricks made.</td><td>how bricks <b>are made</b>（直述語序）</td></tr></table></div></details>`},
+
+{id:'translate',short:'中翻英',title:'⑦ 中翻英句型練習',tip:'練「順序詞 + 被動」，再試著把兩步併成一句。',tr:[
+ ['首先，葡萄在秋天被採收。','To begin with, the grapes are harvested in autumn.'],
+ ['接著，葡萄被壓碎以取得汁液。','Next, the grapes are crushed to extract the juice.'],
+ ['一旦咖啡豆被烘焙好，就會被磨成細粉。','Once the coffee beans have been roasted, they are ground into a fine powder.'],
+ ['在被清洗之後，瓶子會被重新裝填。','After being washed, the bottles are refilled.'],
+ ['混合物被倒入模具，並在那裡放置 24 小時。','The mixture is poured into moulds, where it is left for 24 hours.'],
+ ['牛奶被加熱，之後迅速冷卻。','The milk is heated, after which it is cooled rapidly.'],
+ ['最後，產品被包裝並運送到超市。','Finally, the products are packaged and transported to supermarkets.'],
+ ['整體而言，這個流程有六個階段，從採收可可豆開始，以運送到商店結束。','Overall, there are six stages in the process, beginning with the harvesting of cocoa pods and culminating in the delivery of chocolate to shops.'],
+ ['這是一個循環的人造流程。','It is a cyclical, man-made process.'],
+ ['水因太陽的熱而從海面蒸發，然後凝結成雲。','Water evaporates from the sea due to the heat of the sun and then condenses to form clouds.'],
+ ['卵孵化成蝌蚪，蝌蚪逐漸發育成青蛙。','The eggs hatch into tadpoles, which gradually develop into frogs.'],
+ ['同時，紙箱在另一間工廠被印刷。','Meanwhile, the boxes are printed in a separate factory.']]}
+]};
+
+PAGE.label='🔄 流程圖';PAGE.sub='順序連接詞、流程動詞（現在式被動）、Once / After being / after which 句構、Overview 寫法、水循環與生命週期；附寫作模板、中翻英。';return PAGE})());
+PAGES.push((function(){
+const P=(v,rest,l)=>[{v,hl:1,l:l||''},...rest];
+const PAGE={k:'pie',key:'t1-pie-practice-v1',sections:[
+{id:'frac',short:'% → 分數',title:'① 百分比換成分數 Percentages → fractions',
+ tip:'同一個數字不要一直寫 %，換成分數就是 Lexical Resource 加分：<b>25% = a quarter</b>、<b>50% = half</b>、<b>33% ≈ a third</b>、<b>75% = three quarters</b>、<b>20% = a fifth</b>、<b>10% = one in ten</b>。<br>英式寫 <b>per cent</b>（percent 也算對）。',
+ items:[
+ {fig:PIE1(P(25,[{v:40,l:'Housing'},{v:35,l:'Other'}],'Transport')),zh:'25%',s:'Transport accounted for ___ of household spending.',a:'a quarter|one quarter|onequarter'},
+ {fig:PIE1(P(50,[{v:30,l:'Bus'},{v:20,l:'Walk'}],'Car')),zh:'50%',s:'___ of commuters travelled by car.',a:'Half|One half|A half'},
+ {fig:PIE1(P(33,[{v:34,l:'Gas'},{v:33,l:'Nuclear'}],'Coal')),zh:'33%',s:'Coal generated ___ of the country\'s electricity.',a:'a third|one third|roughly a third|around a third|about a third|approximately a third'},
+ {fig:PIE1(P(75,[{v:25,l:'Rural'}],'Urban')),zh:'75%',s:'___ of the population lived in cities.',a:'Three quarters|Threequarters'},
+ {fig:PIE1(P(20,[{v:45,l:'Sports'},{v:35,l:'Games'}],'Reading')),zh:'20%',s:'Reading made up ___ of children\'s leisure time.',a:'a fifth|one fifth|one in five'},
+ {fig:PIE1(P(10,[{v:60,l:'Work'},{v:30,l:'Sleep'}],'Exercise')),zh:'10%',s:'Only ___ people exercised regularly.',a:'one in ten|1 in 10',note:'「人」可以用 <b>one in ten people</b>；物品比例用 a tenth of。'},
+ {fig:PIE1(P(67,[{v:33,l:'Imports'}],'Domestic')),zh:'67%',s:'Domestic production met ___ of total demand.',a:'two thirds|twothirds'},
+ {fig:PIE1(P(40,[{v:35,l:'Food'},{v:25,l:'Bills'}],'Rent')),zh:'40%',s:'Rent represented ___ of the budget.',a:'two fifths|twofifths'},
+ {fig:PIE1(P(60,[{v:25,l:'Paper'},{v:15,l:'Glass'}],'Plastic')),zh:'60%',s:'Plastic comprised ___ of all recycled waste.',a:'three fifths|threefifths'},
+ {fig:PIE1(P(12.5,[{v:50,l:'A'},{v:37.5,l:'B'}],'Other')),zh:'12.5%',s:'Other sources made up ___ of the total.',a:'an eighth|one eighth'}]},
+
+{id:'approx',short:'約略修飾',title:'② 剛好不到 / 剛好超過 Approximation',
+ tip:'數字不整齊時用修飾語：<b>just under / slightly less than / nearly / almost</b>（不到）· <b>just over / slightly more than / a little over</b>（超過）· <b>roughly / approximately / around</b>（大約）。',
+ items:[
+ {fig:PIE1(P(24,[{v:46,l:'B'},{v:30,l:'C'}],'Tourism')),zh:'24%（略少於 1/4）',s:'Tourism contributed ___ of total income.',a:'just under a quarter|slightly less than a quarter|nearly a quarter|almost a quarter|just below a quarter'},
+ {fig:PIE1(P(27,[{v:43,l:'B'},{v:30,l:'C'}],'Online')),zh:'27%（略多於 1/4）',s:'Online sales accounted for ___ of the total.',a:'just over a quarter|slightly more than a quarter|a little over a quarter|just above a quarter|over a quarter'},
+ {fig:PIE1(P(48,[{v:30,l:'Bus'},{v:22,l:'Bike'}],'Car')),zh:'48%（快一半）',s:'___ of journeys were made by car.',a:'Nearly half|Almost half|Just under half|Slightly less than half'},
+ {fig:PIE1(P(53,[{v:27,l:'Male'},{v:20,l:'N/A'}],'Female')),zh:'53%（剛過一半）',s:'___ of the respondents were female.',a:'Just over half|Slightly more than half|A little over half|Over half|More than half'},
+ {fig:PIE1(P(32,[{v:38,l:'B'},{v:30,l:'C'}],'Science')),zh:'32%（約 1/3）',s:'Science students made up ___ of the total.',a:'roughly a third|approximately a third|around a third|about a third|nearly a third|almost a third|just under a third'},
+ {fig:PIE1(P(85,[{v:15,l:'No'}],'Yes')),zh:'85%（絕大多數）',s:'___ of users were satisfied with the service.',a:'The vast majority|The overwhelming majority|An overwhelming majority|A vast majority|The great majority',note:'majority 程度：a slight majority（51–55%）< the majority < a large majority < the vast / overwhelming majority（80%+）。'},
+ {fig:PIE1(P(4,[{v:56,l:'B'},{v:40,l:'C'}],'Other')),zh:'4%（極小部分）',s:'Only ___ of waste was incinerated.',a:'a tiny proportion|a very small proportion|a tiny fraction|a small fraction|a negligible proportion|a fraction'},
+ {fig:PIE1(P(56,[{v:44,l:'Private'}],'State')),zh:'56%（過半數）',s:'___ of pupils attended state schools.',a:'The majority|A majority|Most|Over half|More than half|Just over half|A slight majority'},
+ {fig:PIE1(P(9,[{v:91,l:'Others'}],'Rail')),zh:'9%（少數人）',s:'Only ___ of commuters chose rail.',a:'a small minority|a minority|a small proportion|fewer than one in ten|less than a tenth|under a tenth'}]},
+
+{id:'compare',short:'比較排名',title:'③ 比較與排名 Comparing slices',
+ tip:'Body 段先寫最大的，再寫次大、最小。<b>the largest proportion / the biggest share</b> · <b>followed by</b> · <b>twice as much as</b> · <b>the same proportion</b> · <b>Together, … combined</b> · <b>The remaining X%</b>。',
+ items:[
+ {fig:PIE1([{v:45,l:'Housing',hl:1},{v:25,l:'Food'},{v:18,l:'Travel'},{v:12,l:'Other'}]),zh:'佔最大比例',s:'Housing accounted for ___ of spending, at 45%.',a:'the largest proportion|the largest share|the biggest proportion|the biggest share|the highest proportion|the greatest proportion'},
+ {fig:PIE1([{v:45,l:'Housing'},{v:25,l:'Food'},{v:18,l:'Travel'},{v:12,l:'Other',hl:1}]),zh:'佔最小比例',s:'Other items represented ___ , at just 12%.',a:'the smallest proportion|the smallest share|the lowest proportion|the smallest percentage'},
+ {fig:PIE1([{v:45,l:'Housing',hl:1},{v:25,l:'Food'},{v:18,l:'Travel'},{v:12,l:'Other'}]),zh:'排第二的是…',s:'Housing was the largest category, ___ food at 25%.',a:'followed by'},
+ {fig:PIE1([{v:40,l:'Housing',hl:1},{v:20,l:'Food'},{v:40,l:'Other'}]),zh:'40% vs 20%',s:'Spending on housing was ___ that on food.',a:'twice|double',note:'twice / double <b>that on</b> food；或 twice as high as。'},
+ {fig:PIE1([{v:30,l:'Coal',hl:1},{v:10,l:'Solar'},{v:60,l:'Other'}]),zh:'30% vs 10%',s:'Coal produced ___ as much electricity as solar power.',a:'three times|triple'},
+ {fig:PIE1([{v:25,l:'Food',hl:1},{v:25,l:'Transport',hl:1},{v:50,l:'Other'}]),zh:'兩者都 25%',s:'Food and transport each made up ___ of spending, at 25%.',a:'the same proportion|an equal proportion|an identical proportion|the same share|an equal share|the same percentage'},
+ {fig:PIE1([{v:30,l:'Rent',hl:1},{v:24,l:'Bills',hl:1},{v:46,l:'Other'}]),zh:'加總起來',s:'___ , rent and bills made up over half of the total.',a:'Together|Combined|Taken together|Collectively'},
+ {fig:PIE1([{v:50,l:'A'},{v:35,l:'B'},{v:15,l:'Other',hl:1}]),zh:'剩下的 15%',s:'___ 15% was spent on miscellaneous items.',a:'The remaining|The other|The final'},
+ {fig:PIE1([{v:38,l:'Wind',hl:1},{v:37,l:'Gas',hl:1},{v:25,l:'Other'}]),zh:'38% vs 37%（差不多）',s:'Wind and gas generated ___ similar proportions of power.',a:'roughly|approximately|broadly|fairly|very'}]},
+
+{id:'verbs',short:'動詞與文法',title:'④ 佔比動詞與文法',
+ tip:'「佔」：<b>account for / make up / comprise / represent / constitute</b>（主動，不要寫 <s>is accounted for</s>）。<br><b>percentage / proportion</b> 是名詞（the percentage of …）；<b>per cent</b> 接在數字後（15 per cent）。',
+ items:[
+ {fig:PIE1(P(40,[{v:60,l:'Other'}],'Housing')),zh:'佔（動詞，主動）',s:'Housing ___ 40% of the budget.',a:'accounted for|made up|comprised|represented|constituted|took up'},
+ {fig:PIE1(P(40,[{v:60,l:'Other'}],'Housing')),zh:'倒裝：40% 的預算花在…',s:'40% of the budget ___ spent on housing.',a:'was'},
+ {fig:PIE1(P(15,[{v:85,l:'Other'}],'Cycle')),zh:'名詞：比例',s:'The ___ of people who cycled to work was 15%.',a:'proportion|percentage'},
+ {fig:PIE1(P(15,[{v:85,l:'Other'}],'Cycle')),zh:'數字 + 百分比',s:'Fifteen ___ of people cycled to work.',a:'per cent|percent'},
+ {fig:PIE1(P(40,[{v:60,l:'Other'}],'Housing')),zh:'數值落在（stand at）',s:'The figure for housing ___ at 40%.',a:'stood'},
+ {fig:PIE1(P(40,[{v:60,l:'Other'}],'Housing')),zh:'分配給',s:'The largest share of the budget was ___ to housing.',a:'allocated|devoted|dedicated|allotted'},
+ {fig:PIE1(P(22,[{v:78,l:'Other'}],'Sport')),zh:'用「, at X%」補數字',s:'Sport was the third most popular activity, ___ 22%.',a:'at|with'},
+ {fig:PIE1([{v:35,l:'A',hl:1},{v:35,l:'B'},{v:30,l:'C'}]),zh:'與…相等',s:'The proportion for A was ___ to that for B.',a:'equal|identical|similar'}]},
+
+{id:'change',short:'兩年比較',title:'⑤ 兩張圓餅圖比較 Change over time',
+ tip:'兩個年份比較時：<b>rose / fell from X% to Y%</b>；百分比之間的差用 <b>percentage points</b>（20%→35% 是上升 15 percentage points，不是 15%）。<b>doubled / halved / remained stable</b>。',
+ items:[
+ {fig:PIE2(P(20,[{v:80}],'Renewables'),P(35,[{v:65}]),'2000','2020'),zh:'上升「了」15 個百分點',s:'The share of renewables rose ___ 15 percentage points.',a:'by',note:'by ＝ 差額；from … to … ＝ 起點終點。'},
+ {fig:PIE2(P(20,[{v:80}],'Renewables'),P(35,[{v:65}]),'2000','2020'),zh:'單位：百分點',s:'The share of renewables rose by 15 ___ .',a:'percentage points'},
+ {fig:PIE2(P(10,[{v:90}],'Online'),P(25,[{v:75}]),'2010','2020'),zh:'從 10% 上升「到」25%',s:'Online shopping rose from 10% ___ 25%.',a:'to'},
+ {fig:PIE2(P(20,[{v:80}],'Rail'),P(40,[{v:60}]),'1990','2020'),zh:'變兩倍',s:'The proportion of rail travel ___ .',a:'doubled/had doubled'},
+ {fig:PIE2(P(40,[{v:60}],'Coal'),P(20,[{v:80}]),'1990','2020'),zh:'減半',s:'The share of coal ___ over the period.',a:'halved|was halved|fell by half|dropped by half|decreased by half'},
+ {fig:PIE2(P(30,[{v:70}],'Food'),P(30,[{v:70}]),'2000','2020'),zh:'維持不變',s:'The proportion spent on food ___ at 30%.',a:'remained stable|remained unchanged|remained constant|stayed the same|remained steady|stayed constant|stayed stable|stayed unchanged'},
+ {fig:PIE2([{v:45,hl:1,l:'Housing'},{v:55}],[{v:50,hl:1},{v:50}],'2000','2020'),zh:'兩年都是最大',s:'Housing remained the ___ category in both years.',a:'largest|biggest|dominant|most significant'},
+ {fig:PIE2(P(35,[{v:65}],'Oil'),P(15,[{v:85}]),'2000','2020'),zh:'大幅下降（形容詞 + 名詞）',s:'There was a ___ fall in the share of oil.',a:'significant|considerable|substantial|dramatic|sharp|marked|notable'},
+ {fig:PIE2(P(35,[{v:65}],'Oil'),P(15,[{v:85}]),'2000','2020'),zh:'相比之下',s:'Oil fell sharply. ___ , solar power grew.',a:'In contrast|By contrast|Conversely|Meanwhile|On the other hand'}]},
+
+{id:'template',short:'寫作模板',title:'⑥ 圓餅圖寫作模板',html:`
+<div class="pat"><h3>Introduction</h3><p>The pie charts compare the proportion of household expenditure on five categories in 2000 and 2020.<span class="zh">改寫：show → compare / illustrate；percentage → proportion / share</span></p></div>
+<div class="pat"><h3>Overview（找最大、最大變化）</h3><p>Overall, housing accounted for the largest share of spending in both years, while the most notable change was the rise in …<span class="zh">只寫趨勢與排名，不寫數字</span></p></div>
+<div class="pat"><h3>Body：大 → 小，搭配分數</h3><p>In 2000, housing made up just over a third of the budget (35%), followed by food at a quarter. By contrast, …</p></div>
+<div class="pat"><h3>Body：兩年變化</h3><p>The share of transport rose from 10% to 25%, an increase of 15 percentage points, whereas spending on food halved.</p></div>
+<details class="ref" open><summary>百分比 ↔ 分數 對照表</summary><div class="tw"><table><tr><th>%</th><th>分數 / 說法</th><th>修飾範例</th></tr>
+<tr><td>5%</td><td>one in twenty / a twentieth</td><td>a tiny proportion</td></tr>
+<tr><td>10%</td><td>one in ten / a tenth</td><td>9% → just under a tenth</td></tr>
+<tr><td>12.5%</td><td>an eighth</td><td></td></tr>
+<tr><td>20%</td><td>a fifth / one in five</td><td>21% → just over a fifth</td></tr>
+<tr><td>25%</td><td>a quarter</td><td>24% → just under a quarter</td></tr>
+<tr><td>33%</td><td>a third</td><td>32% → roughly a third</td></tr>
+<tr><td>40%</td><td>two fifths</td><td></td></tr>
+<tr><td>50%</td><td>half</td><td>48% → nearly half；53% → just over half</td></tr>
+<tr><td>60%</td><td>three fifths</td><td></td></tr>
+<tr><td>67%</td><td>two thirds</td><td>65% → almost two thirds</td></tr>
+<tr><td>75%</td><td>three quarters</td><td>77% → just over three quarters</td></tr>
+<tr><td>80%+</td><td>four fifths / the vast majority</td><td>an overwhelming majority</td></tr></table></div></details>
+<details class="ref"><summary>多數 / 少數 程度表</summary><div class="tw"><table><tr><th>範圍</th><th>說法</th></tr>
+<tr><td>80–100%</td><td>the vast / overwhelming majority, almost all</td></tr><tr><td>60–80%</td><td>a large / significant majority</td></tr>
+<tr><td>51–59%</td><td>a slight majority, just over half</td></tr><tr><td>30–49%</td><td>a significant minority, a sizeable proportion</td></tr>
+<tr><td>10–29%</td><td>a small minority, a relatively small share</td></tr><tr><td>0–9%</td><td>a tiny / negligible proportion, a fraction</td></tr></table></div></details>
+<details class="ref"><summary>常見錯誤</summary><div class="tw"><table><tr><th>✗</th><th>✓</th></tr>
+<tr><td>Housing was accounted for 40%.</td><td>Housing <b>accounted for</b> 40%.</td></tr>
+<tr><td>The percent of people …</td><td>The <b>percentage / proportion</b> of people …</td></tr>
+<tr><td>rose by 15% (20%→35%)</td><td>rose by 15 <b>percentage points</b></td></tr>
+<tr><td>a quarter of the people was …</td><td>a quarter of the people <b>were</b> …（看後面名詞）</td></tr>
+<tr><td>The most of people …</td><td><b>Most</b> people / <b>The majority of</b> people</td></tr></table></div></details>`},
+
+{id:'translate',short:'中翻英',title:'⑦ 中翻英句型練習',tip:'練習把 % 換成分數、加修飾語、用 account for / make up。',tr:[
+ ['交通佔家庭支出的四分之一。','Transport accounted for a quarter of household spending.'],
+ ['將近一半的通勤者開車。','Nearly half of commuters travelled by car.'],
+ ['住房佔預算的最大比例，其次是食物（25%）。','Housing made up the largest proportion of the budget, followed by food at 25%.'],
+ ['住房支出是食物支出的兩倍。','Spending on housing was twice that on food.'],
+ ['絕大多數使用者對服務感到滿意。','The vast majority of users were satisfied with the service.'],
+ ['只有極小部分的垃圾被焚化。','Only a tiny proportion of waste was incinerated.'],
+ ['剩下的 15% 花在其他項目上。','The remaining 15% was spent on other items.'],
+ ['再生能源的比例從 20% 上升到 35%，增加了 15 個百分點。','The share of renewables rose from 20% to 35%, an increase of 15 percentage points.'],
+ ['煤炭的比例在這段期間減半。','The proportion of coal halved over the period.'],
+ ['食物支出的比例維持在 30% 不變。','The proportion spent on food remained stable at 30%.'],
+ ['房租和帳單加起來佔了總額的一半以上。','Together, rent and bills made up over half of the total.'],
+ ['略多於三分之一的學生主修科學。','Just over a third of students majored in science.']]}
+]};
+
+PAGE.label='🥧 圓餅圖';PAGE.sub='% 換成分數（a quarter, two thirds）、just under / just over、majority / minority、比較排名、account for、兩年比較（percentage points, doubled, halved）；附對照表、中翻英。';return PAGE})());
+PAGES.push((function(){
+const L=(p,o={})=>LINE([{p}],o);
+const UP=[20,28,36,44,52],DOWN=[60,52,44,35,28];
+const PAGE={k:'line',key:'t1-line-practice-v1',sections:[
+{id:'verbs',short:'趨勢動詞',title:'① 趨勢動詞 Describing trends',
+ tip:'折線圖的核心是「時間 + 變化」→ 用<b>過去式</b>。上升：<b>rose / increased / grew / climbed</b>；下降：<b>fell / decreased / declined / dropped</b>；持平：<b>remained stable / levelled off</b>；波動：<b>fluctuated</b>；最高點：<b>peaked at</b>；最低點：<b>hit a low of</b>。<br>注意不規則：rise – <b>rose</b> – risen、fall – <b>fell</b> – fallen。',
+ items:[
+ {fig:L(UP,{seg:[0,4],dots:[[0,0,'20k'],[0,4,'52k']]}),zh:'上升',s:'The number of visitors ___ from 20,000 to 52,000.',a:'rose|increased|grew|climbed|went up',note:'<s>rose up</s>（rise 本身就是往上，不加 up）。'},
+ {fig:L(DOWN,{seg:[0,4],dots:[[0,0,'60m'],[0,4,'28m']]}),zh:'下降',s:'Sales ___ from 60 million to 28 million.',a:'fell|decreased|declined|dropped|went down'},
+ {fig:L([20,30,40,40,40,40],{seg:[2,5],xs:['2000','','2010','','','2020']}),zh:'持平',s:'After 2010, the figure ___ at 40%.',a:'remained stable|levelled off/leveled off|stabilised/stabilized|plateaued|remained steady|remained constant|stayed stable|stayed constant',note:'英式拼法 <b>levelled</b>、<b>stabilised</b>。'},
+ {fig:L([30,42,28,45,31,40],{seg:[0,5],xs:['2000','','','','','2020']}),zh:'上下波動',s:'Prices ___ between $28 and $45.',a:'fluctuated|varied|oscillated'},
+ {fig:L([20,35,60,40,30],{dots:[[0,2,'60%']]}),zh:'達到最高點',s:'The figure ___ 60% in 2010.',a:'peaked at|reached a peak of|hit a peak of|reached a high of|hit a high of'},
+ {fig:L([50,30,12,25,35],{dots:[[0,2,'12%']]}),zh:'跌到最低點',s:'Unemployment ___ 12% in 2010 before recovering.',a:'hit a low of|fell to a low of|bottomed out at|reached a low of|dropped to a low of|fell to'},
+ {fig:L([20,25,32,40],{seg:[0,3],dots:[[0,0,'20'],[0,3,'40']],xs:['2000','2005','2010','2015']}),zh:'變兩倍',s:'Between 2000 and 2015, the figure ___ .',a:'doubled/had doubled'},
+ {fig:L([50,30,25,38,48],{seg:[2,4]}),zh:'回升',s:'After 2010, sales ___ to 48 units.',a:'recovered|rebounded|picked up|rose again'},
+ {fig:LINE([{p:[10,20,30,40],l:'A',hl:1},{p:[35,32,28,25],l:'B'}],{dots:[[0,2]],xs:['2000','2005','2010','2015']}),zh:'超越',s:'In 2010, A ___ B.',a:'overtook|surpassed|exceeded|outstripped',note:'overtake – <b>overtook</b> – overtaken。'},
+ {fig:L(UP,{seg:[0,4]}),zh:'名詞版：穩定的「上升」',s:'There was a steady ___ in the number of visitors.',a:'rise|increase|growth|climb',note:'There was a + adj + <b>名詞</b> + in + 主題。'}]},
+
+{id:'degree',short:'程度副詞',title:'② 程度：副詞 vs 形容詞',
+ tip:'動詞 + <b>副詞</b>：rose <b>sharply</b>；There was a + <b>形容詞</b> + 名詞：a <b>sharp</b> rise。<br>大：sharp(ly), dramatic(ally), significant(ly), substantial(ly)；中：steady / steadily, gradual(ly)；小：slight(ly), marginal(ly)。',
+ items:[
+ {fig:L([10,12,40,42],{seg:[1,2],xs:['2000','2005','2010','2015']}),zh:'急劇地（副詞）',s:'The figure rose ___ between 2005 and 2010.',a:'sharply|dramatically|significantly|rapidly|steeply|substantially|considerably'},
+ {fig:L([10,12,40,42],{seg:[1,2],xs:['2000','2005','2010','2015']}),zh:'急劇的（形容詞）',s:'There was a ___ increase between 2005 and 2010.',a:'sharp|dramatic|significant|rapid|steep|substantial|considerable'},
+ {fig:L([20,24,28,32,36],{seg:[0,4]}),zh:'穩定地（副詞）',s:'The number increased ___ over the period.',a:'steadily|gradually|consistently'},
+ {fig:L([20,24,28,32,36],{seg:[0,4]}),zh:'穩定的（形容詞）',s:'There was a ___ rise throughout the period.',a:'steady|gradual|consistent'},
+ {fig:L([50,49,48,47],{seg:[0,3],max:60,xs:['2000','2005','2010','2015']}),zh:'微幅地',s:'Sales declined ___ .',a:'slightly|marginally|minimally|a little'},
+ {fig:L([60,58,30,28],{seg:[1,2],xs:['2000','2005','2010','2015']}),zh:'暴跌（強烈動詞）',s:'Sales ___ in 2010, falling to 30 units.',a:'plummeted|plunged|slumped|collapsed|crashed'},
+ {fig:L([20,22,48],{seg:[1,2],xs:['2000','2005','2010']}),zh:'飆升（強烈動詞）',s:'The figure ___ to 48 in 2010.',a:'soared|surged|rocketed|shot up|skyrocketed'},
+ {fig:L([40,41,40,41,40],{max:60}),zh:'在 40 附近徘徊',s:'The figure ___ 40 throughout the period.',a:'hovered around|remained at around|stayed at around|remained stable at around|stayed around|remained around|hovered at around'}]},
+
+{id:'prep',short:'介系詞數字',title:'③ 介系詞與數字',
+ tip:'<b>from X to Y</b>（起點→終點）· <b>by Z</b>（差額）· <b>stood at</b>（某時的數值）· <b>a peak of</b> · <b>between 2000 and 2010</b> · <b>over / throughout the period</b>。<br>分詞構句接後續：<b>…, reaching 48</b> / <b>…, before falling</b> / <b>…, where it remained</b>。',
+ items:[
+ {fig:L(UP,{seg:[0,4],dots:[[0,0,'20k'],[0,4,'52k']]}),zh:'終點',s:'Visitors rose from 20,000 ___ 52,000.',a:'to'},
+ {fig:L(UP,{seg:[0,4],dots:[[0,0,'20k'],[0,4,'52k']]}),zh:'差額',s:'Visitors rose ___ 32,000 over the period.',a:'by'},
+ {fig:L(UP,{dots:[[0,0,'20%']]}),zh:'某時的數值',s:'In 2000, the figure ___ at 20%.',a:'stood|was'},
+ {fig:L([20,35,60,40,30],{dots:[[0,2,'60%']]}),zh:'達到高峰「的」',s:'The figure rose, reaching a peak ___ 60% in 2010.',a:'of'},
+ {fig:L([20,40,60,60,60],{seg:[2,4],dots:[[0,2,'60']]}),zh:'在那裡維持',s:'The figure rose to 60 in 2010, ___ it remained until 2020.',a:'where|at which point|at which level'},
+ {fig:L([28,33,38,43,48],{dots:[[0,4,'48m']]}),zh:'分詞：「達到」',s:'Sales increased steadily, ___ 48 million in 2020.',a:'reaching|hitting|ending at|finishing at'},
+ {fig:L([20,35,60,40,30],{seg:[2,4]}),zh:'在下降「之前」',s:'Sales peaked in 2010 ___ falling sharply.',a:'before'},
+ {fig:L([20,25,32,40],{seg:[0,2],xs:['2000','2005','2010','2015']}),zh:'在兩個年份之間',s:'___ 2000 and 2010, the figure rose by 12.',a:'Between|From'},
+ {fig:L([30,42,28,45,31,40]),zh:'在整段期間',s:'___ the period shown, prices were volatile.',a:'Over|Throughout|During|Across'}]},
+
+{id:'overview',short:'Overview・未來',title:'④ Overview、比較兩線、未來預測',
+ tip:'Overview 寫<b>整體趨勢</b>＋<b>最高 / 最明顯變化</b>：Overall, there was an upward trend in …, with … remaining the highest throughout.<br>未來（虛線）：<b>is expected / projected / predicted to</b> + 原形。截至過去某年：<b>By 2010, … had risen</b>。',
+ items:[
+ {fig:LINE([{p:[20,26,34,40,48],l:'A'},{p:[10,14,16,22,26],l:'B'}]),zh:'整體上升趨勢',s:'Overall, there was an ___ trend in both categories.',a:'upward|increasing|overall upward|rising'},
+ {fig:LINE([{p:[50,44,40,33,28],l:'A'},{p:[30,26,22,20,14],l:'B'}]),zh:'整體下降趨勢',s:'Overall, both figures showed a ___ trend.',a:'downward|decreasing|declining|falling'},
+ {fig:L([30,40,50,60,70,80],{proj:3,xs:['2000','','2010','2020','','2030'],dots:[[0,5,'80']]}),zh:'虛線＝預測',s:'The figure ___ to reach 80 by 2030.',a:'is expected|is projected|is predicted|is forecast|is anticipated|is set|is likely',note:'預測用現在式被動 + to：is expected <b>to reach</b>。'},
+ {fig:L([20,40,60,62],{seg:[0,2],dots:[[0,2,'60']],xs:['2000','2005','2010','2015']}),zh:'過去完成式',s:'By 2010, the figure ___ risen to 60.',a:'had'},
+ {fig:LINE([{p:[20,30,42,55],l:'A',hl:1},{p:[40,36,30,25],l:'B'}],{xs:['2000','2005','2010','2015']}),zh:'對比：然而',s:'A rose sharply, ___ B declined steadily.',a:'whereas|while|but'},
+ {fig:LINE([{p:[20,22,24,60],l:'A',hl:1},{p:[30,32,31,34],l:'B'}],{seg:[2,3],xs:['2000','2005','2010','2015']}),zh:'最明顯的變化',s:'The most ___ change was the sharp rise in A after 2010.',a:'significant|notable|striking|noticeable|dramatic|marked|remarkable'},
+ {fig:LINE([{p:[50,52,55,58,60],l:'A',hl:1},{p:[20,26,30,35,40],l:'B'}]),zh:'一直是最高',s:'A remained the ___ throughout the period.',a:'highest|highest category|largest|most popular'},
+ {fig:LINE([{p:[10,20,30,38],l:'A',hl:1},{p:[30,30,30,30],l:'B'}],{dots:[[0,2,'30']],xs:['2000','2005','2010','2015']}),zh:'兩者相同',s:'In 2010, A ___ B at 30%.',a:'equalled/equaled|matched|caught up with|drew level with|reached the same level as'}]},
+
+{id:'template',short:'寫作模板',title:'⑤ 折線圖寫作模板',html:`
+<div class="pat"><h3>Introduction</h3><p>The line graph illustrates changes in the number of … between 2000 and 2020.<span class="zh">shows → illustrates；from … to … → between … and …</span></p></div>
+<div class="pat"><h3>Overview</h3><p>Overall, there was an upward trend in …, while … declined. In addition, … remained the highest throughout the period.<span class="zh">整體趨勢 + 最高 / 最明顯，不寫數字</span></p></div>
+<div class="pat"><h3>Body：一句講完一段走勢</h3><p>In 2000, the figure for A stood at 20%, after which it rose steadily, reaching a peak of 60% in 2010, before falling back to 30% by 2020.</p></div>
+<div class="pat"><h3>Body：名詞句型換著用</h3><p>There was a sharp increase in B between 2005 and 2010. / B experienced a dramatic rise …  / … saw a gradual decline …</p></div>
+<details class="ref" open><summary>動詞 ↔ 名詞 對照</summary><div class="tw"><table><tr><th>動詞（過去式）</th><th>名詞</th><th>中文</th></tr>
+<tr><td>rose / increased / grew</td><td>a rise / an increase / growth</td><td>上升</td></tr>
+<tr><td>fell / decreased / declined / dropped</td><td>a fall / a decrease / a decline / a drop</td><td>下降</td></tr>
+<tr><td>fluctuated</td><td>a fluctuation</td><td>波動</td></tr>
+<tr><td>peaked at</td><td>a peak of</td><td>最高點</td></tr>
+<tr><td>levelled off / remained stable</td><td>a period of stability</td><td>持平</td></tr>
+<tr><td>soared / rocketed</td><td>a surge</td><td>飆升</td></tr>
+<tr><td>plummeted / plunged</td><td>a slump</td><td>暴跌</td></tr></table></div></details>
+<details class="ref"><summary>程度強弱表</summary><div class="tw"><table><tr><th>程度</th><th>副詞</th><th>形容詞</th></tr>
+<tr><td>很大</td><td>dramatically, sharply, significantly, substantially</td><td>dramatic, sharp, significant, substantial</td></tr>
+<tr><td>快</td><td>rapidly, steeply</td><td>rapid, steep</td></tr>
+<tr><td>中等、穩定</td><td>steadily, gradually, moderately</td><td>steady, gradual, moderate</td></tr>
+<tr><td>很小</td><td>slightly, marginally</td><td>slight, marginal</td></tr></table></div></details>
+<details class="ref"><summary>常見錯誤</summary><div class="tw"><table><tr><th>✗</th><th>✓</th></tr>
+<tr><td>The number rose up to 50.</td><td>The number <b>rose to</b> 50.</td></tr>
+<tr><td>The price was increased.</td><td>The price <b>increased</b>.（不及物，不用被動）</td></tr>
+<tr><td>There was a sharply increase.</td><td>a <b>sharp</b> increase（名詞前用形容詞）</td></tr>
+<tr><td>It increased of 20%.</td><td>It increased <b>by</b> 20%.</td></tr>
+<tr><td>The figure raised.</td><td>The figure <b>rose</b>.（raise 是及物：raise prices）</td></tr>
+<tr><td>It reached the peak at 60%.</td><td>It <b>peaked at</b> 60% / reached a peak <b>of</b> 60%.</td></tr></table></div></details>`},
+
+{id:'translate',short:'中翻英',title:'⑥ 中翻英句型練習',tip:'練「動詞 + 副詞」和「There was a + 形容詞 + 名詞」兩種寫法。',tr:[
+ ['遊客人數從兩萬人上升到五萬兩千人。','The number of visitors rose from 20,000 to 52,000.'],
+ ['2005 到 2010 年間，數字急劇上升。','The figure rose sharply between 2005 and 2010.'],
+ ['2005 到 2010 年間有急劇的上升。','There was a sharp increase between 2005 and 2010.'],
+ ['銷售量在 2010 年達到 60% 的高峰，之後大幅下降。','Sales peaked at 60% in 2010 before falling significantly.'],
+ ['2010 年之後，數字維持在 40%。','After 2010, the figure levelled off at 40%.'],
+ ['價格在 28 到 45 美元之間波動。','Prices fluctuated between $28 and $45.'],
+ ['2000 年時，數字為 20%，之後穩定上升，在 2020 年達到 52%。','In 2000, the figure stood at 20%, after which it rose steadily, reaching 52% in 2020.'],
+ ['2010 年，A 超越了 B。','In 2010, A overtook B.'],
+ ['預計到 2030 年，數字將達到 80。','The figure is expected to reach 80 by 2030.'],
+ ['整體而言，兩個類別都呈現上升趨勢，而 A 在整段期間一直最高。','Overall, there was an upward trend in both categories, with A remaining the highest throughout the period.'],
+ ['A 急劇上升，然而 B 穩定下降。','A rose sharply, whereas B declined steadily.'],
+ ['到了 2010 年，數字已經增加了一倍。','By 2010, the figure had doubled.']]}
+]};
+
+PAGE.label='📈 折線圖';PAGE.sub='rose / fell / levelled off / fluctuated / peaked at、sharply vs a sharp rise、from … to … / by、reaching / before falling、Overview 與未來預測；附動詞名詞對照、中翻英。';return PAGE})());
+PAGES.push((function(){
+const TOUR=(h)=>BAR([{l:'France',v:45},{l:'Japan',v:40},{l:'Germany',v:30},{l:'Italy',v:28},{l:'Brazil',v:15}].map(x=>({...x,hl:h.includes(x.l)})),{title:'Tourists (millions)'});
+const PAGE={k:'bar',key:'t1-bar-practice-v1',sections:[
+{id:'rank',short:'排名',title:'① 排名：最高、最低、第二',
+ tip:'長條圖重點是<b>比較</b>，不是趨勢。Body 先寫最高，再往下排：<b>the highest / the largest number</b> · <b>the second highest</b> · <b>the lowest</b> · <b>ranked first</b> · <b>the most popular</b>。',
+ items:[
+ {fig:TOUR(['France']),zh:'最高',s:'France had the ___ number of tourists, at 45 million.',a:'highest|largest|greatest|biggest'},
+ {fig:TOUR(['Brazil']),zh:'最低',s:'Brazil recorded the ___ figure, at only 15 million.',a:'lowest|smallest'},
+ {fig:TOUR(['Japan']),zh:'第二高',s:'Japan had the ___ highest number of visitors.',a:'second'},
+ {fig:TOUR(['France']),zh:'排第一',s:'France ___ first, with 45 million visitors.',a:'ranked|came|was ranked|came in'},
+ {fig:BAR([{l:'Football',v:62,hl:1},{l:'Tennis',v:25},{l:'Swim',v:38},{l:'Golf',v:8}],{title:'Boys (%)',unit:'%'}),zh:'最受歡迎',s:'Football was the most ___ sport among boys.',a:'popular|common|widely played'},
+ {fig:BAR([{l:'UK',v:320,hl:1},{l:'France',v:250},{l:'Italy',v:210},{l:'Spain',v:180}],{title:'Food spending ($)'}),zh:'比其他任何國家都高',s:'Spending on food was ___ in the UK than in any other country.',a:'higher|greater'},
+ {fig:BAR([{l:'Golf',v:8,hl:1},{l:'Tennis',v:25},{l:'Swim',v:38},{l:'Football',v:62}],{title:'Boys (%)',unit:'%'}),zh:'最不受歡迎',s:'Golf was the ___ popular sport, at just 8%.',a:'least'}]},
+
+{id:'compare',short:'比較',title:'② 比較兩個長條',
+ tip:'倍數：<b>twice as many … as</b> / <b>three times as much as</b>。差距大小：<b>slightly / considerably / significantly + more / higher</b>。<b>Compared with</b> … / … <b>whereas</b> …。<br>可數名詞用 <b>fewer</b>，不可數用 <b>less</b>。',
+ items:[
+ {fig:BAR([{l:'Japan',v:40,hl:1},{l:'Brazil',v:20,hl:1}],{title:'Tourists (millions)'}),zh:'兩倍',s:'Japan received ___ as many tourists as Brazil.',a:'twice|two times'},
+ {fig:BAR([{l:'Germany',v:30,hl:1},{l:'Italy',v:28,hl:1}],{title:'Tourists (millions)'}),zh:'稍微多一點',s:'Germany had ___ more visitors than Italy.',a:'slightly|marginally|a little|somewhat|a few'},
+ {fig:BAR([{l:'France',v:45,hl:1},{l:'Brazil',v:15,hl:1}],{title:'Tourists (millions)'}),zh:'多很多',s:'France attracted ___ more visitors than Brazil.',a:'considerably|significantly|substantially|far|many|much|three times'},
+ {fig:BAR([{l:'Italy',v:25,hl:1},{l:'Spain',v:25,hl:1}],{title:'Tourists (millions)'}),zh:'一樣多',s:'Italy and Spain received the ___ number of tourists.',a:'same'},
+ {fig:BAR([{l:'Italy',v:25,hl:1},{l:'Spain',v:25,hl:1}],{title:'Tourists (millions)'}),zh:'as … as',s:'Italy attracted ___ many tourists as Spain.',a:'as'},
+ {fig:BAR([{l:'France',v:45,hl:1},{l:'Brazil',v:15,hl:1}],{title:'Tourists (millions)'}),zh:'與…相比',s:'___ with 45 million in France, Brazil had only 15 million.',a:'Compared|In comparison'},
+ {fig:BAR([{l:'Brazil',v:20,hl:1},{l:'Germany',v:30}],{title:'Tourists (millions)'}),zh:'較少（可數）',s:'Brazil had ___ visitors than Germany.',a:'fewer',note:'visitors 可數 → <b>fewer</b>；<s>less visitors</s>。'},
+ {fig:BAR([{l:'Men',v:80,hl:1},{l:'Women',v:55}],{title:'Spending on games ($)'}),zh:'花得比較多',s:'Men spent ___ than women on games.',a:'more|considerably more|significantly more'},
+ {fig:TOUR(['France','Brazil']),zh:'對比句',s:'France had the most visitors, ___ Brazil had the fewest.',a:'whereas|while'}]},
+
+{id:'grammar',short:'number / amount',title:'③ number / amount / figure 文法',
+ tip:'<b>the number of</b> + 可數複數（students, cars）· <b>the amount of</b> + 不可數（money, water）· <b>the figure for</b> + 類別（the figure for Japan）· <b>the proportion of</b> + 比例。<br>補數字：<b>…, at 40 million</b> / <b>with 45 million</b> / <b>stood at</b>。',
+ items:[
+ {fig:BAR([{l:'Science',v:120,hl:1},{l:'Arts',v:90},{l:'Law',v:60}],{title:'Students'}),zh:'可數：人數',s:'The ___ of students who chose science was 120.',a:'number'},
+ {fig:BAR([{l:'Food',v:300,hl:1},{l:'Rent',v:500},{l:'Travel',v:150}],{title:'Monthly spending ($)'}),zh:'不可數：金額',s:'The ___ of money spent on food was $300.',a:'amount'},
+ {fig:BAR([{l:'Men',v:80},{l:'Women',v:55,hl:1}],{title:'Spending ($)'}),zh:'較少（不可數）',s:'Women spent ___ money than men.',a:'less'},
+ {fig:BAR([{l:'2000',v:50},{l:'2020',v:35,hl:1}],{title:'Cars (thousands)'}),zh:'較少（可數）',s:'There were ___ cars in 2020 than in 2000.',a:'fewer'},
+ {fig:TOUR(['Japan']),zh:'某類別的數字',s:'The ___ for Japan was 40 million.',a:'figure|number|total'},
+ {fig:TOUR(['Japan']),zh:'數值是',s:'Tourist numbers in Japan ___ at 40 million.',a:'stood'},
+ {fig:TOUR(['France']),zh:'補數字（介系詞）',s:'France, ___ 45 million visitors, ranked first.',a:'with'},
+ {fig:BAR([{l:'Japan',v:39,hl:1,show:'39'},{l:'Italy',v:28}],{title:'Tourists (millions)'}),zh:'約略（39 → 大約 40）',s:'Japan had ___ 40 million visitors.',a:'approximately|around|about|roughly|nearly|almost|just under|close to|slightly under|slightly fewer than|just below'},
+ {fig:BAR([{l:'Science',v:120,hl:1},{l:'Arts',v:90},{l:'Law',v:60}],{title:'Students'}),zh:'動詞：選了',s:'Science was ___ by the largest number of students.',a:'chosen|selected|studied|taken'}]},
+
+{id:'group',short:'兩年比較',title:'④ 群組長條圖：兩個年份 / 兩組比較',
+ tip:'群組長條圖可以先「依年份」或「依類別」分段。常用：<b>rose in all … except</b> · <b>in both years</b> · <b>the gap between … narrowed / widened</b> · <b>saw the largest increase</b>。',
+ items:[
+ {fig:GBAR([{l:'France',a:30,b:45},{l:'Japan',a:25,b:40},{l:'Italy',a:20,b:28},{l:'Brazil',a:18,b:15,hl:1}],['2000','2020']),zh:'除了…之外',s:'Visitor numbers rose in all four countries ___ Brazil.',a:'except|apart from|except for|with the exception of|other than'},
+ {fig:GBAR([{l:'2000',a:60,b:30},{l:'2010',a:55,b:40},{l:'2020',a:50,b:48}],['Men','Women']),zh:'差距縮小',s:'The gap between men and women ___ over the period.',a:'narrowed|decreased|closed|shrank|lessened|diminished'},
+ {fig:GBAR([{l:'2000',a:40,b:35},{l:'2010',a:50,b:30},{l:'2020',a:65,b:25}],['Urban','Rural']),zh:'差距擴大',s:'The gap between urban and rural areas ___ .',a:'widened|increased|grew'},
+ {fig:GBAR([{l:'France',a:30,b:45,hl:1},{l:'Japan',a:25,b:40},{l:'Italy',a:20,b:28}],['2000','2020']),zh:'兩個年份都',s:'In ___ years, France had the highest figure.',a:'both'},
+ {fig:GBAR([{l:'France',a:30,b:36},{l:'Spain',a:10,b:30,hl:1},{l:'Italy',a:20,b:24}],['2000','2020']),zh:'增加最多',s:'Spain saw the ___ increase, from 10 to 30 million.',a:'largest|biggest|greatest|most significant|most dramatic|sharpest'},
+ {fig:GBAR([{l:'France',a:30,b:45},{l:'Italy',a:28,b:28,hl:1},{l:'Spain',a:10,b:30}],['2000','2020']),zh:'維持不變',s:'The figure for Italy ___ unchanged at 28 million.',a:'remained|stayed'},
+ {fig:GBAR([{l:'Japan',a:20,b:40,hl:1},{l:'Italy',a:28,b:30}],['2000','2020']),zh:'變兩倍',s:'The number of visitors to Japan ___ , from 20 to 40 million.',a:'doubled'},
+ {fig:GBAR([{l:'Football',a:62,b:30},{l:'Dance',a:10,b:55,hl:1},{l:'Tennis',a:25,b:28}],['Boys','Girls']),zh:'相反地',s:'Boys preferred football. ___ , dance was the most popular among girls.',a:'In contrast|By contrast|Conversely|On the other hand|However'}]},
+
+{id:'template',short:'寫作模板',title:'⑤ 長條圖寫作模板',html:`
+<div class="pat"><h3>Introduction</h3><p>The bar chart compares the number of international tourists visiting five countries in 2000 and 2020.<span class="zh">bar chart 用 compares 很自然</span></p></div>
+<div class="pat"><h3>Overview</h3><p>Overall, France attracted the most tourists in both years, while Brazil received the fewest. Visitor numbers rose in most countries over the period.<span class="zh">最高 / 最低 + 整體變化（若有年份）</span></p></div>
+<div class="pat"><h3>Body 1：最高的一組</h3><p>France ranked first, with 45 million visitors, followed by Japan at 40 million, which was roughly twice the figure for Brazil.</p></div>
+<div class="pat"><h3>Body 2：其餘、對比</h3><p>By contrast, Germany and Italy had similar figures, at 30 and 28 million respectively, whereas Brazil recorded the lowest number, at only 15 million.<span class="zh">respectively（分別）＝ 兩個數字對應兩個國家</span></p></div>
+<details class="ref" open><summary>比較句型總表</summary><div class="tw"><table><tr><th>句型</th><th>例句</th></tr>
+<tr><td>the + 最高級</td><td>France had the highest number of visitors.</td></tr>
+<tr><td>倍數 + as … as</td><td>Japan received twice as many tourists as Brazil.</td></tr>
+<tr><td>程度 + 比較級 + than</td><td>Germany had slightly more visitors than Italy.</td></tr>
+<tr><td>the same … as / similar</td><td>Italy had a similar number to Germany.</td></tr>
+<tr><td>A, followed by B</td><td>France was first, followed by Japan.</td></tr>
+<tr><td>respectively</td><td>at 30 and 28 million respectively</td></tr>
+<tr><td>whereas / while</td><td>France had the most, whereas Brazil had the fewest.</td></tr></table></div></details>
+<details class="ref"><summary>常見錯誤</summary><div class="tw"><table><tr><th>✗</th><th>✓</th></tr>
+<tr><td>less visitors</td><td><b>fewer</b> visitors（可數）</td></tr>
+<tr><td>the number of money</td><td>the <b>amount</b> of money</td></tr>
+<tr><td>The number of students were 120.</td><td>The number … <b>was</b> 120（主詞是 number）</td></tr>
+<tr><td>two times more than（易誤解）</td><td><b>twice as many as</b></td></tr>
+<tr><td>Japan’s visitors were higher than Brazil.</td><td>The figure for Japan was higher than <b>that for</b> Brazil.</td></tr>
+<tr><td>the most highest</td><td>the <b>highest</b></td></tr></table></div></details>`},
+
+{id:'translate',short:'中翻英',title:'⑥ 中翻英句型練習',tip:'練最高級、倍數、fewer / less、the figure for。',tr:[
+ ['法國的遊客人數最多，有四千五百萬人。','France had the highest number of tourists, at 45 million.'],
+ ['日本排名第二，其次是德國。','Japan ranked second, followed by Germany.'],
+ ['日本的遊客是巴西的兩倍。','Japan received twice as many tourists as Brazil.'],
+ ['德國的遊客比義大利稍微多一點。','Germany had slightly more visitors than Italy.'],
+ ['巴西的遊客比德國少。','Brazil had fewer visitors than Germany.'],
+ ['女性花在遊戲上的錢比男性少。','Women spent less money on games than men.'],
+ ['日本的數字比巴西的高得多。','The figure for Japan was considerably higher than that for Brazil.'],
+ ['德國和義大利分別有三千萬和兩千八百萬名遊客。','Germany and Italy had 30 million and 28 million visitors respectively.'],
+ ['除了巴西以外，所有國家的遊客人數都上升了。','Visitor numbers rose in all the countries except Brazil.'],
+ ['男女之間的差距在這段期間縮小了。','The gap between men and women narrowed over the period.'],
+ ['西班牙的增幅最大，從一千萬增加到三千萬。','Spain saw the largest increase, from 10 million to 30 million.'],
+ ['整體而言，法國在兩個年份都吸引最多遊客，而巴西最少。','Overall, France attracted the most tourists in both years, whereas Brazil received the fewest.']]}
+]};
+
+PAGE.label='📊 長條圖';PAGE.sub='the highest / the second highest、twice as many as、slightly more than、fewer vs less、number / amount / figure、群組長條圖；附比較句型表、中翻英。';return PAGE})());
+PAGES.push((function(){
+const H=['Country','Health $','Life exp.','Obesity %'];
+const R=[['USA','10,900','77','36'],['Japan','4,700','84','4'],['UK','4,500','81','28'],['Brazil','1,500','76','22'],['France','5,500','82','17']];
+const HY=['Country','2000','2010','2020'];
+const RY=[['France','30','38','45'],['Spain','10','18','30'],['Italy','28','28','28'],['Canada','25','22','18'],['Japan','15','22','30']];
+const PAGE={k:'table',key:'t1-table-practice-v1',sections:[
+{id:'extreme',short:'最高最低',title:'① 找重點：最高、最低、範圍、例外',
+ tip:'表格題最常犯的錯是<b>逐格照抄數字</b>。先找每一欄 / 每一列的<b>最高、最低、例外</b>，再用 <b>by far</b>（遙遙領先）、<b>ranged from … to …</b>、<b>the only …</b> 把重點挑出來。',
+ items:[
+ {fig:TBL(H,R,[[1,2]],{col:2}),zh:'整欄最高',s:'Japan had the ___ life expectancy of the five countries, at 84 years.',a:'highest|longest'},
+ {fig:TBL(H,R,[[0,1]],{col:1}),zh:'遙遙領先',s:'The USA spent ___ the most on healthcare, at $10,900 per person.',a:'by far|easily'},
+ {fig:TBL(H,R,[[3,1]],{col:1}),zh:'整欄最低',s:'Of the five countries, Brazil had the ___ health spending.',a:'lowest|smallest'},
+ {fig:TBL(H,R,[[1,3],[0,3]],{col:3}),zh:'數值範圍',s:'Obesity rates ___ from 4% in Japan to 36% in the USA.',a:'ranged|varied'},
+ {fig:TBL(HY,RY,[[3,3]],{row:3}),zh:'唯一一個',s:'Canada was the ___ country where the figure fell.',a:'only|sole'},
+ {fig:TBL(H,R,[[0,1]],{row:0}),zh:'就…方面而言',s:'In ___ of spending, the USA ranked first.',a:'terms'},
+ {fig:TBL(H,R,[[3,2],[0,2]],{col:2}),zh:'兩者都不',s:'___ the USA nor Brazil reached 80 years.',a:'Neither'},
+ {fig:TBL(H,R,[[1,2],[4,2]],{col:2}),zh:'兩者都',s:'___ Japan and France had life expectancies above 80.',a:'Both'},
+ {fig:TBL(H,R,[[0,1],[0,3]],{row:0}),zh:'同時是最高（一國兩項）',s:'The USA had the highest figures for ___ spending and obesity.',a:'both'}]},
+
+{id:'numbers',short:'數字與分組',title:'② 帶入數字：respectively、similar、倍數',
+ tip:'兩個主詞配兩個數字 → <b>A and B had 30 and 28 respectively</b>。數字接近 → <b>similar / comparable</b>。倍數 → <b>three times the figure for</b> …。單位要寫清楚（per person, million, %）。',
+ items:[
+ {fig:TBL(H,R,[[2,2],[4,2]],{col:2}),zh:'分別',s:'The UK and France had life expectancies of 81 and 82 years ___ .',a:'respectively'},
+ {fig:TBL(H,R,[[2,2],[4,2]],{col:2}),zh:'相近',s:'The UK and France had ___ life expectancies, at 81 and 82 years.',a:'similar|comparable|almost identical|very similar|nearly identical'},
+ {fig:TBL(H,R,[[2,1],[1,1]],{col:1}),zh:'稍微高於',s:'Japan spent ___ more than the UK, at $4,700 compared with $4,500.',a:'slightly|marginally|a little|somewhat'},
+ {fig:TBL(H,R,[[0,1],[2,1]],{col:1}),zh:'倍數',s:'Spending in the USA was more than ___ the figure for the UK.',a:'twice|double'},
+ {fig:TBL(H,R,[[0,1],[3,1]],{col:1}),zh:'約幾倍（10,900 ÷ 1,500）',s:'The USA spent roughly ___ times as much as Brazil.',a:'seven/7'},
+ {fig:TBL(H,R,[[0,1]],{col:1}),zh:'每人',s:'Healthcare spending was highest in the USA, at $10,900 ___ person.',a:'per'},
+ {fig:TBL(H,R,[[0,3]],{col:3}),zh:'數字插入：…, at 36%',s:'The USA had the highest obesity rate, ___ 36%.',a:'at|with'},
+ {fig:TBL(H,R,[[0,3],[2,3]],{col:3}),zh:'超過四分之一',s:'In the USA and the UK, ___ a quarter of adults were obese.',a:'over|more than|just over|above'},
+ {fig:TBL(H,R,[[3,1]],{col:1}),zh:'某國的數字',s:'The ___ for Brazil was just $1,500.',a:'figure|number|amount'}]},
+
+{id:'change',short:'年份變化',title:'③ 有年份的表格：變化與比較',
+ tip:'表格有年份欄時，等於一張「沒畫出來的折線圖」→ 用 <b>rose / fell / remained / doubled</b>。可以按趨勢分組：上升的一組、下降的一組、不變的一組。',
+ items:[
+ {fig:TBL(HY,RY,[[3,1],[3,3]],{row:3}),zh:'除了…之外都上升',s:'The figures rose in every country ___ Canada and Italy.',a:'except|apart from|except for|other than|with the exception of'},
+ {fig:TBL(HY,RY,[[4,1],[4,3]],{row:4}),zh:'變兩倍',s:'The figure for Japan ___ between 2000 and 2020.',a:'doubled/had doubled'},
+ {fig:TBL(HY,RY,[[2,1],[2,2],[2,3]],{row:2}),zh:'維持不變',s:'The figure for Italy ___ unchanged at 28.',a:'remained|stayed'},
+ {fig:TBL(HY,RY,[[1,1],[1,3]],{row:1}),zh:'增加最多（名詞）',s:'The largest ___ was seen in Spain, where the figure tripled.',a:'increase|rise|growth|gain'},
+ {fig:TBL(HY,RY,[[1,1],[1,3]],{row:1}),zh:'三倍',s:'The figure for Spain ___ , from 10 to 30.',a:'tripled|trebled|rose threefold|increased threefold'},
+ {fig:TBL(HY,RY,[[3,1],[3,3]],{row:3}),zh:'下降多少',s:'Canada\'s figure fell ___ 7, from 25 to 18.',a:'by'},
+ {fig:TBL(HY,RY,[[4,3],[2,3]],{col:3}),zh:'超過',s:'By 2020, Japan (30) had ___ Italy (28).',a:'overtaken|surpassed|exceeded|outstripped'},
+ {fig:TBL(HY,RY,[[0,1],[0,2],[0,3]],{row:0}),zh:'每一年都最高',s:'France recorded the highest figure in ___ year.',a:'every|each'},
+ {fig:TBL(HY,RY,[[1,1],[3,1]],{col:1}),zh:'起始年',s:'___ 2000, Spain had the lowest figure, at just 10.',a:'In'}]},
+
+{id:'overview',short:'Overview・銜接',title:'④ Introduction、Overview 與段落銜接',
+ tip:'表格的 Introduction 常用 <b>The table gives information about / compares …</b>。換主題時用 <b>With regard to / In terms of / As for</b>，讓考官看出你有分組。',
+ items:[
+ {fig:TBL(H,R),zh:'Introduction 動詞',s:'The table ___ information about healthcare in five countries.',a:'gives|provides|presents|shows|contains'},
+ {fig:TBL(H,R,[],{row:0}),zh:'在所有類別中',s:'Overall, the USA had the highest figures ___ two of the three categories.',a:'in|across|for'},
+ {fig:TBL(H,R,[[1,2],[1,3]],{row:1}),zh:'值得注意的是',s:'It is ___ that Japan had the longest life expectancy and the lowest obesity rate.',a:'noticeable|clear|evident|notable|striking|worth noting|apparent|interesting'},
+ {fig:TBL(H,R,[],{col:3}),zh:'至於（換主題）',s:'With ___ to obesity, the USA had the highest rate.',a:'regard|respect|reference'},
+ {fig:TBL(H,R,[],{col:2}),zh:'至於（短）',s:'As ___ life expectancy, the differences were smaller.',a:'for|regards'},
+ {fig:TBL(H,R,[[1,3],[0,3]],{col:3}),zh:'相反地',s:'Only 4% of Japanese adults were obese. In ___ , the figure for the USA was 36%.',a:'contrast|comparison'},
+ {fig:TBL(H,R,[[0,1],[0,3]],{row:0}),zh:'然而（句中連接）',s:'The USA spent the most, ___ its life expectancy was among the lowest.',a:'yet|but|although|while|whereas|though'},
+ {fig:TBL(HY,RY),zh:'整段期間',s:'Overall, most countries saw an increase ___ the period.',a:'over|during|throughout|across'}]},
+
+{id:'template',short:'寫作模板',title:'⑤ 表格題寫作策略與模板',html:`
+<div class="tip"><b>選材步驟：</b>① 先看每一欄的最高 / 最低 ② 再看每一列有沒有「全部第一」或「全部最後」的國家 ③ 找例外（唯一下降、唯一不變）④ 按欄（類別）或按列（國家）分成兩段 Body。<b>不要把每一格都寫進去。</b></div>
+<div class="pat"><h3>Introduction</h3><p>The table compares five countries in terms of healthcare spending per person, life expectancy and obesity rates.<span class="zh">in terms of + 幾個類別，一句帶過所有欄位</span></p></div>
+<div class="pat"><h3>Overview</h3><p>Overall, the USA spent by far the most on healthcare and had the highest obesity rate, while Japan stood out for having the longest life expectancy and the lowest obesity rate.<span class="zh">挑最突出的兩個國家 / 兩個特點</span></p></div>
+<div class="pat"><h3>Body 1（按類別：spending）</h3><p>Spending ranged from $1,500 per person in Brazil to $10,900 in the USA, which was more than twice the figure for any other country. Japan and the UK spent similar amounts, at $4,700 and $4,500 respectively.</p></div>
+<div class="pat"><h3>Body 2（另外兩欄）</h3><p>With regard to life expectancy, Japan ranked first, at 84 years, followed by France (82). By contrast, the USA and Brazil had the lowest figures, despite the USA's high spending.</p></div>
+<details class="ref" open><summary>表格常用句型</summary><div class="tw"><table><tr><th>功能</th><th>句型</th></tr>
+<tr><td>範圍</td><td>… ranged from X in A to Y in B</td></tr>
+<tr><td>遙遙領先</td><td>A had by far the highest …</td></tr>
+<tr><td>分別</td><td>A and B had X and Y respectively</td></tr>
+<tr><td>相近</td><td>A and B had similar / comparable figures</td></tr>
+<tr><td>倍數</td><td>X was three times the figure for B</td></tr>
+<tr><td>例外</td><td>A was the only country where … / … in all countries except A</td></tr>
+<tr><td>換主題</td><td>With regard to / In terms of / As for …</td></tr>
+<tr><td>出乎意料</td><td>despite / although（spending high but life expectancy low）</td></tr></table></div></details>
+<details class="ref"><summary>常見錯誤</summary><div class="tw"><table><tr><th>✗</th><th>✓</th></tr>
+<tr><td>逐格列出 15 個數字</td><td>只寫最高、最低、例外，其餘分組帶過</td></tr>
+<tr><td>The USA's spending is 10,900.</td><td>…, <b>at $10,900 per person</b>（加單位，過去式）</td></tr>
+<tr><td>Japan was the highest.</td><td>Japan had the highest <b>life expectancy</b>（寫出類別）</td></tr>
+<tr><td>respectively 放錯位置 / 數字順序跟主詞對不上</td><td>A and B … X and Y <b>respectively</b>（順序一致）</td></tr>
+<tr><td>In the aspect of …</td><td><b>In terms of</b> / <b>With regard to</b></td></tr></table></div></details>`},
+
+{id:'translate',short:'中翻英',title:'⑥ 中翻英句型練習',tip:'練 ranged from、respectively、by far、the only、with regard to。',tr:[
+ ['這張表比較五個國家的醫療支出、平均壽命和肥胖率。','The table compares five countries in terms of healthcare spending, life expectancy and obesity rates.'],
+ ['美國的醫療支出遙遙領先，每人一萬零九百美元。','The USA spent by far the most on healthcare, at $10,900 per person.'],
+ ['肥胖率從日本的 4% 到美國的 36% 不等。','Obesity rates ranged from 4% in Japan to 36% in the USA.'],
+ ['英國和法國的平均壽命分別是 81 歲和 82 歲。','The UK and France had life expectancies of 81 and 82 years respectively.'],
+ ['日本和英國的支出相近。','Japan and the UK had similar levels of spending.'],
+ ['美國的支出是英國的兩倍以上。','Spending in the USA was more than twice the figure for the UK.'],
+ ['加拿大是唯一一個數字下降的國家。','Canada was the only country where the figure fell.'],
+ ['除了加拿大和義大利之外，所有國家的數字都上升了。','The figures rose in every country except Canada and Italy.'],
+ ['西班牙的數字增加了兩倍，從 10 增加到 30。','The figure for Spain tripled, from 10 to 30.'],
+ ['至於肥胖率，美國最高。','With regard to obesity, the USA had the highest rate.'],
+ ['儘管美國支出最多，它的平均壽命卻是最低的之一。','Despite spending the most, the USA had one of the lowest life expectancies.'],
+ ['整體而言，法國每一年的數字都是最高的。','Overall, France recorded the highest figure in every year.']]}
+]};
+
+PAGE.label='📋 表格';PAGE.sub='by far / ranged from … to … / the only / neither … nor、respectively / similar / 倍數、有年份的表格、with regard to / in terms of；附選材策略、模板、中翻英。';return PAGE})());
+PAGES.push((function(){
+const CARS=(o={})=>LINE([{p:[20,28,36,44,52]}],{title:'Cars owned (millions)',dots:[[0,0,'20'],[0,4,'52']],...o});
+const WHY=(h)=>PIE1([{v:40,l:'Work',hl:h==='Work'},{v:35,l:'Leisure',hl:h==='Leisure'},{v:25,l:'School',hl:h==='School'}]);
+const F1=(f,h)=>MIX(CARS(),WHY(h),f,'Line graph','Pie chart (2020)');
+const SALES=()=>LINE([{p:[30,34,40,48,55],l:'Online',hl:1},{p:[70,66,60,52,45],l:'In-store'}],{title:'Sales (%)',xs:['2000','2005','2010','2015','2020']});
+const SPEND=(h)=>BAR([{l:'Food',v:35,hl:h==='Food'},{l:'Clothes',v:25,hl:h==='Clothes'},{l:'Tech',v:28,hl:h==='Tech'},{l:'Books',v:12,hl:h==='Books'}],{title:'Online spending 2020 (%)',unit:'%'});
+const F2=(f,h)=>MIX(SALES(),SPEND(h),f,'Line graph','Bar chart');
+const STU=(h)=>BAR([{l:'UK',v:48,hl:h==='UK'},{l:'USA',v:62,hl:h==='USA'},{l:'Canada',v:30,hl:h==='Canada'},{l:'Australia',v:40,hl:h==='Australia'}],{title:'International students (000s)'});
+const FEES=(hl)=>TBL(['Country','Fees ($)','Living ($)'],[['UK','22,000','14,000'],['USA','35,000','16,000'],['Canada','18,000','11,000'],['Australia','25,000','15,000']],hl||[]);
+const F3=(f,hl,h)=>MIX(STU(h),FEES(hl),f,'Bar chart','Table');
+const PAGE={k:'mixed',key:'t1-mixed-practice-v1',sections:[
+{id:'intro',short:'Introduction',title:'① Introduction：兩張圖各說一句',
+ tip:'混合圖表的 Introduction 要<b>兩張圖都交代</b>，用 <b>while / whereas / and</b> 接成一句：The line graph shows …, while the pie chart illustrates …。<br>pie chart 常用 <b>breaks down</b>（拆解比例）；table 常用 <b>gives information about</b>。',
+ items:[
+ {fig:F1(0),zh:'一句交代兩張圖',s:'The line graph shows car ownership from 2000 to 2020, ___ the pie chart illustrates the main reasons for car use in 2020.',a:'while|whereas|and'},
+ {fig:F1(2),zh:'圓餅圖：拆解',s:'The pie chart ___ down the reasons for car use in 2020.',a:'breaks'},
+ {fig:F3(0),zh:'兩張圖「一起」提供資訊',s:'The two charts ___ information about international students in four countries.',a:'give|provide|present|offer'},
+ {fig:F3(2),zh:'表格：比較兩項費用',s:'The table compares tuition fees and living ___ in the same countries.',a:'costs|expenses'},
+ {fig:F2(1),zh:'第一張圖',s:'The ___ chart shows the share of online and in-store sales.',a:'first'},
+ {fig:F2(2),zh:'第二張圖',s:'The ___ chart breaks down online spending by category in 2020.',a:'second|other'}]},
+
+{id:'overview',short:'Overview',title:'② Overview：兩張圖的重點都要有',
+ tip:'混合圖表最常扣分的地方：<b>Overview 只寫了一張圖</b>。每張圖挑 1 個重點，用 <b>, while / In addition, / Meanwhile,</b> 連起來。不寫數字。',
+ items:[
+ {fig:F1(0,'Work'),zh:'最常見的（最高級）',s:'Overall, car ownership rose steadily, and work was the ___ common reason for driving.',a:'most'},
+ {fig:F2(0,'Food'),zh:'另外（加第二個重點）',s:'Online sales grew at the expense of in-store sales. ___ , food was the largest category of online spending.',a:'In addition|Additionally|Furthermore|Moreover|Meanwhile|Also'},
+ {fig:F3(0,[[1,1]],'USA'),zh:'兩張圖都',s:'Overall, the USA stood out in ___ charts, attracting the most students and charging the highest fees.',a:'both'},
+ {fig:F2(1),zh:'以…為代價（此消彼長）',s:'Online sales increased at the ___ of in-store sales.',a:'expense|cost'},
+ {fig:F2(1),zh:'超越（Overview 重點）',s:'By 2020, online sales had ___ in-store sales.',a:'overtaken|surpassed|exceeded|outstripped'},
+ {fig:F3(0,[[2,1],[2,2]],'Canada'),zh:'在兩方面都是最便宜',s:'Canada was the cheapest option in ___ of both fees and living costs.',a:'terms'}]},
+
+{id:'switch',short:'換到第二張圖',title:'③ 換段：轉到第二張圖',
+ tip:'Body 通常一張圖一段。第二段開頭要讓考官知道你換圖了：<b>Turning to the pie chart, …</b> / <b>As for the table, …</b> / <b>According to the bar chart, …</b> / <b>As shown in the table, …</b>。',
+ items:[
+ {fig:F1(2),zh:'轉向',s:'___ to the pie chart, work accounted for the largest share of car use.',a:'Turning|Moving on|Moving|Looking'},
+ {fig:F3(2),zh:'至於',s:'___ for the table, fees were highest in the USA.',a:'As'},
+ {fig:F2(2),zh:'根據',s:'According ___ the bar chart, food was the most popular category.',a:'to'},
+ {fig:F3(2,[[1,1]]),zh:'如表所示',s:'As ___ in the table, the USA charged $35,000 in fees.',a:'shown|illustrated|seen|indicated'},
+ {fig:F2(2),zh:'關於',s:'With ___ to online spending, books made up only 12%.',a:'regard|respect|reference'},
+ {fig:F1(2),zh:'關於（一個字）',s:'___ the reasons for car use, leisure came second at 35%.',a:'Regarding|Concerning|As for|As regards'},
+ {fig:F3(1,null,'USA'),zh:'第一張圖開頭',s:'___ at the bar chart first, the USA had the most international students.',a:'Looking'}]},
+
+{id:'link',short:'連結兩圖',title:'④ 把兩張圖的資料連起來（不推測原因）',
+ tip:'可以<b>並列</b>兩張圖的事實（coincided with / was accompanied by / followed a similar pattern），但<b>不要寫原因</b>（<s>because more people work, car ownership rose</s>）—— Task 1 只描述圖上看得到的東西。',
+ items:[
+ {fig:F2(0),zh:'與…同時發生',s:'The rise in online sales ___ with a fall in in-store sales.',a:'coincided'},
+ {fig:F2(1),zh:'伴隨著',s:'The growth in online sales was ___ by a decline in in-store sales.',a:'accompanied|matched|mirrored'},
+ {fig:F3(0,[[1,1]],'USA'),zh:'同樣地',s:'The USA had the most students. ___ , it charged the highest fees.',a:'Similarly|Likewise|Also|Moreover|In addition|Additionally|Furthermore'},
+ {fig:F3(0,[[2,1]],'Canada'),zh:'儘管（出乎意料）',s:'___ having the lowest fees, Canada attracted the fewest students.',a:'Despite|In spite of'},
+ {fig:F1(0,'Work'),zh:'關係子句連到圓餅圖',s:'By 2020, there were 52 million cars, 40% of ___ were used for work.',a:'which'},
+ {fig:F1(2,'Leisure'),zh:'用分數改寫 35%',s:'Leisure accounted for just over a ___ of car use.',a:'third'},
+ {fig:F2(0),zh:'跟…相比之下',s:'In ___ to the steady rise in online sales, in-store sales fell.',a:'contrast|comparison'},
+ {fig:F3(2,[[0,1],[0,2]]),zh:'分別',s:'In the UK, fees and living costs were $22,000 and $14,000 ___ .',a:'respectively'}]},
+
+{id:'template',short:'寫作模板',title:'⑤ 混合圖表段落分配與模板',html:`
+<div class="tip"><b>段落分配：</b>Introduction（兩張圖各半句）→ Overview（每張圖 1 個重點）→ Body 1（第一張圖）→ Body 2（第二張圖，開頭用 Turning to …）。兩張圖篇幅大致平均，總字數一樣 150+ 就好，<b>每張圖都要有細節數字</b>。</div>
+<div class="pat"><h3>Introduction</h3><p>The line graph illustrates changes in car ownership between 2000 and 2020, while the pie chart breaks down the main reasons for car use in 2020.</p></div>
+<div class="pat"><h3>Overview</h3><p>Overall, the number of cars rose steadily throughout the period. In addition, work was the most common reason for driving, followed by leisure.</p></div>
+<div class="pat"><h3>Body 1（第一張圖）</h3><p>In 2000, there were 20 million cars, after which the figure increased steadily, reaching 52 million by 2020.</p></div>
+<div class="pat"><h3>Body 2（第二張圖）</h3><p>Turning to the pie chart, work accounted for the largest proportion of car use, at 40%, followed by leisure at just over a third. The remaining quarter was used for school journeys.</p></div>
+<details class="ref" open><summary>混合圖表連接語</summary><div class="tw"><table><tr><th>功能</th><th>說法</th></tr>
+<tr><td>Introduction 連兩圖</td><td>…, while / whereas the table … ; The two charts give information about …</td></tr>
+<tr><td>Overview 加第二點</td><td>In addition, … / Meanwhile, … / It is also clear that …</td></tr>
+<tr><td>換到第二張圖</td><td>Turning to … / As for … / According to … / As shown in …</td></tr>
+<tr><td>並列兩圖事實</td><td>This coincided with … / … was accompanied by … / … followed a similar pattern</td></tr>
+<tr><td>對比</td><td>In contrast to … / Despite … / whereas</td></tr></table></div></details>
+<details class="ref"><summary>常見錯誤</summary><div class="tw"><table><tr><th>✗</th><th>✓</th></tr>
+<tr><td>Overview 只寫折線圖</td><td>兩張圖各一個重點</td></tr>
+<tr><td>Because more people work, car ownership rose.</td><td>不推測原因，只並列事實</td></tr>
+<tr><td>第二段直接開始寫數字，看不出換圖</td><td><b>Turning to the pie chart, …</b></td></tr>
+<tr><td>第一張圖寫 120 字、第二張只寫 20 字</td><td>兩張篇幅大致平均</td></tr>
+<tr><td>單位混用（% 和 millions 寫錯）</td><td>每張圖確認單位：millions / % / $</td></tr></table></div></details>`},
+
+{id:'translate',short:'中翻英',title:'⑥ 中翻英句型練習',tip:'練兩圖並列、換段開頭、Overview 加第二個重點。',tr:[
+ ['折線圖顯示 2000 到 2020 年汽車擁有量的變化，而圓餅圖拆解了 2020 年使用汽車的主要原因。','The line graph shows changes in car ownership from 2000 to 2020, while the pie chart breaks down the main reasons for car use in 2020.'],
+ ['這兩張圖提供了四個國家國際學生的資訊。','The two charts give information about international students in four countries.'],
+ ['整體而言，汽車數量穩定上升，而工作是開車最常見的原因。','Overall, the number of cars rose steadily, and work was the most common reason for driving.'],
+ ['線上銷售的成長是以實體店銷售為代價。','Online sales grew at the expense of in-store sales.'],
+ ['至於表格，美國的學費最高。','As for the table, tuition fees were highest in the USA.'],
+ ['轉到圓餅圖，工作佔了汽車使用的最大比例，為 40%。','Turning to the pie chart, work accounted for the largest proportion of car use, at 40%.'],
+ ['如表所示，加拿大的學費和生活費都是最低的。','As shown in the table, Canada had the lowest fees and living costs.'],
+ ['線上銷售的上升與實體店銷售的下降同時發生。','The rise in online sales coincided with a fall in in-store sales.'],
+ ['儘管學費最低，加拿大吸引的學生最少。','Despite having the lowest fees, Canada attracted the fewest students.'],
+ ['美國吸引最多學生；同樣地，它的學費也最高。','The USA attracted the most students. Similarly, it charged the highest fees.'],
+ ['到了 2020 年，線上銷售已經超越實體店銷售。','By 2020, online sales had overtaken in-store sales.'],
+ ['英國的學費和生活費分別是兩萬兩千美元和一萬四千美元。','In the UK, tuition fees and living costs were $22,000 and $14,000 respectively.']]}
+]};
+
+PAGE.label='🧩 混合圖表';PAGE.sub='Introduction 一句交代兩圖、Overview 兩圖都要有重點、換段 Turning to / As for、並列兩圖資料（coincided with, despite）；附段落分配、模板、中翻英。';return PAGE})());
+
+</script>
+<script>
+/* ---------- combined engine ---------- */
+(function(){
+const KEY='t1-chart-practice-v1';let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+st.a=st.a||{};st.ok=st.ok||{};st.t=st.t||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+/* carry over progress from the old one-page-per-chart files */
+if(!st.migrated){PAGES.forEach(P=>{try{const o=JSON.parse(localStorage.getItem(P.key)||'null');if(!o)return;['a','ok','t'].forEach(f=>Object.keys(o[f]||{}).forEach(k=>{const nk=P.k+':'+k;if(st[f][nk]===undefined)st[f][nk]=o[f][k]}))}catch(e){}});st.migrated=1;save()}
+const norm=s=>String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/percent\b/g,'per cent').replace(/[-–—]/g,'').replace(/[.,!?;:]+/g,' ').replace(/\s+/g,' ').trim();
+const key=s=>norm(s).replace(/ /g,'');
+const alts=a=>a.split(/[|\/]/);
+/* answer groups: '|' separates different ways of saying it, '/' marks spelling variants of the same way */
+const groups=a=>{const G=[];a.split('|').forEach(g=>{const v=g.split('/'),ks=v.map(key);const hit=G.find(o=>o.ks.some(k=>ks.includes(k)));if(hit){hit.v.push(...v);hit.ks.push(...ks)}else G.push({v,ks})});return G};
+const MAXB=3;const nSlots=a=>Math.min(MAXB,groups(a).length);
+const gIdx=(v,G)=>{const k=key(v);return G.findIndex(o=>o.ks.includes(k))};
+const hintOf=w=>w.split(' ').map(x=>x[0]+x.slice(1).replace(/[a-z]/gi,'_')).join(' ');
+const NUM='①②③④⑤';
+const allAns=a=>groups(a).map(o=>o.v[0]).join(' / ');
+/* evaluate inputs that share one answer list: each must be correct and a different way of saying it */
+function evalSet(vals,a){const G=groups(a),used=new Set();return vals.map(v=>{if(!v.trim())return null;const g=gIdx(v,G);if(g<0)return 'bad';if(used.has(g))return 'dup';used.add(g);return 'ok'})}
+const app=document.getElementById('app'),toc=document.getElementById('toc'),types=document.getElementById('types');
+const T_={};let cur=null;
+PAGES.forEach(P=>{let qid=0;const inputs=[],ids=[],secs=[];
+ const next=inp=>{const nx=inputs[inputs.indexOf(inp)+1];if(nx)nx.focus()};
+ function mkQ(it,sec){const base=P.k+':'+sec.id+'-'+(++qid);const n=nSlots(it.a),sids=[...Array(n)].map((_,k)=>k?base+'.'+(k+1):base);ids.push(...sids);
+  const d=document.createElement('div');d.className='q';const parts=it.s.split('___');const G=groups(it.a);
+  const w=Math.max(90,Math.min(260,Math.max(...G.slice(0,n).map(o=>o.v[0].length))*9+24));
+  const ia=k=>`<input autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="填空 ${k+1}" style="width:${w}px">`;
+  let more='';if(n>1){more=`<div class="multi">這題有 ${n} 種寫法，每格填<b>不同</b>的說法</div>`;for(let k=1;k<n;k++)more+=`<div class="sent more"><span class="num">${NUM[k]}</span> ${esc(parts[0])}${ia(k)}${esc(parts[1]||'')}</div>`}
+  d.innerHTML=(it.fig?`<div class="fig">${it.fig}</div>`:'')+`<div class="body"><div class="n">${it.zh?esc(it.zh):''}</div><div class="sent">${n>1?`<span class="num">${NUM[0]}</span> `:''}${esc(parts[0])}${ia(0)}${esc(parts[1]||'')}</div>${more}<div class="fb"></div><div class="acts"><button class="btn pri" type="button" data-a="c">檢查</button><button class="btn" type="button" data-a="h">提示</button><button class="btn" type="button" data-a="s">答案</button></div>${it.note?`<div class="note">💡 ${it.note}</div>`:''}</div>`;
+  const ins=[...d.querySelectorAll('input')],fb=d.querySelector('.fb');
+  const paint=()=>{const r=evalSet(ins.map(x=>x.value),it.a);let okN=0,dup=0,bad=0;
+   r.forEach((x,k)=>{ins[k].classList.toggle('iok',x==='ok');ins[k].classList.toggle('ibad',x==='bad'||x==='dup');if(x===null)delete st.ok[sids[k]];else st.ok[sids[k]]=x==='ok';if(x==='ok')okN++;if(x==='dup')dup++;if(x==='bad')bad++});
+   const filled=r.filter(x=>x!==null).length,all=okN===n;d.classList.toggle('ok',all);d.classList.toggle('bad',filled>0&&!all&&(bad+dup)>0);
+   if(!filled){fb.className='fb';fb.textContent='';return}
+   const rest=G.filter((o,g)=>!ins.some(x=>gIdx(x.value,G)===g)).map(o=>o.v[0]);
+   fb.className='fb '+(all?'ok':'bad');
+   if(n===1){fb.textContent=all?('✓ 正確'+(rest.length?'　（也可：'+rest.join(' / ')+'）':'')):'✗ 再試一次';return}
+   fb.textContent=all?('✓ '+n+' 種寫法都對！'+(rest.length?'　（還可以：'+rest.join(' / ')+'）':'')):`${okN}/${n} 格正確`+(dup?'　· 有重複的寫法，換一種說法':'')+(bad?'　· 打 ✗ 的格子再試一次':'')+(filled<n?'　· 還有空格沒填':'')};
+  const check=()=>{ins.forEach((x,k)=>st.a[sids[k]]=x.value);paint();save();score()};
+  ins.forEach((inp,k)=>{if(st.a[sids[k]])inp.value=st.a[sids[k]];
+   inp.addEventListener('input',()=>{st.a[sids[k]]=inp.value;save()});
+   inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check();if(st.ok[sids[k]])next(inp)}})});
+  if(ins.some(x=>x.value))paint();
+  d.querySelector('[data-a=c]').onclick=check;
+  d.querySelector('[data-a=h]').onclick=()=>{fb.className='fb ans';fb.textContent='提示：'+G.slice(0,n).map((o,k)=>(n>1?NUM[k]+' ':'')+hintOf(o.v[0])).join('　')};
+  d.querySelector('[data-a=s]').onclick=()=>{fb.className='fb ans';fb.textContent='答案：'+allAns(it.a);d.classList.add('shown')};
+  inputs.push(...ins);return d}
+ function mkGrid(it,sec){const w=document.createElement('div');w.className='gridq';if(it.title)w.innerHTML=`<div class="n">${esc(it.title)}</div>`;const g=document.createElement('div');g.className='cells';g.style.gridTemplateColumns=`repeat(${it.cols},minmax(0,1fr))`;if(it.gap)g.style.gap=it.gap;const cells=[];
+  it.cells.forEach(c=>{const e=document.createElement('div');e.className='cell';if(!c.a){e.classList.add('ctr');e.innerHTML=c.html||esc(c.t||'');g.append(e);return}
+   const base=P.k+':'+sec.id+'-'+(++qid),n=nSlots(c.a),sids=[...Array(n)].map((_,k)=>k?base+'.'+(k+1):base);ids.push(...sids);
+   e.innerHTML=`${c.zh?`<span class="zh">${esc(c.zh)}</span>`:''}`+[...Array(n)].map((_,k)=>`<input autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(c.zh||'填空')} ${k+1}"${n>1?` placeholder="寫法 ${NUM[k]}"`:''}>`).join('')+'<small></small>';
+   const ins=[...e.querySelectorAll('input')],fb=e.querySelector('small');
+   const paint=()=>{const r=evalSet(ins.map(x=>x.value),c.a);r.forEach((x,k)=>{ins[k].classList.toggle('iok',x==='ok');ins[k].classList.toggle('ibad',x==='bad'||x==='dup');if(x===null)delete st.ok[sids[k]];else st.ok[sids[k]]=x==='ok'});
+    const okN=r.filter(x=>x==='ok').length,filled=r.filter(x=>x!==null).length;e.classList.toggle('ok',okN===n);e.classList.toggle('bad',filled>0&&okN<n);fb.style.color='';
+    fb.textContent=!filled?'':okN===n?'✓':(r.includes('dup')?'重複了，換一種':'✗ 再試')+(n>1?` (${okN}/${n})`:'')};
+   ins.forEach((inp,k)=>{if(st.a[sids[k]])inp.value=st.a[sids[k]];inp.addEventListener('input',()=>{st.a[sids[k]]=inp.value;save()});inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();next(inp)}})});
+   if(ins.some(x=>x.value))paint();cells.push({ins,sids,paint,fb,a:c.a});inputs.push(...ins);g.append(e)});
+  w.append(g);const acts=document.createElement('div');acts.className='acts';acts.style.marginTop='8px';acts.innerHTML='<button class="btn pri" type="button">全部檢查</button><button class="btn" type="button">顯示答案</button>';
+  const upd=()=>w.classList.toggle('allok',cells.every(c=>c.sids.every(i=>st.ok[i])));
+  acts.children[0].onclick=()=>{cells.forEach(c=>{c.ins.forEach((x,k)=>st.a[c.sids[k]]=x.value);c.paint()});save();score();upd()};
+  acts.children[1].onclick=()=>cells.forEach(c=>{c.fb.style.color='var(--accent)';c.fb.textContent=allAns(c.a)});
+  upd();w.append(acts);return w}
+ P.sections.forEach(sec=>{const s=document.createElement('section');s.id=P.k+'-'+sec.id;s.hidden=true;s.innerHTML=`<h2>${esc(sec.title)}</h2>`+(sec.tip?`<div class="tip">${sec.tip}</div>`:'');
+  if(sec.items){const g=document.createElement('div');g.className='grid';sec.items.forEach(it=>{if(it.cells)s.append(mkGrid(it,sec));else g.append(mkQ(it,sec))});if(g.children.length)s.append(g)}
+  if(sec.html)s.insertAdjacentHTML('beforeend',sec.html);
+  if(sec.tr)sec.tr.forEach(([zh,en],i)=>{const k=P.k+':'+sec.id+i;const d=document.createElement('div');d.className='tr';d.innerHTML=`<p>${i+1}. ${esc(zh)}</p><textarea placeholder="輸入英文句子"></textarea><details><summary>參考答案</summary><div class="refans">${esc(en)}</div></details>`;const t=d.querySelector('textarea');t.value=st.t[k]||'';t.oninput=()=>{st.t[k]=t.value;save()};s.append(d)});
+  app.append(s);secs.push([s,sec])});
+ const b=document.createElement('button');b.type='button';b.className='tbtn';b.innerHTML=`${P.label}<small></small>`;b.onclick=()=>show(P.k,true);types.append(b);
+ T_[P.k]={P,inputs,ids,secs,b}});
+function score(){let tot=0,okAll=0;Object.values(T_).forEach(t=>{const ok=t.ids.filter(i=>st.ok[i]).length;tot+=t.ids.length;okAll+=ok;t.b.querySelector('small').textContent=` ${ok}/${t.ids.length}`;t.b.classList.toggle('done',ok===t.ids.length)});
+ const t=T_[cur];const ok=t.ids.filter(i=>st.ok[i]).length;document.getElementById('score').textContent=`答對 ${ok} / ${t.ids.length}`;document.getElementById('total').textContent=`全部 ${okAll} / ${tot}`;document.getElementById('meter').style.width=(t.ids.length?ok/t.ids.length*100:0)+'%'}
+function show(k,scroll){cur=k;const t=T_[k];Object.values(T_).forEach(o=>{o.secs.forEach(([s])=>s.hidden=o!==t);o.b.classList.toggle('on',o===t)});
+ document.getElementById('sub').textContent=t.P.sub;toc.innerHTML='';t.secs.forEach(([s,sec])=>{const a=document.createElement('a');a.href='#';a.textContent=sec.short||sec.title;a.onclick=e=>{e.preventDefault();s.scrollIntoView({behavior:'smooth'})};toc.append(a)});
+ try{history.replaceState(null,'','#'+k)}catch(e){}try{localStorage.setItem(KEY+'-tab',k)}catch(e){}score();if(scroll)window.scrollTo(0,0)}
+let start=location.hash.slice(1);if(!T_[start]){try{start=localStorage.getItem(KEY+'-tab')}catch(e){}}if(!T_[start])start=PAGES[0].k;show(start);
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(T_[h]&&h!==cur)show(h,true)});
+document.getElementById('wrongBtn').onclick=e=>{document.body.classList.toggle('only-wrong');e.target.classList.toggle('on')};
+document.getElementById('resetBtn').onclick=()=>{const t=T_[cur];if(confirm(`清除「${t.P.label}」的填空與中翻英進度？`)){['a','ok','t'].forEach(f=>Object.keys(st[f]).forEach(k=>{if(k.startsWith(cur+':'))delete st[f][k]}));save();location.reload()}};
+try{const th=localStorage.getItem('col7_theme');if(th)document.documentElement.dataset.theme=th}catch(e){}
+document.getElementById('themeBtn').onclick=()=>{const c=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const nx=c==='dark'?'light':'dark';document.documentElement.dataset.theme=nx;try{localStorage.setItem('col7_theme',nx)}catch(e){}};
+})();
+</script>
+</body>
+</html>
