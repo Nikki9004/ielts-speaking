@@ -109,6 +109,41 @@
   .group-title{margin:44px 6px 6px;font-size:20px;border-top:2px dashed var(--line);padding-top:22px}
   .pending{margin:0 6px 10px}
   article.collapsed > .pending{display:none}
+  /* night mode */
+  body.dark{--bg:#14171f; --card:#1d212c; --ink:#e4e7ef; --muted:#9aa1b5; --line:#323849;
+    --red:#ff8a80; --redbg:#3a1f22; --green:#7fd69a; --greenbg:#1c3324;
+    --blue:#8fb0ff; --bluebg:#22304d; --amber:#f2c46b; --amberbg:#3a2f18}
+  body.dark header{background:#0d0f15}
+  body.dark article.essay-entry{background:#181c26}
+  body.dark .ex, body.dark .logic, body.dark .tool button, body.dark .fold-btn{background:var(--card);color:var(--ink)}
+  body.dark .tool button:hover, body.dark .fold-btn:hover{background:#262b38}
+  body.dark .ex textarea{background:#14171f;color:var(--ink);border-color:var(--line)}
+  body.dark .ex .why, body.dark .logic .why{color:#c4c9d6}
+  body.dark th{background:#262b38}
+  body.dark mark{background:#5a4a12;color:#fff3c4}
+  body.dark .chain span{background:#262b38;color:var(--ink)}
+  body.dark .chain.good span{background:var(--greenbg);border-color:#2f5a3c;color:#a8e6bb}
+  body.dark .chain span.bad{border-color:#6b3434}
+  body.dark .chain span.miss{border-color:#6b5524}
+  body.dark .chain.good span small{color:#8cc79f}
+  body.dark .chain span.bad small{color:#e09a9a}
+  body.dark .chain span.miss small{color:#d6b46a}
+  body.dark details.annot{background:#181c26}
+  body.dark .tn{color:#f2c46b;background:#3a2f18}
+  body.dark .teacher-box{background:#2a2415;border-color:#5c4a22}
+  body.dark a{color:#9fb8ff}
+  .night-btn{position:fixed;top:12px;right:12px;z-index:50;border:1px solid #888;border-radius:99px;padding:5px 12px;font:14px "Segoe UI","Microsoft JhengHei",sans-serif;cursor:pointer;background:#fff;color:#222;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+  body.dark .night-btn{background:#262b38;color:#e4e7ef;border-color:#3a4155}
+  /* 分頁 */
+  .tabs{position:sticky;top:0;z-index:40;display:flex;gap:4px;flex-wrap:wrap;background:#1f2433;padding:6px 12px 0;border-top:1px solid #343a4d}
+  .tabs button{border:0;border-radius:10px 10px 0 0;padding:8px 16px;font:15px -apple-system,"Segoe UI","Microsoft JhengHei",sans-serif;cursor:pointer;background:#2c3246;color:#c9cede}
+  .tabs button.on{background:var(--bg);color:var(--ink);font-weight:700}
+  .tab-panel[hidden]{display:none}
+  article.essay-entry,.card{scroll-margin-top:52px}
+  iframe.subpage{display:block;width:100%;height:calc(100vh - 44px);border:0;background:var(--bg)}
+  body.dark .tabs{background:#0d0f15;border-top-color:#232836}
+  body.dark .tabs button{background:#1d212c}
+  .night-btn{top:auto!important;bottom:16px}
 </style>
 </head>
 <body>
@@ -116,6 +151,8 @@
   <h1>IELTS Task 2 作文批改筆記本</h1>
   <p>每篇作文四步驟：① 題目＋原文 → ② 錯句自己改 → ③ 修正版（標示錯誤）→ ④ 高分升級版。最新的放最上面。</p>
 </header>
+<nav class="tabs" id="tabs"><button data-tab="notebook" class="on">📒 作文批改筆記本</button><button data-tab="practice">✏️ 錯句訂正練習</button><button data-tab="phrases">⭐ 每篇必背</button></nav>
+<div class="tab-panel" id="panel-notebook">
 
 <main>
 
@@ -124,6 +161,7 @@
   <h2>📚 目錄</h2>
   <ol id="tocList"></ol>
   <p class="note">（目錄會自動抓下面每一篇作文，新增作文不用改這裡）</p>
+  <p>📌 每篇最值得背的搭配詞與句子整理在 <a href="#phrases">⭐ 每篇必背</a> 分頁；錯句練習在 <a href="#practice">✏️ 錯句訂正練習</a> 分頁。</p>
 </div>
 
 <!-- ===================== 跨篇共通弱點 ===================== -->
@@ -132,19 +170,19 @@
   <table>
     <tr><th>弱點</th><th>例子</th><th>對策</th></tr>
     <tr><td><b>論點推太遠</b><br><span class="note">出現 4 次</span></td><td>整形 → 國家財政｜餐具 → 工廠變少｜耗電 → 惡性循環｜職涯 → 國家研發（另：運動對立 → 鄰里不合作）</td><td>因為 → 所以 → 因此，三步就停。<b>對個人的傷害就夠了，不用推到國家。</b></td></tr>
-    <tr><td><b>題目理解偏掉</b></td><td>職涯題把 realistic（務實）寫成 think seriously（認真）｜博物館題沒正面回應「fewer foreign works」｜犯罪題把「改成工作、不坐牢」寫成「在監獄裡學技能」</td><td>動筆前圈出題目的<b>精確對比</b>，每段回頭檢查有沒有回答它</td></tr>
+    <tr><td><b>題目理解偏掉</b></td><td>職涯題把 realistic（務實）寫成 think seriously（認真）｜博物館題沒正面回應「fewer foreign works」｜犯罪題把「改成工作、不坐牢」寫成「在監獄裡學技能」｜音樂題把「是不是共通語言」寫成「音樂的優缺點」｜太空題把「政府預算優先順序」寫成「找到外星生命的好壞」<br><span class="note">共同模式：懂大主題，但換成比較熟悉、比較廣的問題</span></td><td>動筆前圈出題目的<b>精確對比</b>，每段回頭檢查有沒有回答它。Agree/Disagree 題先問：<b>我到底在同意什麼？</b>（主題 ≠ 主張）</td></tr>
     <tr><td><b>例子沒證明論點</b></td><td>超市實習 → 證明工作很難，但沒證明「自由選擇」比較好</td><td>寫完例子問自己：這個例子證明的是本段主旨嗎？</td></tr>
-    <tr><td><b>用字搭配不準</b></td><td>executed in our life、advance their look、conduct cosmetic procedures、attaining universities、continuous quality of life、a lot of cuisines、approaches that can be executed、impose laws、secure a valuable skill、support their living cost、gives some benefits</td><td>只用有把握的搭配：place pressure on、undergo surgery、reduce the risk of</td></tr>
+    <tr><td><b>用字搭配不準</b></td><td>executed in our life、advance their look、conduct cosmetic procedures、attaining universities、continuous quality of life、a lot of cuisines、approaches that can be executed、impose laws、secure a valuable skill、support their living cost、gives some benefits、favours about music、distinguish black and white、poses a society having…、allocate funding on、crime behaviours、extinct animals、electric power factories</td><td>只用有把握的搭配：place pressure on、undergo surgery、reduce the risk of</td></tr>
     <tr><td><b>詞性／形近字</b></td><td>intent→intend｜attain→attend｜interested subject→a subject that interests them｜be complimentary→receive compliments｜customer→consumer goods｜brought→bought（2 次）</td><td>寫完檢查每個動詞是不是真的動詞</td></tr>
     <tr><td><b>介系詞</b></td><td>drawbacks <del>on</del> of｜think <del>for</del> about｜approach <del>for</del> to｜opportunities <del>of</del> for｜learn <del>∅</del> about｜<b>漏 of</b>：wide use <del>∅</del> driverless cars（3 次）</td><td>背整組搭配，不要單背動詞</td></tr>
     <tr><td><b>分詞構句主詞錯</b></td><td>By displaying artworks, <del>the public</del> can…</td><td>By doing… 的主詞 = 主要子句的主詞（museums can…）</td></tr>
     <tr><td><b>逗號連接兩句</b></td><td>…electric power, this may bring…</td><td>改用 which / 句號 / and</td></tr>
     <tr><td><b>解決方法不實際／沒對應原因</b></td><td>食物浪費：立法處罰浪費的人、商店限購（家庭需求不同）</td><td>每個方法對應一個原因，問自己：實際嗎？說得出怎麼運作嗎？簡單實際 &gt; 野心大</td></tr>
-    <tr><td><b>可數／不可數、被動</b></td><td>the number of wasted food｜prevent food from wasting｜work experiences｜reduce crime rate（缺冠詞）</td><td>food → the amount of；物被動作 → prevent sth from being p.p.</td></tr>
+    <tr><td><b>可數／不可數、被動</b></td><td>the number of wasted food｜prevent food from wasting｜work experiences｜reduce crime rate（缺冠詞）｜a substantial amount of songs｜some music … their lyrics</td><td>food → the amount of；物被動作 → prevent sth from being p.p.</td></tr>
     <tr><td><b>說得太絕對</b></td><td>definitely、do not boost self-esteem、make them forget、the best solutions</td><td>may / can / not necessarily</td></tr>
   </table>
   <h3>分數趨勢</h3>
-  <p>整形 6.5 → 消費品 6.5 → 自駕車 6.5 → <b>博物館 7.0</b> → 職涯 6.5 → 食物浪費 6.5 → 犯罪坐牢 vs 工作 6.5　<span class="note">（博物館那篇沒有把論點推太遠，所以 TR 拿到 7；犯罪那篇因果有進步，但審題偏掉卡在 TR 6）</span></p>
+  <p>整形 6.5 → 消費品 6.5 → 自駕車 6.5 → <b>博物館 7.0</b> → 職涯 6.5 → 食物浪費 6.5 → 犯罪坐牢 vs 工作 6.5 → 音樂共通語言 6.5 → 太空 vs 地球 6.0　<span class="note">（博物館那篇沒有把論點推太遠，所以 TR 拿到 7；犯罪、音樂、太空三篇都因審題偏掉卡在 TR 6；太空那篇還漏寫結論）</span></p>
   <h3>萬用句型（跨篇都能用）</h3>
   <ul>
     <li>X should not <b>come at the expense of</b> Y.（博物館、環境、教育、科技都能用）</li>
@@ -153,10 +191,307 @@
     <li>Young people should be free to …, <b>provided that</b> …</li>
     <li>… can <b>leave</b> people <b>dissatisfied / anxious</b> with …</li>
     <li><b>While</b> X is necessary for …, Y <b>may be more beneficial for</b> …（Discuss both views 有條件立場）</li>
+    <li>Money spent on X <b>could otherwise be used to</b> …／<b>Given that</b> public resources are limited, …（政府花錢題）</li>
   </ul>
   <h3>12 月考試優先順序</h3>
   <p>🔴 用字與搭配詞準確　🔴 有說服力的因果　🟠 文法控制　🟢 四段結構維持　⚪ 背難字（較低）</p>
 </div>
+
+
+<!-- ############################################################
+     ESSAY 9 — Space: search for life vs problems on Earth
+     ############################################################ -->
+<article class="essay-entry" id="space-life" data-title="Space vs Earth（找外星生命 vs 解決地球問題）" data-date="第9篇">
+  <div class="entry-head">
+    <h2>🪐 Searching for Life on Other Planets vs Problems on Earth</h2>
+    <div class="meta">第9篇 ｜ Discuss both views + opinion ｜ Band 6.0（TR 6 · CC 6 · LR 6 · GRA 6）</div>
+  </div>
+
+  <div class="card part">
+    <div class="part-title"><span class="no">1</span>原始題目＋我的文章 <a class="back" href="#top">↑ 目錄</a></div>
+    <div class="q">Some people think governments should spend money in looking for life on other planets, while others think that there are many unsolved problems on earth. Discuss both views and give your opinion.</div>
+    <p class="note">📌 題目真正在問：<b>政府有限的錢</b>，應該優先花在找外星生命，還是解決地球上已存在的問題？（不是問「找到外星生命的好壞」）</p>
+    <p class="note">✅ 原稿（沒有結論段）</p>
+    <div class="essay">
+      <p>People have different perspectives about whether the government should spend money in order to find new life on other planets or whether they should use those funding to solve issues on earth. While finding new organisms in the universe has an advantage and a disadvantage, I believe the government should spend money on society.</p>
+      <p>On the one hand, spending money in searching for life on other planets may cause a benefit and a drawback. Firstly, if the government may have a possibility to discover a renewable resource in the other planets, this could possibly bring it back to the earth. As we find out how to use this resource, it might replace current electric power, leading to reducing carbon emissions, which are emitted by a lot of electric power factories. In addition, discovering new life in the universe may cause potential issues. For example, people are not familiar with aliens. Since we do not know their language, it is hard for people to communicate with them. If aliens are not welcome people, we may be attracted.</p>
+      <p>On the other hand, there are several crucial problems which require funding to address on earth such as poverty and environmental issues. It is more important for the government to allocate funding on poverty. When the number of poor people increases, more people are suffering a worse quality of life. This may lead to having crime behaviours such as stealing food or money. In order to address this issue, the government should allocate funding to help those poor people and provide them with fundamental resources, which can prevent poor people from suffering. Moreover, as a lot of natural environments are polluted, the government should find a way to preserve it before our mother earth completely deteriorates. The most effective approach would be to channel funds into reforestation and environmental conservation initiatives, such as protecting natural habitats. It not only can protect the numbers of extinct animals, but also plant more trees provides more shade and helps mitigate extreme temperatures.</p>
+    </div>
+    <h3>三大問題</h3>
+    <ul>
+      <li><b>審題偏掉</b>：寫成「找到外星生命的優缺點」，但題目是<b>政府預算的優先順序</b>。第一段應該寫「支持者的理由」（科學價值、技術應用），不是一好一壞。</li>
+      <li><b>論點太假設、推太遠</b>：找生命 → 找到能源 → 運回地球 → 取代電力 → 減碳（好幾個沒根據的假設）；外星人聽不懂 → 攻擊人類（外星生命可能只是微生物）。</li>
+      <li><b>缺比較＋缺結論</b>：只說地球問題重要，沒說<b>為什麼比太空研究優先</b>（錢有限、效益更立即）；也沒寫結論段。</li>
+    </ul>
+    <p class="note">👍 做得好：第二段比第一段強很多；貧窮、環保兩個論點切題；<b>channel funds into reforestation and environmental conservation initiatives</b> 是全篇最好的句子。</p>
+  </div>
+
+  <div class="card part">
+    <div class="part-title"><span class="no">2</span>錯句練習：先自己改，再看答案 <a class="back" href="#top">↑ 目錄</a></div>
+    <div class="tool"><button data-act="open">全部顯示答案</button><button data-act="close">全部隱藏答案</button><button data-act="clear">清空我的答案</button></div>
+<script type="application/json" class="ex-data">[
+["whether the government should spend money in order to find new life on other planets","介系詞／精準度","whether governments should spend money on searching for life on other planets","spend money on；new life 像在「創造」生命。"],
+["or whether they should use those funding to solve issues on earth","不可數／大寫","or whether they should use that funding to address problems on Earth","funding 不可數；星球 Earth 大寫。"],
+["While finding new organisms in the universe has an advantage and a disadvantage, I believe the government should spend money on society.","審題／精準度","While I recognise the scientific value of searching for life on other planets, I believe governments should prioritise pressing problems on Earth.","讓步要承認對方的價值；spend money on society 太模糊。"],
+["spending money in searching for life on other planets may cause a benefit and a drawback","介系詞／搭配詞","spending money on searching for life on other planets may offer certain benefits","spend on；cause 接壞事，benefits 用 offer。"],
+["if the government may have a possibility to discover a renewable resource in the other planets","假設語氣／介系詞","if scientists were to discover a renewable energy resource on another planet","if 子句不用 may；on a planet；發現的是科學家。"],
+["this could possibly bring it back to the earth","指代／冗長","scientists might be able to bring it back to Earth","this 不會帶東西回來；could possibly 重複。"],
+["As we find out how to use this resource, it might replace current electric power","假設語氣／用字","If scientists found a way to use this resource, it might replace conventional energy sources","假設情況用 If + 過去式；取代的是能源，不是電。"],
+["leading to reducing carbon emissions, which are emitted by a lot of electric power factories","冗長／用字","thereby reducing carbon emissions from power stations","emissions／emitted 重複；發電廠 = power stations。"],
+["discovering new life in the universe may cause potential issues","重複","discovering extraterrestrial life could create problems","may ＋ potential 重複。"],
+["If aliens are not welcome people, we may be attracted.","用字／假設語氣","If extraterrestrial beings were hostile towards humans, we might be attacked.","attracted 被吸引 ≠ attacked 被攻擊；hostile towards。"],
+["there are several crucial problems which require funding to address on earth such as poverty","語序","there are several pressing problems on Earth that require public funding, such as poverty","on Earth 放 problems 後面。"],
+["It is more important for the government to allocate funding on poverty.","介系詞／精準度","It is more important for governments to allocate funding to poverty reduction programmes.","allocate funding to；錢給「減貧計畫」不是給「貧窮」。"],
+["more people are suffering a worse quality of life","搭配詞","more people may experience poor living conditions","suffer from；experience poor living conditions。"],
+["This may lead to having crime behaviours such as stealing food or money.","搭配詞","This may drive some people to commit crimes, such as stealing food or money.","commit crimes／criminal behaviour。"],
+["help those poor people and provide them with fundamental resources, which can prevent poor people from suffering","搭配詞／重複","support people living in poverty and provide them with basic necessities, which can help alleviate financial hardship","basic necessities；alleviate hardship。"],
+["as a lot of natural environments are polluted, the government should find a way to preserve it","代名詞一致","as many natural habitats have been damaged by pollution, governments should take steps to protect them","複數 → them。"],
+["before our mother earth completely deteriorates","語域／誇張","before further environmental damage occurs","mother earth 太情緒化。"],
+["It not only can protect the numbers of extinct animals, but also plant more trees provides more shade and helps mitigate extreme temperatures.","用字／平行結構","Such measures can not only protect endangered species from extinction but also help regulate local temperatures by providing more shade.","extinct 已滅絕 → endangered；not only / but also 後面結構要一樣。"]
+]</script>
+    <h3>四個語言重點</h3>
+    <ul>
+      <li><b>spend</b> money <b>on</b>／<b>allocate</b> funding <b>to</b>（funds <b>for</b>）／<b>channel</b> funds <b>into</b>／<b>invest</b> money <b>in</b>／<b>devote</b> resources <b>to</b>／<b>divert</b> funds <b>away from</b></li>
+      <li><b>extinct</b>（已滅絕）≠ <b>endangered</b>（瀕臨絕種）→ protect endangered species from extinction／preserve biodiversity</li>
+      <li><b>not only … but also</b> 兩邊要平行：Reforestation can not only <b>restore</b> habitats but also <b>help</b> regulate temperatures.（沒把握就拆成兩句，一樣能拿高分）</li>
+      <li>還沒發生的事用假設：<b>If scientists were to discover</b> … / <b>If</b> scientists <b>found</b> …, it <b>might</b> … / If beings <b>were</b> hostile, humans <b>might be attacked</b>.</li>
+    </ul>
+    <h3>機會成本：政府花錢題萬用</h3>
+    <p>Money spent on space exploration <b>could otherwise be used to</b> improve healthcare, education and public infrastructure.</p>
+    <table>
+      <tr><th>題目</th><th>例句</th></tr>
+      <tr><td>運動</td><td>Money spent on hosting international sporting events could otherwise be used to improve public services.</td></tr>
+      <tr><td>藝術</td><td>Excessive expenditure on the arts may divert funds away from essential services.</td></tr>
+      <tr><td>交通</td><td>Investment in new roads may come at the expense of public transport improvements.</td></tr>
+      <tr><td>教育</td><td>Funding expensive university facilities could otherwise be used to support disadvantaged students.</td></tr>
+    </table>
+    <h3>這題的精確對比</h3>
+    <table>
+      <tr><th>找外星生命</th><th>解決地球問題</th></tr>
+      <tr><td>科學發現、了解生命起源</td><td>減貧、醫療、教育</td></tr>
+      <tr><td>可能的技術突破</td><td>環境保護、減緩氣候變遷</td></tr>
+      <tr><td>長期、<b>不確定</b>的效益</td><td><b>立即、具體</b>的效益</td></tr>
+    </table>
+  </div>
+
+  <div class="card part">
+    <div class="part-title"><span class="no">3</span>修正版（Version 1）：只改文法與搭配詞，保留原論點 <a class="back" href="#top">↑ 目錄</a></div>
+    <div class="legend"><del>紅色刪除線</del> = 原本錯的　<ins>綠色</ins> = 改成這樣　<sup class="n">1</sup> = 對應下表</div>
+    <div class="tool"><button data-act="clean">切換：只看修正後的乾淨版本</button></div>
+    <div class="essay diff">
+      <p>People have different perspectives about whether <del>the government should spend money in order to find new life</del> <ins>governments should spend money on searching for life</ins><sup class="n" data-type="介系詞／精準度" title="spend money on"></sup> on other planets or whether they should use <del>those funding to solve issues on earth</del> <ins>that funding to address problems on Earth</ins><sup class="n" data-type="不可數／大寫" title="funding 不可數；Earth"></sup>. While <del>finding new organisms in the universe has an advantage and a disadvantage</del> <ins>the search for extraterrestrial life has both advantages and disadvantages</ins><sup class="n" data-type="用字" title="extraterrestrial life"></sup>, I believe <del>the government should spend money on society</del> <ins>governments should prioritise addressing existing problems on Earth</ins><sup class="n" data-type="精準度" title="spend money on society 太模糊"></sup>.</p>
+      <p>On the one hand, spending money <del>in</del> <ins>on</ins><sup class="n" data-type="介系詞" title="spend on"></sup> searching for life on other planets may <del>cause a benefit and a drawback</del> <ins>offer certain benefits but also have drawbacks</ins><sup class="n" data-type="搭配詞" title="offer benefits"></sup>. Firstly, if <del>the government may have a possibility to discover a renewable resource in the other planets, this could possibly bring it back to the earth</del> <ins>scientists were to discover a renewable energy resource on another planet, they might be able to bring it back to Earth</ins><sup class="n" data-type="假設語氣／介系詞" title="were to；on another planet"></sup>. <del>As we find out</del> <ins>If scientists found a way</ins><sup class="n" data-type="假設語氣" title="If + 過去式"></sup> <del>how</del> to use this resource, it might replace <del>current electric power, leading to reducing carbon emissions, which are emitted by a lot of electric power factories</del> <ins>conventional energy sources, thereby reducing carbon emissions from power stations</ins><sup class="n" data-type="用字／冗長" title="power stations；emissions 不重複"></sup>. In addition, discovering <del>new</del> <ins>extraterrestrial</ins> life in the universe may cause <del>potential issues</del> <ins>problems</ins><sup class="n" data-type="重複" title="may + potential"></sup>. For example, people are not familiar with aliens. <del>Since we do not know their language, it is hard for people to communicate with them</del> <ins>If we encountered intelligent extraterrestrial beings, we might find it difficult to communicate with them because we would not understand their language</ins><sup class="n" data-type="假設語氣" title="還沒發生的事"></sup>. If aliens <del>are not welcome people, we may be attracted</del> <ins>were hostile towards humans, we might be attacked</ins><sup class="n" data-type="用字" title="attracted ≠ attacked"></sup>.</p>
+      <p>On the other hand, there are several crucial problems <del>which require funding to address on earth such as</del> <ins>on Earth that require public funding, such as</ins><sup class="n" data-type="語序" title="on Earth 放 problems 後"></sup> poverty and environmental issues. It is more important for <del>the government to allocate funding on poverty</del> <ins>governments to allocate funding to poverty reduction programmes</ins><sup class="n" data-type="介系詞" title="allocate funding to"></sup>. When the number of <del>poor people increases, more people are suffering a worse quality of life</del> <ins>people living in poverty increases, more people may experience poor living conditions</ins><sup class="n" data-type="搭配詞" title="experience poor living conditions"></sup>. This may <del>lead to having crime behaviours</del> <ins>drive some people to commit crimes,</ins><sup class="n" data-type="搭配詞" title="commit crimes"></sup> such as stealing food or money. In order to address this issue, <del>the government</del> <ins>governments</ins> should allocate funding to <del>help those poor people and provide them with fundamental resources, which can prevent poor people from suffering</del> <ins>support people living in poverty and provide them with basic necessities, which can help alleviate financial hardship</ins><sup class="n" data-type="搭配詞／重複" title="basic necessities"></sup>. Moreover, as <del>a lot of natural environments are polluted, the government should find a way to preserve it before our mother earth completely deteriorates</del> <ins>many natural habitats have been damaged by pollution, governments should find a way to preserve them before further environmental damage occurs</ins><sup class="n" data-type="代名詞／語域" title="them；mother earth 太情緒"></sup>. The most effective approach would be to channel funds into reforestation and environmental conservation initiatives, such as protecting natural habitats. <del>It not only can protect the numbers of extinct animals, but also plant more trees provides more shade and helps mitigate extreme temperatures</del> <ins>Such measures can not only protect endangered species from extinction but also help regulate local temperatures by providing more shade</ins><sup class="n" data-type="用字／平行結構" title="extinct ≠ endangered"></sup>.</p>
+      <p><ins>In conclusion, I believe the advantages of using funding to address environmental problems and poverty outweigh those of spending money on the search for extraterrestrial life.</ins><sup class="n" data-type="缺段落" title="一定要寫結論"></sup></p>
+    </div>
+    <table class="diff-table"><tr><th>#</th><th>錯誤類型</th><th>為什麼錯</th></tr></table>
+    <p class="note">⚠️ 文法改好了，但第一段「外星能源」「外星人攻擊」的邏輯弱點還在。看 🧠 邏輯圖和 ④ 怎麼換成科學價值與技術應用。</p>
+  </div>
+
+  <div class="card part logic-card">
+    <div class="part-title"><span class="no">🧠</span>邏輯圖：我的 vs 建議 <a class="back" href="#top">↑ 目錄</a></div>
+    <div class="legend"><span class="lg bad">紅</span> = 推太遠／有問題　<span class="lg miss">黃</span> = 少了／沒說清楚　<span class="lg good">綠</span> = 建議的因果鏈（每格下方小字 = 英文）</div>
+    <div class="logic"><h4>支持太空 1：Scientific value</h4><div class="lbl">我的 Mine</div><div class="chain"><span>找外星生命<small>search for life</small></span><span class="bad">發現可再生能源<small>discover renewable resources</small></span><span class="bad">運回地球<small>bring it back to Earth</small></span><span>取代電力 → 減碳<small>replace power → cut emissions</small></span></div><div class="lbl">建議 Suggested</div><div class="chain good"><span>發現最簡單的生命形式<small>discover even the simplest life</small></span><span>了解生命起源<small>understand the origins of life</small></span><span>拓展人類知識<small>expand human knowledge</small></span></div><p class="why">💡 找生命 ≠ 找資源。假設越少越有說服力。</p></div>
+    <div class="logic"><h4>支持太空 2：Technology</h4><div class="lbl">我的 Mine</div><div class="chain"><span class="bad">外星人<small>aliens</small></span><span>語言不通<small>cannot communicate</small></span><span class="bad">可能攻擊人類<small>might attack us</small></span></div><div class="lbl">建議 Suggested</div><div class="chain good"><span>研究需要先進儀器<small>research requires advanced instruments</small></span><span>偵測極端環境微生物的儀器<small>instruments to detect microorganisms</small></span><span>可用在地球的環境、生物研究<small>applications on Earth</small></span></div><p class="why">💡 這段是寫「支持者的理由」，不是寫危險。外星生命可能只是微生物。要寫缺點，就寫「很貴、不保證有結果」，正好接到你的立場。</p></div>
+    <div class="logic"><h4>地球 1：Poverty</h4><div class="lbl">我的 Mine</div><div class="chain"><span>窮人變多<small>more people in poverty</small></span><span>生活品質變差<small>poor living conditions</small></span><span class="miss">偷竊犯罪（說太滿、不需要）<small>crime (overstated)</small></span></div><div class="lbl">建議 Suggested</div><div class="chain good"><span>政府資助減貧計畫<small>fund poverty reduction</small></span><span>提供食物、住所、醫療、教育<small>food, housing, healthcare, education</small></span><span>立即、具體改善生活<small>immediate, tangible impact</small></span></div><p class="why">💡 改善生活本身就足夠支持花錢，不用推到犯罪。</p></div>
+    <div class="logic"><h4>地球 2：Why Earth first（缺少的比較）</h4><div class="lbl">我的 Mine</div><div class="chain"><span class="miss">（只說地球問題重要，沒比較）<small>(no comparison)</small></span></div><div class="lbl">建議 Suggested</div><div class="chain good"><span>政府資源有限<small>public funds are limited</small></span><span>太空研究結果不確定、要很多年<small>uncertain, long-term outcomes</small></span><span>地球問題效益更立即 → 優先<small>more immediate benefits → take priority</small></span></div><p class="why">💡 這一句是提升 TR 最重要的：Given that public funds are limited, addressing problems that already affect millions should take priority over research whose benefits remain uncertain.</p></div>
+    <p class="keyline"><b>寫每個論點前問：</b>這個論點直接證明我的立場嗎？還是只是跟大主題有關？<br><i>You do not need extraordinary ideas. You need ordinary ideas that are relevant, logically developed and accurately expressed.</i></p>
+  </div>
+
+  <div class="card part">
+    <div class="part-title"><span class="no">4</span>Band 7.5 目標範文（Version 2） <a class="back" href="#top">↑ 目錄</a></div>
+    <p class="note">保留「優先解決地球問題」的立場和貧窮、環保兩個論點；第一段改成科學價值與技術發展；加上「資源有限」的比較。<mark>黃色</mark> = 值得背　<span class="up">藍色</span> = 立場句</p>
+    <div class="essay">
+      <div class="para-label">INTRODUCTION — 承認科學價值＋立場</div>
+      <p>People have different views about whether governments should <mark>fund the search for life on other planets</mark> or <mark>allocate these resources to</mark> addressing existing problems on Earth. <span class="up">While I <mark>recognise the scientific value of</mark> such research, I believe that governments should <mark>give priority to more pressing social and environmental issues</mark>.</span></p>
+      <div class="para-label">BODY 1 — 支持者理由：科學進步＋技術應用</div>
+      <p>On the one hand, searching for extraterrestrial life could <mark>contribute significantly to scientific advancement</mark>. <mark>If scientists were to discover</mark> even the simplest forms of life on another planet, this could deepen our understanding of <mark>the origins of life</mark> and the conditions necessary for organisms to survive. Furthermore, conducting such research requires the development of advanced technologies, some of which may have <mark>practical applications on Earth</mark>. For instance, instruments designed to detect microorganisms in extreme environments could also be used in environmental and biological research. Therefore, investing in the search for extraterrestrial life may bring long-term scientific and technological benefits.</p>
+      <div class="para-label">BODY 2 — 我的立場：減貧＋環保＋資源有限</div>
+      <p>On the other hand, I believe that public funding should primarily be allocated to more urgent problems on Earth. Governments could invest in <mark>poverty reduction programmes</mark> to provide <mark>disadvantaged families</mark> with access to food, housing, healthcare and education, thereby improving their quality of life. Moreover, public funds could be <mark>channelled into reforestation and environmental conservation initiatives</mark>. Such measures could not only <mark>protect endangered species from extinction</mark> but also help <mark>mitigate the effects of climate change</mark>. <mark>Given that government resources are limited</mark>, addressing these existing problems is likely to bring <mark>more immediate and tangible benefits</mark> than investing heavily in research <mark>whose outcomes remain uncertain</mark>.</p>
+      <div class="para-label">CONCLUSION</div>
+      <p>In conclusion, <span class="up">although searching for extraterrestrial life could contribute to scientific and technological progress, I believe that governments should prioritise poverty reduction and environmental protection, as these issues have <mark>a more direct impact on people's lives</mark>.</span></p>
+    </div>
+    <h3>升級在哪裡？</h3>
+    <table>
+      <tr><th>部分</th><th>我的文章</th><th>升級版</th></tr>
+      <tr><td>開頭</td><td>找到生命有一好一壞</td><td>承認科學價值，但優先解決地球問題</td></tr>
+      <tr><td>科學論點</td><td>外星可再生能源</td><td>了解宇宙與生命起源</td></tr>
+      <tr><td>第二個論點</td><td>外星人攻擊</td><td>研究儀器可應用在地球</td></tr>
+      <tr><td>貧窮</td><td>貧窮導致犯罪</td><td>提供食物、住所、醫療、教育</td></tr>
+      <tr><td>環境</td><td>保護 extinct animals、種樹</td><td>保護瀕危物種、減緩氣候變遷</td></tr>
+      <tr><td>比較</td><td>沒有</td><td>資源有限，選效益更立即的</td></tr>
+      <tr><td>結論</td><td>沒寫</td><td>明確的預算優先順序</td></tr>
+    </table>
+    <h3>可重複使用的句型</h3>
+    <ul>
+      <li><b>While I recognise the value of</b> space exploration, <b>I believe that</b> more urgent problems deserve greater attention.</li>
+      <li><b>If</b> scientists <b>were to</b> discover life on another planet, this <b>could</b> transform our understanding of the universe.</li>
+      <li><b>There is no guarantee that</b> years of scientific research will lead to meaningful discoveries.</li>
+      <li><b>Given that</b> public resources are limited, governments should prioritise projects that offer more immediate benefits.</li>
+      <li>The potential benefits of space research are <b>less immediate than those of</b> investment in healthcare and environmental protection.（those 代替 benefits）</li>
+    </ul>
+    <h3>片語庫</h3>
+    <span class="pill">extraterrestrial life</span><span class="pill">scientific advancement</span><span class="pill">expand human knowledge</span><span class="pill">the origins of life</span><span class="pill">technological breakthroughs</span><span class="pill">public expenditure</span><span class="pill">pressing problems</span><span class="pill">competing priorities</span><span class="pill">poverty alleviation</span><span class="pill">basic necessities</span><span class="pill">alleviate financial hardship</span><span class="pill">preserve biodiversity</span><span class="pill">tangible benefits</span><span class="pill">take priority over</span><span class="pill">justify the expenditure</span><span class="pill">channel funds into</span><span class="pill">divert funds away from</span>
+    <h3>這題的 5 分鐘大綱（考試照這樣先規劃）</h3>
+    <table>
+      <tr><th>段落</th><th>重點</th></tr>
+      <tr><td>開頭</td><td>承認太空研究的科學價值，但政府應優先解決地球問題</td></tr>
+      <tr><td>Body 1</td><td>支持者：① 了解生命起源、拓展知識 ② 研究儀器可應用在地球</td></tr>
+      <tr><td>Body 2</td><td>我的立場：① 減貧（食物、住所、醫療、教育）② 環保（造林、保護棲地）③ 資源有限，效益更立即</td></tr>
+      <tr><td>結論</td><td>政府應優先處理已存在的社會與環境問題</td></tr>
+    </table>
+    <p><b>關鍵：政府花錢題 = 比較優先順序（錢有限），不是列優缺點。</b></p>
+  </div>
+</article>
+<!-- ######################## END ESSAY 9 ######################## -->
+
+
+<!-- ############################################################
+     ESSAY 8 — Music as a universal language
+     ############################################################ -->
+<article class="essay-entry" id="music" data-title="Music: universal language（音樂是人類的共通語言）" data-date="第8篇">
+  <div class="entry-head">
+    <h2>🎵 Music: the Universal Language</h2>
+    <div class="meta">第8篇 ｜ Agree / Disagree ｜ Band 6.5（TR 6 · CC 7 · LR 6 · GRA 6）</div>
+  </div>
+
+  <div class="card part">
+    <div class="part-title"><span class="no">1</span>原始題目＋我的文章 <a class="back" href="#top">↑ 目錄</a></div>
+    <div class="q">Music has always been and continues to be the universal language of mankind. To what extent do you agree or disagree?</div>
+    <p class="note">📌 題目意思：音樂能不能<b>跨越語言和文化</b>溝通（是比喻，不是真的語言）？注意 <b>has always been and continues to be</b>：過去到現在都是。</p>
+    <p class="note">✅ 原稿</p>
+    <div class="essay">
+      <p>It is true that music has always been the universal language worldwide. Although there are certain disadvantages, I believe music is the language which can communicate without boundaries.</p>
+      <p>On the one hand, music sometimes may cause some issues in relationships and society. Since different people would have different favours about music, some individuals may have a fight while they are arguing which styles of music are better. As some groups of people may be arrogant about their tastes in music, they would make fun of other people who have different tastes and even start a fight. This may have a negative impact on people’s interaction. In addition, some music would spread antisocial concepts in their lyrics, which may not only influence adults, but also make a negative impact on young people. As young people are not mature enough to distinguish black and white, they may mimic those inappropriate behaviours, which poses a society having security issues.</p>
+      <p>On the other hand, listening to the same kind of music can bring more benefits. Firstly, to those people who are introverted, they can use music as a topic to start a conversation. As music would not be limited by languages, introducing other people or even foreigners to your own favourite music is not difficult. Secondly, a substantial amount of songs are spread to a lot of countries. People who listen to those songs are more willing to understand different cultures and languages. As a result, this can broaden their horizons. Lastly, when people are living in foreign countries, they can gain a sense of belonging as they hear the music which is coming from their hometown, resulting in having motivation to work hard and enhance their emotional well-being.</p>
+      <p>In conclusion, although there are some disadvantages when people have different tastes in music, I believe music can bring more benefits and help individuals stay motivated.</p>
+    </div>
+    <h3>三大問題</h3>
+    <ul>
+      <li><b>審題偏掉（最重要）</b>：把「音樂是不是共通語言」寫成「音樂的優點是否大於缺點」。開頭還接近題目，但兩個 body 和結論越寫越遠。</li>
+      <li><b>反方論點不切題</b>：吵架、歌詞教壞小孩、治安問題——就算都成立，音樂還是可以是共通語言。應該寫「文化不同 → 理解不同」「聽不懂外語歌詞」。</li>
+      <li><b>用字搭配不準</b>：favours about music、distinguish black and white（中式直翻）、poses a society having…、a substantial amount of songs、make a negative impact。</li>
+    </ul>
+    <p class="note">👍 做得好：結構清楚（CC 7）；<b>music would not be limited by languages</b> 和<b>國際流行歌曲促進文化理解</b>是全篇最切題、最強的點子；broaden their horizons、a sense of belonging、emotional well-being 用得很好。</p>
+  </div>
+
+  <div class="card part">
+    <div class="part-title"><span class="no">2</span>錯句練習：先自己改，再看答案 <a class="back" href="#top">↑ 目錄</a></div>
+    <div class="tool"><button data-act="open">全部顯示答案</button><button data-act="close">全部隱藏答案</button><button data-act="clear">清空我的答案</button></div>
+<script type="application/json" class="ex-data">[
+["music has always been the universal language worldwide","重複","music has always been a universal language","universal 已包含 worldwide。"],
+["Although there are certain disadvantages","審題","Although musical preferences vary across cultures","題目不是問缺點；讓步要針對「共通性」。"],
+["I believe music is the language which can communicate without boundaries","搭配詞／意思","I believe music is a means of communication that transcends linguistic and cultural boundaries","是音樂讓人溝通，不是音樂自己溝通；transcend boundaries。"],
+["music sometimes may cause some issues","自然度","music may sometimes cause disagreements","may sometimes 的語序較自然。"],
+["different people would have different favours about music","用字","people have different tastes in music","favour = 恩惠；喜好 = taste / preference。"],
+["some individuals may have a fight while they are arguing which styles of music are better","介系詞","some individuals may get into arguments over which styles of music are better","argue about / over sth。"],
+["This may have a negative impact on people’s interaction.","單複數","This may have a negative impact on social interactions.","interactions 複數或 social interaction。"],
+["some music would spread antisocial concepts in their lyrics","不可數／搭配詞","some songs may promote antisocial attitudes through their lyrics","music 不可數不能接 their；講歌詞用 songs。"],
+["but also make a negative impact on young people","搭配詞","but also have a negative impact on young people","have an impact on。"],
+["As young people are not mature enough to distinguish black and white","中式英文","As young people are not mature enough to distinguish right from wrong","分辨是非 = distinguish right from wrong。"],
+["they may mimic those inappropriate behaviours, which poses a society having security issues","文法／搭配詞","they may imitate such inappropriate behaviour, which could pose a threat to public safety","pose a threat to sth；behaviour 通常不可數。"],
+["Firstly, to those people who are introverted, they can use music as a topic to start a conversation.","介系詞／冗長","Firstly, people who are introverted can use music as a conversation starter.","對某人有好處用 for；直接當主詞最簡單。"],
+["As music would not be limited by languages","搭配詞","As music can transcend language barriers","language barriers 是固定說法。"],
+["introducing other people or even foreigners to your own favourite music is not difficult","人稱一致","introducing people from other countries to their favourite music is not difficult","前面用 people，不能換成 your。"],
+["Secondly, a substantial amount of songs are spread to a lot of countries.","可數／搭配詞","Secondly, many songs become popular across the world.","songs 可數 → number；歌曲是 become popular，不是 be spread。"],
+["People who listen to those songs are more willing to understand different cultures and languages.","自然度","Listeners may become more interested in learning about other cultures and languages.","be interested in learning about。"],
+["they can gain a sense of belonging as they hear the music which is coming from their hometown","時態／自然度","they can gain a sense of belonging when they hear music from their home country","不需要進行式。"],
+["resulting in having motivation to work hard and enhance their emotional well-being","文法／邏輯","helping them maintain an emotional connection with their cultural roots","resulting in having 很彆扭；「努力工作」沒解釋又離題。"],
+["I believe music can bring more benefits and help individuals stay motivated","審題","I believe music remains a universal means of expressing emotions and connecting people across cultures","結論要回答「是不是共通語言」。"]
+]</script>
+    <h3>四個語言重點</h3>
+    <ul>
+      <li><b>favour</b>（恩惠：do me a favour）≠ <b>preference</b>（偏好）≠ <b>taste</b>（品味：tastes in music）≠ <b>favourite</b>（最愛）≠ <b>genre</b>（類型）</li>
+      <li><b>distinguish right from wrong</b>／distinguish fact from fiction／distinguish between A and B　⚠️ <i>Not everything is black and white</i> = 事情不是非黑即白（意思不同）</li>
+      <li><b>pose a threat to</b>（public safety）／<b>pose a risk to</b>（health）／<b>pose a challenge to</b>（healthcare systems）／<b>pose a problem for</b>（families）</li>
+      <li><b>amount of</b> + 不可數（food、money、time）≠ <b>number of</b> + 可數複數（songs、people、students）——食物浪費那篇也錯過</li>
+    </ul>
+    <h3>transcend／overcome／bridge（科技、教育、全球化題也能用）</h3>
+    <table>
+      <tr><th>動詞</th><th>搭配</th><th>例句</th></tr>
+      <tr><td><b>transcend</b></td><td>national boundaries, cultural differences, linguistic barriers</td><td>Music can transcend national and cultural boundaries.</td></tr>
+      <tr><td><b>overcome</b></td><td>language barriers, difficulties, obstacles</td><td>Modern technology allows people to overcome language barriers.</td></tr>
+      <tr><td><b>bridge</b></td><td>cultural divides, the generation gap</td><td>International exhibitions can help bridge cultural divides.</td></tr>
+    </table>
+    <h3>題目在問什麼 vs 沒在問什麼</h3>
+    <table>
+      <tr><th>✅ 題目在問</th><th>❌ 題目沒在問</th></tr>
+      <tr><td>音樂能跨越語言障礙嗎？</td><td>音樂優點多於缺點嗎？</td></tr>
+      <tr><td>音樂表達的情緒大家都懂嗎？</td><td>音樂會助長反社會行為嗎？</td></tr>
+      <tr><td>音樂能連結不同文化的人嗎？</td><td>音樂能提升工作動力嗎？</td></tr>
+      <tr><td>它的共通性有什麼限制？</td><td>聽音樂對身心有益嗎？</td></tr>
+    </table>
+  </div>
+
+  <div class="card part">
+    <div class="part-title"><span class="no">3</span>修正版：只改文法與搭配詞，保留原論點 <a class="back" href="#top">↑ 目錄</a></div>
+    <div class="legend"><del>紅色刪除線</del> = 原本錯的　<ins>綠色</ins> = 改成這樣　<sup class="n">1</sup> = 對應下表</div>
+    <div class="tool"><button data-act="clean">切換：只看修正後的乾淨版本</button></div>
+    <div class="essay diff">
+      <p>It is true that music has always been <del>the universal language worldwide</del> <ins>a universal language</ins><sup class="n" data-type="重複" title="universal = worldwide"></sup>. Although <del>there are certain disadvantages</del> <ins>musical preferences vary across cultures</ins><sup class="n" data-type="審題" title="讓步要針對共通性"></sup>, I believe music is <del>the language which can communicate without boundaries</del> <ins>a means of communication that transcends linguistic and cultural boundaries</ins><sup class="n" data-type="搭配詞" title="transcend boundaries"></sup>.</p>
+      <p>On the one hand, music <del>sometimes may cause some issues</del> <ins>may sometimes cause problems</ins><sup class="n" data-type="自然度" title="may sometimes"></sup> in relationships and society. Since <del>different people would have different favours about music</del> <ins>people have different tastes in music</ins><sup class="n" data-type="用字" title="favour ≠ taste"></sup>, some individuals may <del>have a fight while they are arguing</del> <ins>get into arguments over</ins><sup class="n" data-type="介系詞" title="argue over"></sup> which styles of music are better. As some <del>groups of people may be arrogant about their tastes in music</del> <ins>people may believe that their musical tastes are superior to those of others</ins><sup class="n" data-type="精準度" title="說得更準"></sup>, they <del>would</del> <ins>may</ins> make fun of other people who have different tastes and even start a fight. This may have a negative impact on <del>people’s interaction</del> <ins>social interactions</ins><sup class="n" data-type="單複數" title="interactions"></sup>. In addition, some <del>music would spread antisocial concepts in</del> <ins>songs may promote antisocial attitudes through</ins><sup class="n" data-type="不可數／搭配詞" title="music 不可數"></sup> their lyrics, which may not only influence adults, but also <del>make</del> <ins>have</ins><sup class="n" data-type="搭配詞" title="have an impact on"></sup> a negative impact on young people. As young people are not mature enough to distinguish <del>black and white</del> <ins>right from wrong</ins><sup class="n" data-type="中式英文" title="分辨是非"></sup>, they may <del>mimic those inappropriate behaviours, which poses a society having security issues</del> <ins>imitate such inappropriate behaviour, which could pose a threat to public safety</ins><sup class="n" data-type="文法／搭配詞" title="pose a threat to"></sup>.</p>
+      <p>On the other hand, <del>listening to the same kind of music can bring more benefits</del> <ins>music can bring people from different backgrounds together</ins><sup class="n" data-type="審題" title="回到共通語言"></sup>. Firstly, <del>to those people who are introverted, they can use music as a topic to start a conversation</del> <ins>people who are introverted can use music as a conversation starter</ins><sup class="n" data-type="介系詞／冗長" title="直接當主詞"></sup>. As music <del>would not be limited by languages</del> <ins>can transcend language barriers</ins><sup class="n" data-type="搭配詞" title="language barriers"></sup>, introducing <del>other people or even foreigners to your own</del> <ins>people from other countries to their</ins><sup class="n" data-type="人稱一致" title="people → their"></sup> favourite music is not difficult. Secondly, <del>a substantial amount of songs are spread to a lot of countries</del> <ins>many songs become popular across the world</ins><sup class="n" data-type="可數／搭配詞" title="amount ≠ number"></sup>. <del>People who listen to those songs are more willing to understand</del> <ins>Listeners may become more interested in learning about</ins><sup class="n" data-type="自然度" title="interested in learning about"></sup> different cultures and languages. As a result, this can broaden their horizons. Lastly, when people are living in foreign countries, they can gain a sense of belonging <del>as they hear the music which is coming from their hometown, resulting in having motivation to work hard and enhance their emotional well-being</del> <ins>when they hear music from their home country, which helps them maintain an emotional connection with their cultural roots</ins><sup class="n" data-type="文法／邏輯" title="不需進行式；工作動力離題"></sup>.</p>
+      <p>In conclusion, although <del>there are some disadvantages when people have different tastes in music</del> <ins>people have different tastes in music</ins><sup class="n" data-type="審題" title="不是寫缺點"></sup>, I believe <del>music can bring more benefits and help individuals stay motivated</del> <ins>music remains a universal means of expressing emotions and connecting people across cultures</ins><sup class="n" data-type="審題" title="回答是不是共通語言"></sup>.</p>
+    </div>
+    <table class="diff-table"><tr><th>#</th><th>錯誤類型</th><th>為什麼錯</th></tr></table>
+    <p class="note">⚠️ 文法改好了，但第二段（吵架、歌詞教壞小孩）<b>還是不切題</b>。看 🧠 邏輯圖和 ④ 怎麼換成「文化不同 → 理解不同」。</p>
+  </div>
+
+  <div class="card part logic-card">
+    <div class="part-title"><span class="no">🧠</span>邏輯圖：我的 vs 建議 <a class="back" href="#top">↑ 目錄</a></div>
+    <div class="legend"><span class="lg bad">紅</span> = 推太遠／有問題　<span class="lg miss">黃</span> = 少了／沒說清楚　<span class="lg good">綠</span> = 建議的因果鏈（每格下方小字 = 英文）</div>
+    <div class="logic"><h4>反方 1：品味不同 Limitation 1: different tastes</h4><div class="lbl">我的 Mine</div><div class="chain"><span>音樂品味不同<small>different musical tastes</small></span><span>爭論、打架<small>arguments and fights</small></span><span class="bad">傷害人際互動（是缺點，不是反駁共通性）<small>harms interaction (a drawback, not a limit on universality)</small></span></div><div class="lbl">建議 Suggested</div><div class="chain good"><span>文化背景不同<small>different cultural backgrounds</small></span><span>對同一首音樂的理解不同<small>interpret music differently</small></span><span>音樂不一定對每個人傳達同樣意思<small>cannot always convey the same meaning</small></span></div><p class="why">💡 這才是在挑戰「共通語言」這個說法。</p></div>
+    <div class="logic"><h4>反方 2：歌詞 Limitation 2: lyrics</h4><div class="lbl">我的 Mine</div><div class="chain"><span>歌詞宣揚反社會觀念<small>antisocial lyrics</small></span><span>年輕人模仿<small>young people imitate</small></span><span class="bad">治安問題（推太遠＋離題）<small>public safety (too far + off-task)</small></span></div><div class="lbl">建議 Suggested</div><div class="chain good"><span>歌是外國語言<small>songs in foreign languages</small></span><span>聽不懂歌詞<small>cannot understand the lyrics</small></span><span>無法完全理解歌曲要傳達的訊息<small>miss the message</small></span></div><p class="why">💡 一樣寫「歌詞」，換個角度就切題。</p></div>
+    <div class="logic"><h4>正方 1：傳達情緒 Agree 1: conveying emotions</h4><div class="lbl">我的 Mine</div><div class="chain"><span class="miss">（沒寫到這點）<small>(missing)</small></span></div><div class="lbl">建議 Suggested</div><div class="chain good"><span>音樂不需要文字<small>no words needed</small></span><span>慢歌讓人難過／平靜，快歌讓人開心<small>gentle melody → sadness; lively music → happiness</small></span><span>不同語言的人有相同感受<small>similar emotions regardless of language</small></span></div><p class="why">💡 最直接證明「共通語言」的理由，不用推到經濟或治安。</p></div>
+    <div class="logic"><h4>正方 2：跨越語言 Agree 2: overcoming language barriers</h4><div class="lbl">我的 Mine</div><div class="chain"><span>音樂不受語言限制<small>not limited by languages</small></span><span>介紹音樂給外國人不難<small>easy to share with foreigners</small></span><span>國際歌曲 → 開拓視野<small>international songs → broaden horizons</small></span><span class="bad">家鄉音樂 → 努力工作<small>hometown music → work hard</small></span></div><div class="lbl">建議 Suggested</div><div class="chain good"><span>不同國家、語言的人<small>people speak different languages</small></span><span>在音樂節聽同樣的表演<small>enjoy the same performances at festivals</small></span><span>一起唱、一起跳 → 跨越語言障礙<small>sing and dance together → overcome language barriers</small></span></div><p class="why">💡 你最強的點子 ✅，加一個音樂節的日常例子。「家鄉音樂」可以移到反方用：老歌對本地人有特別意義，外國人不一定懂。</p></div>
+    <p class="keyline"><b>Agree/Disagree 題動筆前先問：我到底在同意／反對什麼？</b>主題（音樂）≠ 主張（音樂是共通語言）。不一定要寫優缺點，可以兩個支持理由，或先讓步一個限制再說明立場。<br><i>Adapt your structure to the precise claim in each question.</i></p>
+  </div>
+
+  <div class="card part">
+    <div class="part-title"><span class="no">4</span>高分升級版（Band 8.5–9 Style） <a class="back" href="#top">↑ 目錄</a></div>
+    <p class="note">保留你的「跨越語言」「國際歌曲促進文化理解」；把吵架、歌詞教壞、工作動力換成「文化理解不同」「傳達情緒」；加上「歷史上一直如此」。<mark>黃色</mark> = 值得背　<span class="up">藍色</span> = 立場句</p>
+    <div class="essay">
+      <div class="para-label">INTRODUCTION — 讓步＋大致同意</div>
+      <p>Music has long been regarded as a universal language. <span class="up">Although people from different cultures may not always interpret music in the same way, I largely agree that it is <mark>a means of communication that transcends linguistic and cultural boundaries</mark>.</span></p>
+      <div class="para-label">BODY 1 — 限制：文化背景不同、聽不懂外語歌詞</div>
+      <p>Admittedly, there are <mark>limitations to the universality of music</mark>. People's musical preferences are often <mark>shaped by their cultural backgrounds</mark> and personal experiences. For example, a traditional song may <mark>evoke powerful emotions</mark> in those who grew up listening to it, while people from other countries may not appreciate its <mark>cultural significance</mark>. Furthermore, those who listen to songs in foreign languages may not fully understand the <mark>messages conveyed through their lyrics</mark>. In this respect, music cannot always communicate the same meaning to everyone.</p>
+      <div class="para-label">BODY 2 — 同意：傳達情緒（歷史）＋跨越語言（音樂節）</div>
+      <p>Nevertheless, I believe that music has a remarkable ability to express emotions and <mark>bring people together</mark>. <mark>Throughout history</mark>, people have used music to express happiness, sadness and love <mark>without necessarily relying on words</mark>. A gentle melody, for instance, can <mark>evoke feelings of sadness or calmness</mark>, <mark>regardless of the language spoken by the listener</mark>. Music also allows people from different countries to share common experiences. At international music festivals, thousands of people from different cultural backgrounds can enjoy the same performances and dance together <mark>despite their linguistic differences</mark>. Similarly, the worldwide popularity of songs in foreign languages demonstrates that people do not need to understand every word in order to appreciate music. Such experiences may even encourage listeners to learn more about other cultures.</p>
+      <div class="para-label">CONCLUSION</div>
+      <p>In conclusion, <span class="up">although the cultural significance of music may not always be universally understood, I believe that its ability to <mark>convey emotions</mark> and connect people makes it a universal language.</span></p>
+    </div>
+    <h3>升級在哪裡？</h3>
+    <table>
+      <tr><th>部分</th><th>我的文章</th><th>升級版</th></tr>
+      <tr><td>開頭</td><td>音樂的優缺點</td><td>明確大致同意「共通語言」</td></tr>
+      <tr><td>反方</td><td>吵架、反社會歌詞</td><td>文化差異、聽不懂外語歌詞</td></tr>
+      <tr><td>情緒</td><td>身心健康、工作動力</td><td>不靠文字就能表達情緒</td></tr>
+      <tr><td>文化連結</td><td>介紹音樂給外國人</td><td>音樂節：語言不同也能一起享受</td></tr>
+      <tr><td>歷史</td><td>只在開頭帶過</td><td>Throughout history… 回應 has always been</td></tr>
+      <tr><td>結論</td><td>音樂好處比較多</td><td>音樂是共通的情感溝通方式</td></tr>
+    </table>
+    <h3>可重複使用的句型</h3>
+    <ul>
+      <li>Music <b>allows people to</b> express emotions <b>without having to</b> put their feelings into words.</li>
+      <li>People <b>do not necessarily need to</b> speak the same language <b>to</b> appreciate the same piece of music.</li>
+      <li><b>The way in which</b> people interpret music <b>is often shaped by</b> their cultural backgrounds and personal experiences.</li>
+      <li><b>Although</b> the meaning of a song may not be universally understood, the emotions conveyed through its melody <b>can still be appreciated</b>.（好用的讓步）</li>
+      <li><b>Throughout history</b>, music <b>has played</b> an important role in bringing people together, and it <b>continues to do so today</b>.（現在完成式＋現在式，回應 has always been and continues to be）</li>
+    </ul>
+    <h3>片語庫</h3>
+    <span class="pill">a universal means of communication</span><span class="pill">transcend linguistic barriers</span><span class="pill">bridge cultural divides</span><span class="pill">convey emotions</span><span class="pill">evoke feelings of</span><span class="pill">share a common language</span><span class="pill">a shared emotional experience</span><span class="pill">foster a sense of unity</span><span class="pill">resonate with</span><span class="pill">be deeply rooted in</span><span class="pill">be shaped by cultural backgrounds</span><span class="pill">maintain a connection with</span><span class="pill">bring people together</span><span class="pill">tastes in music</span><span class="pill">broaden one's horizons</span><span class="pill">a sense of belonging</span>
+    <h3>這題的 5 分鐘大綱（考試照這樣先規劃）</h3>
+    <table>
+      <tr><th>段落</th><th>重點</th></tr>
+      <tr><td>開頭</td><td>大致同意音樂是共通語言，雖然不同文化理解不同</td></tr>
+      <tr><td>Body 1（讓步）</td><td>① 文化背景影響理解（傳統歌曲）② 外語歌詞聽不懂</td></tr>
+      <tr><td>Body 2（同意）</td><td>① 不靠文字傳達情緒（歷史上一直如此）② 音樂節：跨越語言障礙、一起享受</td></tr>
+      <tr><td>結論</td><td>音樂因能傳達情緒、連結人，仍是共通語言</td></tr>
+    </table>
+    <p><b>關鍵：先分清「主題」和「主張」，每段都在回應主張。</b></p>
+  </div>
+</article>
+<!-- ######################## END ESSAY 8 ######################## -->
 
 
 <!-- ############################################################
@@ -1657,6 +1992,1316 @@
 </article>
 
 </main>
+</div>
+<div class="tab-panel" id="panel-practice" hidden></div>
+<div class="tab-panel" id="panel-phrases" hidden></div>
+
+<!-- ===== 分頁內容：要改錯句練習／每篇必背，就改下面兩個 template 裡的資料 ===== -->
+<template id="tpl-practice"><!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Task 2 錯句訂正練習</title><script>/* 分頁共用外層筆記本的儲存空間，舊進度才讀得到 */var STORE=(function(){try{if(window.parent!==window){var p=parent.localStorage;p.length;return p}}catch(e){}try{localStorage.length;return localStorage}catch(e){}return null})();</script><style>
+  body{font-family:"Segoe UI","Microsoft JhengHei",sans-serif;max-width:980px;margin:0 auto;padding:20px;background:#f7f7f5;color:#222;line-height:1.6}
+  h1{font-size:26px;margin:0 0 4px}
+  .sub{color:#666;margin:0 0 14px;font-size:14px}
+  .panel{background:#fff;border:1px solid #ddd;border-radius:10px;padding:14px 16px;margin:14px 0}
+  .panel h2{font-size:17px;margin:0 0 8px}
+  .panel summary{cursor:pointer}
+  .cats{display:flex;flex-wrap:wrap;gap:6px}
+  .cats button,.tools button{border:1px solid #bbb;background:#fff;border-radius:16px;padding:4px 12px;font-size:14px;cursor:pointer}
+  .cats button.on{background:#2457a6;color:#fff;border-color:#2457a6}
+  .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:14px}
+  select{padding:5px 8px;border-radius:6px;border:1px solid #bbb;font-size:14px;max-width:100%}
+  .bar{height:10px;background:#e5e5e5;border-radius:6px;overflow:hidden;margin-top:8px}
+  .bar div{height:100%;background:#17803d;width:0}
+  table.sum{border-collapse:collapse;width:100%;font-size:13px}
+  table.sum th,table.sum td{border:1px solid #e3e3e3;padding:4px 6px;text-align:center}
+  table.sum th:first-child,table.sum td:first-child{text-align:left}
+  table.sum th{background:#eef3fb}
+  .legend{font-size:13px;color:#555;margin-top:8px}
+  .card{background:#fff;border:1px solid #ddd;border-left:6px solid #999;border-radius:10px;padding:12px 16px;margin:12px 0}
+  .card.done{opacity:.55}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;margin-bottom:6px}
+  .chip{border-radius:4px;padding:1px 8px;background:#eef3fb;color:#2457a6}
+  .chip.cat{color:#fff}
+  .wrong{color:#b3261e;font-size:16px}
+  .wrong::before{content:"✗ 我寫的：";color:#999;font-size:13px}
+  .q{color:#555;font-size:13px;margin-top:4px}
+  textarea{width:100%;box-sizing:border-box;min-height:58px;margin:8px 0;padding:8px;border:1px solid #bbb;border-radius:6px;font-size:15px;font-family:inherit}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px}
+  .row button{border:none;background:#2457a6;color:#fff;border-radius:6px;padding:5px 12px;cursor:pointer;font-size:14px}
+  .ans{display:none;margin-top:8px;border-top:1px dashed #ccc;padding-top:8px}
+  .ans.show{display:block}
+  .right{color:#17803d;font-size:16px}
+  .right::before{content:"✓ 訂正：";color:#999;font-size:13px}
+  .why{color:#5d4037;font-size:14px;margin-top:4px}
+  .why::before{content:"💡 ";}
+  .c-T{background:#b3261e}.b-T{border-left-color:#b3261e}
+  .c-L{background:#c25400}.b-L{border-left-color:#c25400}
+  .c-W{background:#1565c0}.b-W{border-left-color:#1565c0}
+  .c-G{background:#6a1b9a}.b-G{border-left-color:#6a1b9a}
+  .c-M{background:#607d8b}.b-M{border-left-color:#607d8b}
+  ul.tight{margin:4px 0 0 18px;padding:0;font-size:14px}
+  ul.tight li{margin:2px 0}
+  .hide{display:none}
+  .res{font-size:14px;margin-top:6px}
+  .res .ok{color:#17803d;font-weight:700}.res .half{color:#b26a00;font-weight:700}.res .no{color:#b3261e;font-weight:700}
+  .res .w-ok{color:#17803d}.res .w-miss{color:#b3261e;font-weight:700;text-decoration:underline}.res .w-extra{color:#b3261e;text-decoration:line-through}
+  .res .lbl{color:#888;font-size:12px;margin-right:4px}
+  .card.right-ans{background:#eef9f1}
+  .row button.check{background:#17803d}
+  .kbd{font-size:12px;color:#888}
+  body.dark .res .ok,body.dark .res .w-ok{color:#7fd69a}
+  body.dark .res .half{color:#f2c46b}
+  body.dark .res .no,body.dark .res .w-miss,body.dark .res .w-extra{color:#ff8a80}
+  body.dark .card.right-ans{background:#1c3324}
+  body.dark .row button.check{background:#2f8f52}
+  /* night mode */
+  body.dark{background:#14171f;color:#e4e7ef}
+  body.dark .sub, body.dark .q, body.dark .legend{color:#9aa1b5}
+  body.dark .panel, body.dark .card{background:#1d212c;border-color:#323849}
+  body.dark .card{border-left-width:6px}
+  body.dark .cats button, body.dark .tools button{background:#262b38;color:#e4e7ef;border-color:#3a4155}
+  body.dark .cats button.on{background:#3d6fd1;border-color:#3d6fd1;color:#fff}
+  body.dark select, body.dark textarea{background:#14171f;color:#e4e7ef;border-color:#3a4155}
+  body.dark .bar{background:#323849}
+  body.dark table.sum th{background:#262b38}
+  body.dark table.sum th, body.dark table.sum td{border-color:#323849}
+  body.dark .chip{background:#22304d;color:#8fb0ff}
+  body.dark .chip.cat{color:#fff}
+  body.dark .wrong{color:#ff8a80}
+  body.dark .right{color:#7fd69a}
+  body.dark .why{color:#e0c9a6}
+  body.dark .ans{border-top-color:#3a4155}
+  body.dark .wrong::before, body.dark .right::before{color:#7d8498}
+  body.dark .row button{background:#3d6fd1}
+  body.dark a{color:#9fb8ff}
+  .night-btn{position:fixed;top:12px;right:12px;z-index:50;border:1px solid #888;border-radius:99px;padding:5px 12px;font:14px "Segoe UI","Microsoft JhengHei",sans-serif;cursor:pointer;background:#fff;color:#222;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+  body.dark .night-btn{background:#262b38;color:#e4e7ef;border-color:#3a4155}
+</style></head><body>
+<h1>Task 2 錯句訂正練習</h1>
+<p class="sub">來源：task2／Task2 Nikki.docx 裡老師的紅字批改（12 篇大作文＋中文論點大綱），以及食物浪費、犯罪坐牢 vs 工作、音樂共通語言、太空 vs 地球四篇的考官式批改。先看錯句，自己改寫或寫出問題在哪，再按「看答案」對照。打勾「已掌握」後會淡化；寫的內容與勾選會自動存在這台電腦的瀏覽器裡（請直接用 Chrome／Edge 開檔）。</p>
+
+<div class="panel">
+  <h2>錯誤類型</h2>
+  <div class="cats" id="cats"></div>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <label>文章：<select id="essay"></select></label>
+    <label><input type="checkbox" id="onlyTodo"> 只看未掌握</label>
+    <button id="openAll">全部展開答案</button>
+    <button id="closeAll">全部收起</button>
+    <button id="shuffle">隨機排序</button>
+    <button id="reset">清除我的紀錄</button>
+  </div>
+  <div class="tools" id="progressText"></div>
+  <div class="bar"><div id="progress"></div></div>
+</div>
+
+<details class="panel">
+  <summary><b>老師總評與你反覆出現的問題</b></summary>
+  <h2 style="margin-top:10px">你最常犯的六類小錯（老師整理）</h2>
+  <ul class="tight">
+    <li>① 單複數、可數／不可數（behaviour、art、clothing、support 不加 s）</li>
+    <li>② 主詞動詞一致（clothing suits、this helps）</li>
+    <li>③ 拼字（individuals、Western、different、white、countries）</li>
+    <li>④ 冠詞 a / an / the</li>
+    <li>⑤ 介系詞（dress in、on different occasions、play a role in）</li>
+    <li>⑥ 比較級（easier，不是 more easy）</li>
+    <li>＋ 單字之間的空格錯誤很頻繁（ca n be、cult ural）</li>
+  </ul>
+  <h2 style="margin-top:12px">內容與邏輯的共同問題</h2>
+  <ul class="tight">
+    <li>兩個問句的題目，常漏答其中一問。</li>
+    <li>一段塞太多不同中心，讀起來像清單。</li>
+    <li>常從 A 直接跳到 C，缺中間的「為什麼／怎麼會」。</li>
+    <li>例子只和主題有關，沒有真正證明上一句。</li>
+    <li>過度換字、用花俏大字，搭配反而不自然；老師多次提醒「AI 味太重」。</li>
+  </ul>
+  <h2 style="margin-top:12px">固定檢查法</h2>
+  <p style="font-size:14px;margin:4px 0">Topic sentence → Why? → What does this lead to? → Example（有用才放）→ 回扣題目。一句話一個點子，主詞＋動詞，越簡單越好。</p>
+  <h2 style="margin-top:12px">各篇老師總評</h2>
+  <ul class="tight" id="overall"></ul>
+</details>
+
+<details class="panel">
+  <summary><b>統計：每篇犯了哪類錯</b></summary>
+  <div id="sum" style="overflow-x:auto;margin-top:8px"></div>
+</details>
+
+<div id="list"></div>
+
+<script>
+const CATS={
+  T:{name:"審題與立場",tip:"漏答其中一問、離題、沒有選邊站、說 several reasons 卻只寫一點"},
+  L:{name:"邏輯與段落",tip:"缺 topic sentence、重複敘述、A 直接跳 C、例子對不上、點子沒延伸或沒回扣題目"},
+  W:{name:"用字與搭配",tip:"過度換字、模糊大字、中式英文、太口語、多餘的字"},
+  G:{name:"文法",tip:"單複數／可數、主謂一致、時態、被動、介系詞、冠詞、詞序、代名詞指代不清"},
+  M:{name:"拼字・空格・標點",tip:"拼字、單字間空格、逗號、大小寫、拼法前後不一致"}
+};
+const ESSAYS={
+  1:"Parenting｜父母給孩子一切",
+  2:"Robots｜機器人做家事與工作",
+  3:"Clothing｜西式服裝取代傳統服裝",
+  4:"Government｜年輕人擔任政府要職",
+  5:"Advertising｜廣告與商品銷量",
+  6:"Cooperation A｜國際合作：貿易 vs 環保",
+  7:"Cooperation B｜重大問題需要國際合作",
+  8:"Respect｜缺乏尊重與反社會行為",
+  9:"Museums｜博物館展本國 vs 外國藝術",
+  10:"Tourism｜遊客能否負責任",
+  11:"Consumer goods｜商品生產與環境",
+  12:"Cosmetic surgery｜整形手術",
+  13:"Crime｜教育預防犯罪",
+  14:"中文論點大綱｜ABC 邏輯練習",
+  15:"Food waste｜食物浪費的原因與解決（6.5）",
+  16:"Prison vs work｜罪犯坐牢 vs 強制工作（6.5）",
+  17:"Music｜音樂是人類的共通語言（6.5）",
+  18:"Space｜找外星生命 vs 解決地球問題（6.0）"
+};
+const OVERALL={
+  1:"點子過於重複、贅句過多；一句話一個點子、主詞＋動詞、越簡單越好。",
+  2:"結論段過於侷限；需寫得很針對性。",
+  3:"第二段寫得稍雜亂、論點不夠強、句子太長；單複數、拼字問題持續存在。",
+  4:"連結鏈非常微弱，塞了很多大字但論點不足。",
+  5:"① 沒有 topic sentence ② 代名詞不清楚 ③ 主詞不清楚。",
+  7:"整篇 AI 味過重，用了過多花俏寫法；重點仍出在點子；空格錯誤過於頻繁。",
+  8:"缺少 topic sentence；AI 味稍重，建議先用自己有限的文法書寫——原本寫得不錯，依靠 AI 反而會漏寫。",
+  9:"試著刪減贅字、贅句。寫得很好。",
+  10:"寫得很好，注意舉例問題，七分水準。",
+  15:"預估 6.5（TR 6／CC 7／LR 6／GRA 6）。結構清楚、兩問都有回答，原因寫得不錯；弱點是用字搭配、文法控制，以及解決方法不夠實際。簡單、實際、解釋清楚的方法，比野心大但推理弱的政策更有價值。",
+  16:"預估 6.5（TR 6／CC 7／LR 6／GRA 6）。結構清楚，「有工作 → 不再犯罪」的因果很有說服力，也沒把論點推太遠。最大問題是審題：題目比的是「坐牢」vs「不坐牢、改成強制工作」，你第二段卻寫成「在監獄裡學技能」。另外搭配詞不準（secure a skill、support their living cost）。",
+  17:"預估 6.5（TR 6／CC 7／LR 6／GRA 6；TR 判嚴一點可能 6.0）。結構清楚、會寫因果，但把「音樂是不是共通語言」寫成「音樂的優缺點」。點子其實夠（不受語言限制、跨文化歌曲），問題是挑選與發展。動筆前先問：我到底在同意／反對什麼？",
+  18:"預估 6.0（TR 6／CC 6／LR 6／GRA 6）。題目核心是「政府有限的錢該優先花在哪」，不是「找到外星生命的好壞」。立場清楚（優先解決地球問題），貧窮、環保兩個論點切題。問題：① 支持太空研究那段寫成「一好一壞」，好處又是「從外星帶回能源」、壞處是「外星人攻擊」，太假設、推太遠；應寫科學價值與技術應用。② 漏寫結論。③ 用字搭配：spend money in、those funding、allocate funding on、crime behaviours、the numbers of extinct animals。"
+};
+// [文章, 類型, 我寫的, 訂正, 為什麼]
+const DATA=[
+// 1 Parenting
+[1,"T","People have different perspectives about how much parents should provide for their children and how much their children can do.","改寫題目時只講題目的主題，不要自己加入「孩子能做多少」。","老師：小離題。Introduction 第一句要緊扣題目。"],
+[1,"T","I believe this definitely has several negative impacts on young people, resulting in the younger generation not having the ability to distinguish between needs and wants.","開頭要同時回答題目的兩個問句。","老師：沒回答到第二個問號。兩問題目在 Introduction 就要兩問都表態。"],
+[1,"G","…several negative impacts on young people, resulting in the younger generation not having the ability…","…several negative impacts on young people, which results in young people not being able to…","老師：指代不清，用 which results；the younger generation 要用複數、非指定。"],
+[1,"W","If children grow up in an environment that is built wrongly by parents…","If children grow up in an unhealthy environment created by their parents…","環境不會「建造」，wrongly 也不清楚是什麼錯。"],
+[1,"G","…they will have negative effects and detrimental influences in the long run.","…children could be negatively affected in the long run.","孩子不會「擁有」影響，要用被動；and 前後意思一樣，擇一即可。"],
+[1,"L","For example, children should follow the queue waiting for lunch, but spoiled pupils do not follow the sequence and cut the line.","刪掉後半句，例子要直接和「父母教育」有關。","老師：與前句意思重疊，此段和父母教育沒有直接關聯。"],
+[1,"W","…but this behavior is annoying to others.","…but this behaviour can annoy others.","用動詞 annoy 更直接。"],
+[1,"G","Since spoiled children's behaviors are hated by others…","Since spoiled children's behaviour…","behaviour 不可數，不加 s。"],
+[1,"L","…are hated by others…","刪除，或改成較溫和、且有新資訊的說法。","老師：過於強烈，且和前一句意思相同。"],
+[1,"G","…they hardly would build friendships…","…they would hardly build friendships…","詞序：助動詞 would 放在 hardly 前面。"],
+[1,"G","…lack socialization in their childhood and school time.","…in their childhoods and school years.","主詞是複數 they → childhoods；school time 改 school years。"],
+[1,"G","This may impact a child's personal development as they become an adult.","When they become adults, they might engage in criminal behaviour due to an unsupported personal development at an early age.","a child's 和 they 前後不一致，全部用複數。"],
+[1,"L","As parents overindulge their children, these children may become too self-centered because their parents continually fulfill their desires…","先寫一句 topic sentence 說出這段要證明什麼，再解釋；as 和 because 只留一個。","老師：缺少 topic sentence；連接詞太多，as 和 because 意思一樣，前後句子一樣。"],
+[1,"W","As a result, they may not only find it difficult to build good relationships but also be less willing to help others.","As a result, they may find it difficult to build good relationships and be less willing to help others.","老師：not only…but also 在這裡不建議用。"],
+[1,"W","If these kinds of people keep increasing…","If the number of such people keeps increasing…","「種類」不會上升，是人數上升。"],
+[1,"W","…people will support each other less…","（建議）…mutual support in society may weaken…","老師：中式英文。"],
+// 2 Robots
+[2,"G","People have different perspectives about robots which help individuals do a range of housework and jobs.","It is true that robots can help individuals do a range of housework and jobs. ／ …about whether robots can help…","老師：首句建議用 It is true that…；which 改 whether robots can。"],
+[2,"W","Although robots can make people's lives more convenient, I believe there are several negative influences.","Although robots can make our daily lives more convenient, I believe they have several negative influences.","people's 省略；there are 改 they have，主詞清楚。"],
+[2,"M","…humans have heavy dependency on robots such as vacuum robots…","…on robots, such as vacuum robots…","such as 前面加逗號。"],
+[2,"W","…automatic vacuum cleaners are very common that most families would buy at least one robot at home.","…automatic vacuum cleaners are so common that most families have one at home.","very…that ✗ → so…that；buy at least one robot 改 have one。"],
+[2,"W","…saving people's time to do more meaningful things.","…saving our time so we can do more meaningful things.",""],
+[2,"L","For example, when there is an infant at home, parents need to change a diaper or take care of their baby.","For example, when time is saved, parents can focus on taking care of their children rather than spending time doing tedious chores.","老師：太突兀、不連貫，例子要接回「省時間」。"],
+[2,"G","Compared with human manually assemble products, industrial robots not only manufacture them more efficiently but also have significantly higher production.","In addition, compared with humans, industrial robots can not only assemble products more efficiently but also significantly increase production.","compared with 後面接名詞；動詞要一致清楚。"],
+[2,"W","If the demand for smart machineries is constantly increasing…","If the demand for robots is constantly increasing…","老師：過度換字，machinery 也不可數。"],
+[2,"G","Firstly, people rely on those automatic vacuum cleaners, resulting in people losing basic abilities and decreasing opportunities for family interaction.","Firstly, when people rely on automatic vacuum cleaners, they might lose…","basic abilities 過度模糊；人不會 decrease，要說清楚是什麼減少。"],
+[2,"G","…doing housework is the way to encourage family relationships…","…doing housework is a way to encourage family relationships…","不是唯一方法 → a way。"],
+[2,"G","…whereas automatic robots finish all of the housework which may affect family bonding time.","…whereas when robots finish housework, it may lead to less family time.","非限定要加逗號；automatic、all of the 省略；這個點子可以直接當 Firstly。"],
+[2,"L","Secondly, with numerous industrial robots used by companies, this may cause pollution to air, soil and groundwater.","…air, soil and water pollution may be caused…（並且要解釋機器人為什麼造成污染）","老師：改成被動，而且此段沒有解釋。"],
+[2,"G","While we live in this polluted environment, it would have negative impacts on our health…","If we lived in this polluted environment, it would have negative impacts on our health…","假設語氣：If + 過去式 + would。"],
+[2,"G","…allow people to have higher quality of life…","…allow people to have a higher quality of life…","a higher quality of life 要冠詞。"],
+[2,"W","…over-reliance on robots may lead to influencing relationships between family members…","…may lead to the deterioration of relationships between family members…","lead to 後面接名詞，influencing 意思也太空。"],
+[2,"W","…may pose environmental issues and people's health.","…may pose environmental threats to our health.","pose a threat to 是固定搭配。"],
+// 3 Clothing
+[3,"G","This is an Western style…","This is a Western-style…","Western 子音開頭用 a；Western-style 當形容詞要連字號、W 大寫。"],
+[3,"G","…people are more likely to dress western style clothes…","…people are more likely to dress in Western-style clothes…","dress in ＋衣服，或直接用 wear。"],
+[3,"T","Although preserving traditional attire is crucial, I believe this offers a positive development for several reasons.","開頭先回答「為什麼會這樣」，再表態；this 要指清楚；offers 改 represents。","老師：沒回答到第一個問號（原因）；this 指什麼不清楚。"],
+[3,"W","…traditional clothing is not really practical to wear on a daily basis.","…traditional clothing is not particularly practical to wear on a daily basis.","really 太口語。"],
+[3,"W","…when I went to work, it was kind of weird to discover one of my colleagues wearing his traditional clothing…","For example, when I was at work, formal attire was required. However, one of my colleagues was wearing traditional clothing, which was seen as disrespectful in the workplace.","kind of weird 極不正式；例子要和「不實際」有關聯。"],
+[3,"G","…a range of the details of garments depend on intricate handiwork such as sewing skills.","…a range of details of these garments depend on intricate handiwork and advanced sewing skills.","the 省略；such as 後面沒有真正舉例。"],
+[3,"G","…the price of attire becomes too high for people to purchease.","…the prices of such attire become too high for people to afford.","price 複數、動詞跟著改；purchease 拼錯，「買不起」用 afford。"],
+[3,"G","Moreover, various traditional clothing uses animal fur…","Moreover, some traditional garments are made from animal fur…","various 只能接可數名詞；clothing 不可數。"],
+[3,"T","…uses animal fur, which may represent bravery but seriously harm innocent animals.","刪掉這個論點。","老師：意義不明；整理時也提到 animal fur 偏離主要問題。"],
+[3,"L","Body 1 同時寫了：不實穿＋價格貴＋動物毛皮。","一段只寫一個中心：Topic sentence → Explanation → Result → Example。","老師：一段有三個不同中心，讀起來像清單，不是推導。"],
+[3,"L","As for whether this is a positive development, I firmly believe western style clothing suit modern lifestyle better.","On the other hand, I believe Western-style clothing suits modern lifestyles better.","老師：As for… 這句沒有用處；firmly 省略。"],
+[3,"G","…western style clothing suit modern lifestyle better.","…Western-style clothing suits modern lifestyles better.","clothing 不可數視為單數 → suits；lifestyles 複數。"],
+[3,"G","…since western style clothing become dominant in modern society…","…since Western-style clothing has become dominant in modern society…","since 表示到現在的變化 → 現在完成式。"],
+[3,"G","…it is way more easy to get them such as online shopping and physical clothing store.","…it is much easier to get them through online shopping and physical clothing stores.","比較級 easier；way 太口語；such as 後面沒有東西可舉例 → through；stores 複數。"],
+[3,"G","…they can be mixed and matched in differect occasion.","…they can be worn on different occasions without compromising formality and comfort.","on occasions；occasions 複數；differect 拼錯。"],
+[3,"M","…with a basic combination: whilte t-shirt and jeans…","…with a basic combination: a white T-shirt and jeans…","white 拼字；T-shirt 的 T 大寫；加 a。"],
+[3,"G","…I can save my time to enjoy a leisurely breakfast…","…I can save time and enjoy a leisurely breakfast…","my 省略；to 改 and。"],
+[3,"G","…as western style dress is produced on a large scale, it offe an affordable price for people to buy.","As Western-style clothing is produced on a large scale, it is available at affordable prices.","it 主詞不明（衣服不會提供價格）；offers 拼錯；prices 複數。"],
+[3,"M","…a positive development for individauls to wear westetn style clothing more.","…a positive development for individuals to wear Western-style clothing more often.","拼字；more often 是「更常穿」，more 是「穿更多」。"],
+// 4 Government
+[4,"W","…I believe appointing young people to such positions…","…I believe appointing young adults to such positions…",""],
+[4,"W","…experienced seniors have some benefits for important positions in the government.","…experienced seniors can bring certain benefits when holding important positions in the government.","「有經驗的員工有優勢給職位」不通順。"],
+[4,"G","Firstly, with accumulating extensive experience…","Firstly, with accumulated extensive experience…","已經累積 → 過去分詞 accumulated。"],
+[4,"L","…they may have a better understanding of political procedures.","…they may have a better understanding of political procedures, leading to an increase in efficiency.","老師：好處？要寫出結果。"],
+[4,"W","Secondly, the experienced elderly would gain support…","Secondly, experienced employees would gain support…",""],
+[4,"L","…would gain support from different groups to some extent…","…would gain support, such as financial and administrative help, from different groups…","老師：to some extent 沒有實質資訊，要寫清楚是什麼支援。"],
+[4,"G","…which can implement policies more effectively.","…which can help the government implement policies more effectively.","which 指 support，支援本身不會執行政策。"],
+[4,"G","Lastly, as those experience, they consider issues from different perspectives.","Lastly, senior officials can work on issues from different perspectives, thereby coping with issues more easily.","老師：文法錯誤、單複數錯誤；they 是誰要寫出來。"],
+[4,"W","…experienced individuals handle disputes calmly leading to giving the public greater confidence in their native country.","…experienced government workers can handle disputes calmly, leading to greater public confidence.","加逗號；giving the public、in their native country 省略。"],
+[4,"G","On the other hand, employing vital positions for younger people brings several advantages.","On the other hand, employing younger people for vital positions brings several advantages.","employ 的受詞是人。"],
+[4,"G","When younger people take on a key role in the government, this can represent the views of younger generation…","When younger people take on key roles in the government, they can develop policies from a younger generation's perspective…","複數一致；this 不會代表意見。"],
+[4,"L","…such as housing affordability and job opportunities for younger people.","…such as housing affordability and job opportunities, helping ease the burdens of young people.","老師：好處？要寫出結果。"],
+[4,"G","As more members of younger generation involve in public affairs, this prevents government policies from becoming outdated…","As more members of the younger generation are involved in public affairs, this can prevent government policies from becoming outdated…","be involved in；can prevent 語氣較合理。"],
+[4,"L","…this prevents government policies from becoming outdated, which can help the government adapt…","補上原因：年輕人帶來創新想法、比較靈活，所以政策不會過時。","老師：連結薄弱，為什麼參與公共事務就能預防？"],
+[4,"L","…which would help build a more cohesive society without barriers between generations.","刪掉或拆開，先說清楚為什麼會更有凝聚力。","老師：連結斷裂、為何？整句太長，且和上一個點子是同一個延伸。"],
+[4,"G","…allowing them to hold important positions in government…","…important positions in the government…",""],
+// 5 Advertising
+[5,"L","It is often argued that the sales of famous consumer products are high, because those products are promoted heavily by advertisement instead of coming from the necessity of the public.","It is often argued that the high sales of well-known consumer products are due to powerful advertisements rather than consumers' real needs.","老師：句子過長。"],
+[5,"W","Although advertisements influence people's desire to purchase items, I agree with this view for some reasons.","I believe that advertisements encourage people to purchase items, and I agree with the view for two main reasons.","廣告影響的是人，不是慾望；「雖然…但是」前後不通順。"],
+[5,"L","Firstly, advertising has strongly influenced people's shopping habits.","The first reason why advertising has strongly influenced people's shopping habits is the rise of social media.","老師：需要 topic sentence，原句只是重複主題，沒有提出原因。"],
+[5,"G","There are various of social media using algorithms…","There are various social media platforms using algorithms…","various 直接接名詞；social media 不可數 → platforms。"],
+[5,"L","This allows customers to see advertisements based on what they search online, which may increase their desire to buy them.","刪掉前半句；them 要寫出是什麼。","老師：和上一句概念重複；them 是什麼？廣告嗎？"],
+[5,"L","This can encourage them to buy those products even if they do not really need them.","They might not be able to resist the urge to buy them even if they do not really need them.","老師：為什麼會鼓勵？要寫出機制。"],
+[5,"L","Secondly, advertisements can make people want to buy products because they want to follow popular trends.","The second reason for this phenomenon is that people tend to follow the latest trends.","缺 topic sentence；want to 省略；they 是誰？"],
+[5,"W","Companies would invite famous people to promote their products, which can attract their fans.","Companies would invite public figures to promote their products, which can attract these celebrities' fans.","famous people 改 public figures；their 是誰的？"],
+[5,"L","Also, they may believe that because of the same phone will make them feel more connected to their favourite celebrity.","刪掉 Also；把主詞寫清楚，例如 Fans may believe that owning the same phone makes them feel…","同一點子延伸不用 also；because of 後面只能接名詞；will 時態錯；they 是誰？"],
+[5,"L","As a result, they may buy new smartphones even if their current phones are still in good condition.","刪除。","老師：都是同一個點子，過度解釋；手機好壞和明星代言無關。"],
+[5,"W","…persuasive advertising plays a crucial role to boost customers to purchase products which are unnecessary.","…persuasive advertising plays a crucial role in influencing people to purchase products they do not need.","play a role in；boost 不能接人。"],
+// 6 Cooperation A
+[6,"G","…because some problems such as climate change cannot be solved by any single country.","…because problems such as climate change cannot be solved by any single country.","some 省略。"],
+[6,"W","If one country reduces its emission while the others still continue to pollute…","…while the others still continue to release pollutants…","emissions 也要複數。"],
+[6,"G","By implementing such a policy, the government can regulate the carbon emissions of their companies.","By implementing such a policy, governments can regulate carbon emissions released by local companies.","the government 和 their 不一致 → governments。"],
+[6,"W","As a result, global emissions can fall much more than if only one country acted alone.","As a result, global emissions could fall much more if all countries worked together.",""],
+[6,"M","By contrast, companies can trade witho ut government, but countries cannot protect the environment alone.","…without government intervention…（這句也可以刪）","空格錯誤；老師：此句稍嫌多餘。"],
+[6,"W","…although international cooperation truly helps businesses to trade…","…although international cooperation helps businesses to trade to some extent…","truly 省略。"],
+[6,"W","…I believe protecting the environment is a better value that no country can solve on its own.","…I believe protecting the environment is a more crucial benefit, as no country can solve environmental concerns on its own.",""],
+// 7 Cooperation B
+[7,"G","It is often argued that the majority of the critical issues are difficult to solve without national cooperation.","It is often argued that the majority of critical issues are difficult to solve without cooperation between nations.","the 省略；national 意思錯（變成「國內的」）。"],
+[7,"T","I agree that most of the problems need international collaboration to fix them for several reasons.","I agree that most problems need international collaboration to be addressed…","老師：你只提了一個點子、只有一個原因，卻寫 several reasons。"],
+[7,"M","While some problems ca n be solved by a country's own government…","While some minor problems can be solved by local authorities, other more severe issues require…","空格錯誤；a country's own government 改 local authorities。"],
+[7,"L","However, if the damage was a disastrous problem that the government no longer supported, this may lead to serious healthcare shortages and a lack of funds.","However, if the damage caused large-scale casualties which the local government was unable to respond to effectively, subsequent healthcare shortages and a lack of funds might be anticipated.","老師：為什麼？中間的連結被跳過了；政府不會「支援問題」。"],
+[7,"G","In this circumstance, national assistance can provide money supplies and medical care…","In this circumstance, international assistance could provide additional monetary aid and medical care…","national 語意錯；都是假設 → could；money supplies → monetary aid。"],
+[7,"L","…and the damaged home and communities can be rebuilt.","先交代家園為什麼會毀損，再寫可以重建。","老師：為什麼會發生？哪來的？"],
+[7,"M","…help counties become self-reliant again.","…help countries become self-reliant again.","拼字。"],
+[7,"W","Admittedly, by having international cooperation, critical problems can be tackled efficiently.","Having international cooperation can help countries tackle significant concerns efficiently.","老師：避免使用 AI 常用字（Admittedly）。"],
+[7,"G","If travellers who return home are infected, they would infect other people, resulting in their countries being also affected.","If travellers who return home were infected, they would infect other people, resulting in a potential widespread outbreak.","假設語氣用 were；後半句不通順。"],
+[7,"L","…causing the outbreak may become too serious before a vaccine is developed.","…a single country may not have enough resources, such as manpower, technology, and access to the sharing of data, to deal with sudden outbreaks, and this might make the situation uncontrollable.","causing 後面要接 to；老師：不通順且沒有關聯。"],
+[7,"G","Therefore, countries should share experts, technology and data, which shorten the time to develop a vaccine and slow the spread of the disease.","Therefore, global cooperation can help countries share knowledge, technology and data, which helps shorten the time… and slow the spread of the disease.","重點是國際合作；share experts 不自然；which 指整件事 → helps；什麼疾病要提到。"],
+[7,"M","international cooperation … international co-operation","全篇統一寫 cooperation。","老師：寫法需一致。"],
+[7,"L","這一段全部在寫疾病和疫苗。","說 most problems 就要提出不同的點子，不要一個例子寫到底。","老師：此點子到後面已經過於牽強。"],
+// 8 Respect
+[8,"W","I believe this phenomenon is attributed to several reasons…","I believe this phenomenon is attributed to several factors…","attributed to factors 搭配較自然。"],
+[8,"M","…to mitigat e t his issue.","…to mitigate this issue.","空格錯誤。"],
+[8,"L","One possible cause of this problem is social media, which influences how people view and react to others.","把下面「演算法只推薦相同觀點」那句接在這句後面，延伸這個點子。","老師：此點子未延伸；後面 algorithms 那句不連貫，應該和第一句合併。"],
+[8,"L","Having fewer opportunities for face-to-face interaction leads to developing weaker interpersonal skills.","…leads to weaker interpersonal skills, which makes people less respectful towards others.（要切回主題）","developing 省略；老師：未切回主題。"],
+[8,"L","In addition, as income inequality widens, rich people may struggle to understand the difficulties faced by poorer families.","可以刪除。","老師：這兩句連結稍斷。"],
+[8,"L","（段落結尾沒有總結）","All of the aforementioned examples show why people in modern society develop anti-social behaviour as well as disrespect towards others.","老師補上段落收尾，回扣題目。"],
+[8,"G","To tackle these issues, both the government and society should…","To tackle this issue, the government should…","單數一致；老師也標註 both…society 不清楚。"],
+[8,"G","Secondly, the governments should reduce income inequality…","Secondly, the government should reduce income inequality…","前面用單數，這裡也要單數。"],
+[8,"L","These measures could improve their living conditions and give them more opportunities to succeed.","再補一句說明這如何讓人更尊重他人。","老師：所以呢？"],
+[8,"W","As a result, this could improve people to treat others with greater consideration.","As a result, this could help people treat others with greater consideration.","improve 不能接人＋to V；help sb V。老師也說這句稍多餘。"],
+[8,"G","…the increased gap between rich and poor lead to less respect for others.","…the increased gap between the rich and the poor lead to less respect for others.","the rich / the poor 要加 the。"],
+// 9 Museums
+[9,"G","…whether art galleries and museums should exhibit more traditional artwork and decrease the artworks from other countries.","…exhibit more traditional artwork than artwork from other countries.","artwork 不可數；and decrease 改 than。"],
+[9,"G","…I disagree that museums should reduce foreign exhibits and decrease the opportunities of cultural exchange on arts.","…reduce the number of foreign exhibits and the opportunities for cultural exchange through art.","opportunities for；through art；art 不可數。"],
+[9,"G","…there are certain benefits to hosting more traditional cultural artworks in art galleries and museums.","…there are certain benefits to art galleries and museums hosting more exhibitions that display traditional cultural artworks.","主詞要清楚是誰在辦展。"],
+[9,"W","By displaying extra traditional artworks, the public can have access to understand their culture deeply and younger generations may…","By displaying traditional artworks, the public can have access to understand their culture, and younger generations may…","extra、deeply 省略；建議加逗號。"],
+[9,"W","…strengthen their sense of local cultural identity.","…strengthen their sense of local identity.","cultural 省略。"],
+[9,"G","Having this experience helps me become closer to local culture…","Having this experience helped me become closer to the local culture…","過去的經驗用過去式；加 the。"],
+[9,"M","…my teacher took our class to visit the national history museum.","…to visit the National History Museum.","專有名詞大寫；travelers 也統一成英式 travellers。"],
+[9,"G","However, foreign artworks offer valuable opportunities for learning and artistic exchange.","However, foreign artworks offer valuable opportunities to learn about different forms of art.",""],
+[9,"W","International artworks exhibitions give local residents easy access to a foreign culture, making them acquainted with different cultures without traveling abroad.","International art exhibitions give local residents easy access to foreign cultures, helping them gain a better understanding of different cultures without having to travel abroad.","art exhibitions；cultures 複數。"],
+[9,"W","…introduce local artists to unfamiliar techniques and material, which allows local arts to integrate foreign techniques into new forms of art.","…introduce local artists to foreign techniques and materials, which allows them to integrate what they have learnt into new forms of art.","materials 複數；arts → artists；避免重複 foreign techniques。"],
+[9,"M","…international airworks can encourage cult ural exchange…","…international art exhibitions can encourage cultural exchange…","airworks 拼錯；空格錯誤。"],
+// 10 Tourism
+[10,"G","…whether it is possible that tourists would take responsibility to preserve both culture and the environment…","…take responsibility for preserving both culture and the environment…","take responsibility for + V-ing。"],
+[10,"W","Although some individuals may not behave to some extent, I believe that responsible tourists still exist when they travel to different places.","…I believe that there are responsible tourists…",""],
+[10,"W","On the one hand, there are some certain reasons that some people visiting those cultural places cannot behave appropriately.","On the one hand, there are certain reasons why some people visiting those cultural places cannot behave appropriately.","some / certain 擇一；reasons why。"],
+[10,"G","…they might be reluctant to know how important are protecting the environment and causing the environmental issues…","…they might not know how important it is to protect the environment and prevent environmental issues.","間接問句語序：how important it is to…；causing 意思相反。"],
+[10,"L","…such as littering the food garbage in the national park which would deteriorate natural habitats.","For example, littering in national parks would damage natural habitats.（例子要接得上前一句）","老師：此例子和前面有點沒關聯。"],
+[10,"L","In addition, without sufficient knowledge about local customs, tourists may…","補充為什麼沒有足夠的知識，例如 due to a lack of cultural education in school。","老師：可補充一下為什麼沒有足夠的知識。"],
+[10,"W","…tourists may cause offence and disrespect for local traditions.","…tourists may offend local people and show disrespect for local traditions.",""],
+[10,"L","For example, some temples do not allow people to wear sneakers or shorts, but foreigners do not follow the rules and go into the temple, leading to cultural misunderstandings.","例子要符合前一句「缺乏當地習俗知識」：說明遊客因為不知道規定才穿錯。","老師：例子須符合前句。"],
+[10,"L","Finally, national parks can provide short educational videos before allowing visitors to enter protected areas.","補一句說明怎麼做到、為什麼有效。","老師：怎麼完成的？"],
+// 11 Consumer goods
+[11,"T","There is one reasons why the increasing number of customer products leads to environmental problems…","題目問 What are the causes，要寫出不只一個原因。","老師：單數錯；題目是 what are，不能只寫一個。"],
+[11,"W","…the production of customer goods is increasing…","…the production of consumer goods is increasing…","老師：過度換字；題目的 consumer goods 不要改。"],
+[11,"G","It is obvious that merchants would want to earn a substantial amount of money.","It is obvious that merchants want to earn a substantial amount of money.","要肯定語氣，配合後面時態。"],
+[11,"L","When they find that customers are more likely to buy one specific product, companies will try their best to increase the production.","When businesses have found that…, they will try their best to increase production.","老師：連結斷裂，merchants 和 companies 主詞要一致。"],
+[11,"W","…companies may require more industrial factories which may need to destroy natural habitats to construct and decrease the carbon emission.","…they may build more factories, which may destroy natural habitats as well as produce carbon emissions.","require 改 build；industrial 省略；加逗號；decrease 意思相反。"],
+[11,"W","As a result, these outcomes cause the environment to become worse such as global warming and damaged ecosystems.","The environment suffers considerable damage as a result of these factors, including global warming and ecosystem degradation.","become worse 改 deteriorate；舉例沒有對應。"],
+[11,"G","However, there are several approaches to tackle this environmental issue.","However, there are several approaches to tackling these environmental issues.","approach to + V-ing；issues 複數。"],
+[11,"G","…increase the tax on those companies who emit carbon dioxide.","…increase the tax on those companies which emit excessive carbon dioxide.","公司用 which。"],
+[11,"W","If those companies are charged a lot of money, they may start to find the solution to decrease their emission and be willing to develop their methods using renewable resources…","If those companies are heavily taxed, they may start to find solutions to decreasing their emissions and be willing to develop alternatives using renewable resources…","heavily taxed；emissions 複數；their methods 改 alternatives。"],
+[11,"G","Secondly, restricting important natural areas cannot be used by companies, which can prevent our natural environment from being destroyed.","（建議）Secondly, governments could stop companies from using important natural areas, which can prevent…","老師標出整句結構有問題：主詞和動詞接不起來。"],
+[11,"G","…promoting sustainable practices to the public allows them to have stronger environmental awareness to change their habits…","…allows them to have stronger environmental awareness, which can help change their habits…",""],
+[11,"W","…we can decrease the consumption of disposable tableware, which helps decrease the number of factories and saves natural habitats.","…we can reduce the consumption of disposable tableware, which helps reduce the number of factories producing such products.","decrease 改 reduce；and saves natural habitats 省略。"],
+[11,"W","…although profit motives would allow companies to construct more industrial factories…","（建議）…although profit motives drive companies to construct more factories…","老師：不是「允許」。"],
+[11,"G","…increasing the tax on carbon emission, restricting using areas, and educating the public…","…increasing the tax on carbon emissions, restricting the exploitation of natural habitats, and educating the public…",""],
+[11,"T","（另一篇森林題）What are the causes of this? → 只回答「吸收二氧化碳的樹林減少」","題目問為什麼會這樣，要舉出三個不同的原因。","老師：你知道應該用三個不同點子，但目前一次都沒用過。"],
+// 12 Cosmetic surgery
+[12,"G","It is true that having cosmetic surgeries has become more popular for individual s in recent years.","It is true that cosmetic surgeries have become more popular for individuals in recent years.","having 省略；individuals；空格錯誤。"],
+[12,"G","Although there are several reasons causing people to change their looks by plastic surgery…","Although there are several reasons why people change their looks through plastic surgery…","reasons why；through。"],
+[12,"G","The reason why people are willing to change their appearance is influenced by social media and unrealistic beauty standards in society.","The reasons why people are willing to change their appearance are social media and unrealistic beauty standards in society.","兩個原因 → reasons…are；influenced by 省略。"],
+[12,"W","At present, people would use their phone everyday and usually they scroll through social media…","At present, people use their phones every day and scroll through social media…","usually they 省略。"],
+[12,"W","As people want to be complimentary to others, they would consider conducting cosmetic procedures to advance their look.","As people tend to seek superficial validation from strangers, they would consider undergoing cosmetic procedures…","be complimentary 意思錯；undergo surgery 是固定搭配。"],
+[12,"W","…the majority of retouched photos make individuals look unrealistic, which people may not notice, leading them to pursue beauty…","…leading people to follow such beauty standards…","which people may not notice 省略；them 改 people。"],
+[12,"G","…a toxic trend which definitely would have negative impacts on society.","…a toxic trend which would definitely have negative impacts on society.","副詞放助動詞後面。"],
+[12,"W","…makes them forget that what matters most is learning.","…makes them forget that the current objective should be learning.",""],
+[12,"W","…if people have too many plastic surgeries…","…if people undergo too many plastic surgeries…",""],
+[12,"W","As the number of unhealthy individuals boosts significantly…","As the number of unhealthy individuals increases significantly…","boost 是及物動詞，數量自己上升用 increase。"],
+[12,"G","…although there are certain reasons that drive people to modify their appearance…","…although there are certain reasons why people modify their appearance…",""],
+// 13 Crime
+[13,"L","For example, my neighbour could not find a stable job, because he skipped high school. As a result, he did not learn professional skills in school, so he stole money from a bank in order to make ends meet.","例子要把前因後果交代清楚，並和「道德教育」連起來。","老師：故事前因後果未提出；而且這段在講職業技能，和開頭的道德教育沒接上。"],
+[13,"W","pressure on financial security","financial pressure","老師：過度花俏。"],
+[13,"L","they have financial pressure, so they have the issue of living costs","they cannot afford basic living costs","老師：重複敘述。"],
+// 15 Food waste
+[15,"W","…a substantial amount of food brought in supermarkets…","…a substantial amount of food bought in supermarkets…","brought 是 bring 的過去分詞，bought 才是 buy；這篇錯了兩次。food bought in supermarkets = food which is bought in supermarkets。"],
+[15,"W","Although there are certain reasons leading to this issue, …","There are several reasons for this problem, …","前後沒有對比，不需要 although。"],
+[15,"W","…this problem can be tackled by some measures.","…several measures can be taken to address it.","搭配是 take measures to tackle a problem。"],
+[15,"G","The reason why some people would waste a lot of food…","One reason why people waste food…","說明一般行為用現在簡單式，不要 would。"],
+[15,"W","…even if food is brought by themselves…","…even when they have paid for it themselves…","你要說的是「自己花錢買的」，不是「自己帶來的」。"],
+[15,"G","…is they do not appreciate food.","…is that they do not appreciate the value of food.","正式寫作保留 that 比較清楚。"],
+[15,"W","…people in well developed countries…","…people in developed countries…","developed countries 是固定說法。"],
+[15,"W","…have enough income and resources to afford their living cost.","…earn enough to cover their living costs.","living costs（複數）或 the cost of living。"],
+[15,"W","By having continuous quality of life, …","As a result of enjoying a comfortable standard of living, …","continuous quality of life 不是英文說法。quality of life 是整體幸福感；standard of living 才是物質生活水準。"],
+[15,"W","…people may forget to appreciate.","…people may begin to take food for granted.","appreciate 後面缺受詞；take something for granted = 習以為常而不珍惜，很多題目都能用。"],
+[15,"W","…they may order a lot of cuisines…","…they may order more dishes than they can finish.","cuisine 是「一種料理風格」（Italian cuisine）；一道道的菜是 dishes。"],
+[15,"W","…but do not consider that they may not finish all of them.","…without considering whether they can finish them.","意思對但太囉唆。"],
+[15,"W","…they may waste the food.","…much of the food may be left uneaten.","寫得更具體。"],
+[15,"W","Instead of evaluating how much they can eat…","Instead of estimating how much food they actually need…","這裡用 estimate 或 consider 比較自然。"],
+[15,"G","…buy food in shops and put food until they have expired…","…leave food in the fridge until it goes off.","put 一定要接地點；food 不可數，用 it 不用 they；go off = 食物壞掉。"],
+[15,"W","…there are two approaches that can be executed.","…there are two measures that could be taken.","approaches 用 adopt，measures 用 take／implement；execute 太花俏。"],
+[15,"W","…the government can impose laws to punish those people who waste a lot of food.","…the government could introduce regulations and impose penalties on people who waste a lot of food.","introduce laws／regulations；impose penalties／taxes／fines／restrictions。"],
+[15,"W","…people are reluctant to be punished…","…people would want to avoid financial penalties…","「想避免罰款」比「不情願被罰」自然。"],
+[15,"W","…think twice as they buy their ingredients and beverages.","…think twice before buying more food than they need.","固定用法：think twice before + V-ing。"],
+[15,"G","This can contribute to the declining number of wasted food.","This can contribute to a reduction in the amount of food wasted.","food 不可數 → amount，不是 number。"],
+[15,"W","With the limitation of food purchasing, …","By limiting the amount of food customers can purchase, …","名詞片語很生硬，改用 By + V-ing。"],
+[15,"W","…buy an excess amount of food…","…buy excessive amounts of food…","excessive amounts 較道地。"],
+[15,"W","…leading to people thinking how much food they should purchase.","…encouraging people to consider how much food they actually need.","結構可以但很累贅。"],
+[15,"G","Ultimately, it would prevent food from wasting.","Ultimately, it would prevent food from being wasted.","食物是「被浪費」→ prevent + 物 + from being + p.p.；主動是 prevent consumers from wasting food。"],
+[15,"G","…the lack of appreciation of food and miscalculate the amount of food…","…a lack of appreciation for food and poor estimates of how much is needed…","平行結構：and 前面是名詞片語，後面也要是名詞片語，不能接動詞。"],
+[15,"W","…are reasons for wasting food…","…are the causes of food waste…","更精簡。"],
+[15,"W","…imposing laws by the government…","…introducing government regulations…","impose 不接 laws。"],
+[15,"W","…are the best solutions.","…could be effective solutions.","沒有和其他方法比較過，不要說 the best。"],
+[15,"L","原因一：已開發國家的人收入足夠 → 生活水準高 → 不珍惜食物 → 點太多吃不完","補上中間一步：食物隨手可得、價格相對便宜，浪費一點對荷包影響不大，所以人們不在意浪費多少。","收入夠不代表一定會浪費，要補上中間的解釋。"],
+[15,"T","First of all, the government can impose laws to punish those people who waste a lot of food.","Local authorities could charge households according to the amount of food waste they produce, which could encourage consumers to plan their meals more carefully.","處罰本身沒錯，但要說明怎麼執行（怎麼監測家庭垃圾、怎麼區分可避免的浪費）。改成具體的「依廚餘量收費」較實際。"],
+[15,"T","Secondly, shops can limit the number of food items per individual.","Supermarkets could offer food in smaller quantities and avoid promotions that encourage customers to buy more than they need.","每個家庭需求不同（獨居、六口之家、一週採買一次），限購會讓負責任的消費者不便，也不一定減少浪費。"],
+[15,"L","兩個解決方法（處罰、限購）沒有對應前面的兩個原因。","原因一「不珍惜食物」→ 公眾教育，讓人了解浪費的金錢和環境成本；原因二「沒規劃就亂買」→ 鼓勵列購物清單、規劃餐點、提供小份量。","Causes + Solutions 題最重要：每個方法都要直接解決前面提出的原因。"],
+// 16 Prison vs compulsory work
+[16,"T","…whether those criminals who have better skills should be sent to work.","…whether offenders with useful skills should be required to work instead.","題目的對比是「坐牢」vs「不坐牢、改去工作」，要寫出 instead；better skills 太模糊 → useful skills。"],
+[16,"T","I believe allowing some criminals who have abilities to work brings more benefits.","I believe requiring some offenders with useful skills to work can bring more benefits.","allow = 允許（好像是福利）；題目 made to work = 強制 → require。"],
+[16,"T","If criminals can secure a valuable skill during prison time, they could use those practical skills when they return to society.","If offenders can develop valuable skills through compulsory work, they could use them to find employment after completing their sentences.","during prison time 變成在講「監獄職訓」，偏離題目的「用工作取代坐牢」。這是這篇 TR 只有 6 的主因。"],
+[16,"T","I believe the advantages of lawbreakers to work outweigh the advantages of sending them to prison.","Although imprisonment is necessary for dangerous criminals, I believe compulsory work is a more constructive form of punishment for minor offenders.","不用說「所有犯人都該去工作」：暴力犯就算有技能也該坐牢。有條件的立場（重罪坐牢、輕罪工作）更有說服力。"],
+[16,"L","It is essential for some talented criminals to work, since they could have opportunities to give back to society.","For example, offenders with experience in construction could be required to repair public buildings, allowing them to make amends for their wrongdoing.","essential 說得太強，又沒解釋「怎麼回饋社會」。加一個日常例子（修公共建築）就具體了。"],
+[16,"L","Lastly, as criminals are sent to prison, they would have a sense of awareness of what they have done…","刪掉這點，或補上：prisons can provide counselling and educational programmes that help offenders reflect on their actions.","光坐牢不一定會反省，要補上「怎麼做到」。第一段兩個強論點（保護大眾、嚇阻）就夠了。"],
+[16,"L","This also can reduce crime rate in the long run.","This could reduce the likelihood of reoffending in the long run.","你講的是「已經犯過罪的人」→ reoffending（再犯）比 crime rate 精準。"],
+[16,"W","People have different perspectives about whether criminals should go to jail…","People have different views about whether offenders should be sent to prison…","be sent to prison 比 go to jail 正式；views 較直接。"],
+[16,"W","…sending criminals to prison gives some benefits.","…sending offenders to prison has several benefits.","benefits 搭配 have／offer，不用 give。"],
+[16,"W","…if the government puts the lawbreakers into prison…","…if the government sends dangerous offenders to prison…","固定說法 send sb to prison。"],
+[16,"G","…this can prevent those criminals from harming the society, leading to a safer society.","…this can prevent them from harming the public, thereby improving public safety.","泛指社會不加 the（society）；society 重複兩次 → public safety。"],
+[16,"W","…when the public sees punishments on lawbreakers…","…when members of the public see offenders being punished…","see sb being punished；或 penalties imposed on sb。"],
+[16,"W","…it can remind the public to follow laws…","…it can encourage people to obey the law…","obey the law 是固定搭配；the law 單數泛指法律。"],
+[16,"W","…they would have a sense of awareness of what they have done…","…they may reflect on their actions…","a sense of awareness 太繞 → reflect on one's actions。"],
+[16,"W","…and have a chance to improve themselves.","…and have an opportunity to change their behaviour.","寫得更具體：改變行為。"],
+[16,"W","…there are more advantages in choosing those lawbreakers who have talents to work.","…there are more advantages to requiring offenders with useful skills to work.","advantages to + Ving；choosing 不是題目的意思（required）。"],
+[16,"W","…secure a valuable skill…","…acquire / develop valuable skills…","secure 接 employment／a job／funding；技能用 acquire／develop。"],
+[16,"G","…with being educated and having work experiences…","…by receiving training and gaining work experience…","with being 不自然 → by + Ving；work experience（工作經驗）不可數。"],
+[16,"W","…those criminals may be inspired to discover their interests.","…those offenders may discover their strengths and interests.","inspired to 多餘；strengths and interests 更完整。"],
+[16,"W","…find a job to support their living cost.","…find a job to cover their living costs. / …earn an honest living.","cover living costs（複數）；support 接 family／oneself。"],
+[16,"G","This also can reduce crime rate…","This could also reduce crime rates…","can also 語序；crime rate 單數要加 a／the，或用複數。"],
+[16,"G","…the advantages of lawbreakers to work…","…the advantages of requiring lawbreakers to work…","advantages of 後面接動名詞片語。"],
+[16,"W","Secondly, when the public sees punishments on lawbreakers, it can remind the public to follow laws as they do not want to be punished.","Secondly, prison sentences may act as a deterrent: people who fear losing their freedom may be less likely to break the law.","嚇阻 = act as a deterrent，犯罪題必背。"],
+[16,"W","criminals／lawbreakers／those criminals 一直換","整篇主要用 offenders","不用硬換同義字；offender 最適合講判刑與更生。"],
+// 17 Music as a universal language
+[17,"T","Although there are certain disadvantages, I believe music is the language which can communicate without boundaries.","Although people from different cultures may not always interpret music in the same way, I largely agree that it is a means of communication that transcends linguistic and cultural boundaries.","題目不是問音樂的缺點；讓步要針對「共通性」的限制（文化不同、理解不同）。"],
+[17,"T","On the one hand, music sometimes may cause some issues in relationships and society.","Admittedly, there are limitations to the universality of music.","反方段要挑戰「音樂是共通語言」，不是寫音樂造成的社會問題。"],
+[17,"T","…some music would spread antisocial concepts in their lyrics… which poses a society having security issues.","Furthermore, those who listen to songs in foreign languages may not fully understand the messages conveyed through their lyrics.","歌詞教壞小孩跟「是不是共通語言」無關；同樣講歌詞，改成「聽不懂外語歌詞」就切題。"],
+[17,"T","On the other hand, listening to the same kind of music can bring more benefits.","Nevertheless, I believe that music has a remarkable ability to express emotions and bring people together.","不是問好處多不多，是問音樂能不能跨語言溝通。"],
+[17,"T","In conclusion, although there are some disadvantages… I believe music can bring more benefits and help individuals stay motivated.","In conclusion, although the cultural significance of music may not always be universally understood, I believe that its ability to convey emotions and connect people makes it a universal language.","結論要回答「同不同意它是共通語言」，不是「好處比較多」。"],
+[17,"L","…resulting in having motivation to work hard and enhance their emotional well-being.","…helping them maintain an emotional connection with their cultural roots.","聽家鄉音樂 → 努力工作，中間沒解釋，也和題目無關。"],
+[17,"L","Since different people would have different favours about music, some individuals may have a fight…","Musical preferences are often shaped by cultural backgrounds, so a piece of music that is meaningful in one country may have little emotional significance elsewhere.","「品味不同 → 吵架」是缺點；「文化不同 → 理解不同 → 不一定共通」才是在挑戰題目。"],
+[17,"L","缺少的論點","Music can convey emotions without the need for words: a gentle melody may evoke sadness or calmness, whereas lively music may evoke happiness.","最直接支持「共通語言」的理由：不用語言就能傳達情緒。"],
+[17,"L","…introducing other people or even foreigners to your own favourite music is not difficult.","At international music festivals, people from different countries can enjoy the same performances and dance together despite their linguistic differences.","「不受語言限制」是你最強的點子 ✅，加一個簡單的日常例子（音樂節）就更有力。"],
+[17,"W","It is true that music has always been the universal language worldwide.","It is true that music has long been regarded as a universal language.","universal 已經包含 worldwide，重複。"],
+[17,"W","…different people would have different favours about music…","…people have different tastes in music / musical preferences vary…","favour = 幫忙、恩惠；喜好是 taste／preference。"],
+[17,"G","…may have a fight while they are arguing which styles of music are better.","…may get into arguments over which styles of music are better.","argue about／over something，要介系詞。"],
+[17,"W","As some groups of people may be arrogant about their tastes in music…","As some people may believe that their musical tastes are superior to those of others…","說得更精準。make fun of 用得對 ✅。"],
+[17,"G","This may have a negative impact on people's interaction.","This may have a negative impact on social interactions.","interaction 用複數或 social interaction。"],
+[17,"G","…some music would spread antisocial concepts in their lyrics…","…some songs may promote antisocial attitudes through their lyrics…","music 不可數，不能接 their；講歌詞用 songs。"],
+[17,"W","…but also make a negative impact on young people.","…but also have a negative impact on young people.","have an impact on，不用 make。"],
+[17,"W","…not mature enough to distinguish black and white…","…not mature enough to distinguish right from wrong…","「分辨是非黑白」直翻；英文是 distinguish right from wrong。"],
+[17,"G","…which poses a society having security issues.","…which could pose a threat to public safety.","pose a threat／risk／challenge to sth，不能 pose + 人 + Ving。"],
+[17,"G","Firstly, to those people who are introverted, they can use music as a topic to start a conversation.","Firstly, people who are introverted can use music as a conversation starter.","對某族群有好處用 for，不用 to；這裡直接當主詞最簡單。"],
+[17,"W","As music would not be limited by languages…","As music can transcend language barriers…","固定搭配：transcend／overcome language barriers；一般事實用 can 不用 would。"],
+[17,"G","…introducing other people or even foreigners to your own favourite music…","…introducing people from other countries to their favourite music…","前面寫 people，後面不能突然換成 your（人稱不一致）。"],
+[17,"G","Secondly, a substantial amount of songs are spread to a lot of countries.","Secondly, many songs become popular across the world.","songs 可數 → a number of；amount 只接不可數（食物浪費那篇也錯過）。"],
+[17,"W","People who listen to those songs are more willing to understand different cultures and languages.","Listeners may become more interested in learning about other cultures.","be interested in learning about 比 willing to understand 自然。broaden their horizons 用得很好 ✅。"],
+[17,"G","…as they hear the music which is coming from their hometown…","…when they hear music from their home country…","不需要進行式；music from their home country 就好。a sense of belonging 用得好 ✅。"],
+// 18 Space exploration vs problems on Earth
+[18,"T","On the one hand, spending money in searching for life on other planets may cause a benefit and a drawback.","On the one hand, searching for extraterrestrial life could contribute significantly to scientific advancement.","Discuss both views：第一段要寫「支持找外星生命的人」的理由，不是同一段一好一壞；壞處留到第二段用「錢有限、結果不確定」來比較。"],
+[18,"L","Firstly, if the government may have a possibility to discover a renewable resource in the other planets, this could possibly bring it back to the earth. …it might replace current electric power…","If scientists were to discover even the simplest forms of life on another planet, this could deepen our understanding of the origins of life.","題目是「找生命」不是「找資源」；從外星帶能源回地球取代電力，推太遠、太假設。科學價值才是最直接的理由。"],
+[18,"L","For example, people are not familiar with aliens. … If aliens are not welcome people, we may be attracted.","Furthermore, such research requires advanced technologies, some of which may have practical applications on Earth (e.g. instruments that detect microorganisms can be used in environmental research).","外星人攻擊太科幻、說服力低。換成「技術可用在地球上」：簡單、實際。"],
+[18,"L","（沒有結論段）","In conclusion, although searching for extraterrestrial life could contribute to scientific progress, I believe governments should prioritise poverty reduction and environmental protection, as these issues have a more direct impact on people's lives.","一定要留時間寫結論；沒結論 TR 會被扣。"],
+[18,"L","（沒有比較兩邊）","Given that government resources are limited, addressing these existing problems is likely to bring more immediate and tangible benefits than research whose outcomes remain uncertain.","題目本質是「錢有限要花在哪」，加一句比較，立場就有說服力。"],
+[18,"T","I believe the government should spend money on society.","I believe governments should prioritise addressing existing problems on Earth.","spend money on society 太模糊；直接用題目的對比：problems on Earth。"],
+[18,"W","…whether the government should spend money in order to find new life on other planets…","…whether governments should spend money on searching for life on other planets…","spend money on + N / Ving，不用 in；new life 的 new 多餘。"],
+[18,"G","…or whether they should use those funding to solve issues on earth.","…or whether they should use that funding to address problems on Earth.","funding 不可數 → that funding；地球當星球名要大寫 Earth。"],
+[18,"W","While finding new organisms in the universe has an advantage and a disadvantage…","While the search for extraterrestrial life has both advantages and disadvantages…","extraterrestrial life（外星生命）是這題關鍵字；both advantages and disadvantages。"],
+[18,"W","…may cause a benefit and a drawback.","…may offer certain benefits but also have drawbacks.","cause 接壞事（cause problems）；benefits 用 offer／bring。"],
+[18,"G","…if the government may have a possibility to discover a renewable resource in the other planets…","…if scientists were to discover a renewable energy resource on another planet…","if 子句不用 may；假設用 were to；在星球上用 on；the other planets → another planet；發現的是科學家，不是政府。"],
+[18,"G","…this could possibly bring it back to the earth.","…they might be able to bring it back to Earth.","主詞 this 不會「帶回」東西；could possibly 重複。"],
+[18,"W","…it might replace current electric power, leading to reducing carbon emissions, which are emitted by a lot of electric power factories.","…it might replace conventional energy sources, thereby reducing carbon emissions from power stations.","electric power factories → power stations；leading to reducing 彆扭 → thereby reducing。"],
+[18,"G","Since we do not know their language, it is hard for people to communicate with them.","If we encountered intelligent extraterrestrial beings, we might find it difficult to communicate with them because we would not understand their language.","還沒發生的事用假設語氣；we／people 人稱要一致。"],
+[18,"W","If aliens are not welcome people, we may be attracted.","If aliens were hostile towards humans, we might be attacked.","attracted（被吸引）≠ attacked（被攻擊）；不友善 = hostile towards。"],
+[18,"G","…several crucial problems which require funding to address on earth such as poverty…","…several crucial problems on Earth that require public funding, such as poverty…","on Earth 放在 problems 後面；such as 前加逗號。"],
+[18,"G","…to allocate funding on poverty.","…to allocate funding to poverty reduction programmes.","allocate funding to sth；錢不是給「貧窮」，是給「減貧計畫」。"],
+[18,"W","When the number of poor people increases, more people are suffering a worse quality of life.","When the number of people living in poverty increases, more people may experience poor living conditions.","suffer 後面接 from；用 people living in poverty 較委婉。"],
+[18,"W","This may lead to having crime behaviours such as stealing food or money.","This may drive some people to commit crimes, such as stealing food or money.","commit crimes；lead to having 彆扭；crime behaviours 不是英文說法（criminal behaviour）。"],
+[18,"W","…help those poor people and provide them with fundamental resources, which can prevent poor people from suffering.","…support people living in poverty and provide them with basic necessities, which can help alleviate financial hardship.","basic necessities（食物、住所）；alleviate hardship；poor people 重複兩次。"],
+[18,"G","…as a lot of natural environments are polluted, the government should find a way to preserve it…","…as many natural habitats have been damaged by pollution, governments should find a way to preserve them…","主詞複數 → 代名詞用 them；natural habitats 較精準。"],
+[18,"W","…before our mother earth completely deteriorates.","…before further environmental damage occurs.","mother earth 太口語、太情緒；deteriorate 誇張。"],
+[18,"G","It not only can protect the numbers of extinct animals, but also plant more trees provides more shade and helps mitigate extreme temperatures.","Such measures can not only protect endangered species from extinction but also help regulate local temperatures by providing more shade.","extinct = 已滅絕，救不回來 → endangered species；not only…but also 後面要平行（都接動詞）。"],
+[18,"W","…discovering new life in the universe may cause potential issues.","…discovering extraterrestrial life could create problems.","may 和 potential 都是「可能」，重複。"],
+[18,"L","For example, people are not familiar with aliens.","Little is known about extraterrestrial life, which may simply consist of microorganisms.","找到生命不代表找到能溝通的外星智慧生物；寫外星人太科幻。"],
+[18,"W","…in conclusion… environment problems…","…environmental problems…","形容詞要用 environmental。"],
+[18,"G","…spending money for discovering new life…","…spending money on the search for extraterrestrial life…","spend money on + N／Ving。"],
+[18,"L","Poverty → crime behaviours such as stealing food or money","Governments could provide disadvantaged families with access to food, housing, healthcare and education, which would have an immediate and tangible impact on people's lives.","貧窮一定導致犯罪？說太滿，也不需要。改善生活本身就足夠支持花錢，不用推到犯罪。"],
+[18,"W","finding new organisms／new life／aliens 混用","extraterrestrial life（外星生命）、intelligent extraterrestrial beings（外星智慧生物）","學起題目關鍵字，整篇統一。"],
+// 14 中文大綱
+[14,"T","I believe all sorts of education matter.","選一邊表態，例如 I believe … is more important.","老師：建議選邊站。"],
+[14,"T","有好有壞","選一邊表態。","老師：建議選邊站。"],
+[14,"T","I believe young people should be free to pursue their interests, but they should also consider their financial needs…","明確給出自己的意見和評論。","老師：選邊站，你要給出自我意見。"],
+[14,"L","長期而言，收入不穩定可能造成經濟壓力，降低生活品質，使他們難以維持財務","長期而言，收入不穩定可能造成經濟壓力，使失業率上升","老師：「收入不穩定」「難以維持財務」重複；生活品質不是重點。"],
+[14,"W","政府資助成人識字課程，可以幫助這些成年人獲得基本技能，改善就業機會","…增加就業機會","用字要精準。"],
+[14,"L","從小受教育可以讓年輕人更有機會變成有思考能力的人","寫出具體是什麼能力：思辨能力、數學能力…","老師：什麼思考能力？只有思考能力？"],
+[14,"L","因為無人駕駛的車壞掉時所造成的傷害可能比有人駕駛還高；沒人開車在意外發生時沒有人可以即時處理","寫出無人車「特有」的問題。","老師：普通車輛不會嗎？"],
+[14,"L","如果剩下的食物沒有被打包保存，餐廳或消費者就可能直接丟棄 → 當這種情況每天在大量餐廳發生時，就會累積成嚴重的食物浪費問題","刪掉第二句，或合併成一句。","老師：與上句重複；「沒有」改「無法」。"],
+[14,"L","當更多餐廳採取這種方式時，每天產生的剩食量可能逐漸下降","和上一句合併。","老師：點子重複。"],
+[14,"L","當主辦單位有足夠的資金舉辦及宣傳活動時，就有機會吸引更多民眾參與 → 隨著活動曝光度提高… → 如果活動能持續吸引觀眾…","第一步補「為什麼」；第二步和前句合併；刪掉第三步開頭的重複。","老師：為什麼？／跟前句合併／重複。"],
+[14,"L","當重大事件發生時，人們可以及時了解情況，並根據最新資訊做出適當決定","刪掉，和前一句重複。","老師：跟前句重複。"],
+[14,"L","網路新聞的即時性與便利性，可以為個人和社會帶來實際好處","寫出是什麼好處：資訊流通、資訊多樣化、讓更多人了解社會、資訊普及。","老師：個人？社會？什麼好處？"],
+[14,"L","當民眾更容易取得醫療服務及交通資源時，生活品質可能改善，並為國家的長期發展建立更好的基礎","具體寫出：壽命更長 → 勞動年限更長；交通方便 → 通勤時間縮短 → 工作時間增加。","老師：和前句沒有直接關聯，且有點模糊。"],
+[14,"L","適當的監禁制度可以保護公共安全，並確保嚴重犯罪者為自己的行為承擔法律責任","刪掉重複的前半句；說明為什麼只有監禁才算承擔責任。","老師：與前句重複；為什麼？逼他們工作也是承擔法律責任。"],
+[14,"T","對於犯下輕微罪行且不構成重大公共安全威脅的犯罪者，政府可以考慮安排社會勞動，而不是一律監禁","如果是有條件同意，要在第一段就指出。","老師：所以是有條件同意？"],
+[14,"L","如果博物館減少外國藝術作品，可能限制民眾接觸不同文化及藝術風格的機會","…進而導致藝術風格無法創新、變得單一。","老師補上結果。"],
+[14,"L","這些作品可以呈現過去的生活方式、藝術技巧及文化價值，使年輕世代更容易了解本國的歷史與傳統","刪掉後半句。","老師：與前句重複。"],
+[14,"L","當更多人重視傳統藝術時，社會可能更願意支持文化保存、藝術教育及相關傳承活動","補上最後的結果，回扣題目。","老師：所以呢？"],
+[14,"L","然而，保存本國文化並不代表必須減少外國藝術的展示。博物館可以同時推廣本國傳統藝術…","刪掉，和第二段概念相同。","老師：與第二段概念相似，且重複敘述此段重點。"],
+[14,"L","因此，即使部分遊客可能忽視文化規範，也不能因此認為所有人都無法成為負責任的遊客","結論要接著這段的內容推出來。","老師：跟你這段講的完全沒有關聯。"],
+[14,"L","遊客可以透過遵守自然景點的環境保護規定，減少旅遊活動對當地環境造成的負面影響；例如避免亂丟垃圾、減少使用一次性塑膠用品","先寫為什麼有人做不到，再寫怎麼做；一次性塑膠也要說為什麼。","老師：為什麼有人做不到？為什麼？"],
+[14,"L","由於違規可能帶來額外成本，企業會有更強的誘因遵守環境規範 → 如果這些規定能有效執行，就能減少森林砍伐 → 完善的環境法規可以減少商品生產對森林造成的破壞","三步都在講同一件事，換成不同的點子：降低工廠開發、做好垃圾分類、找到替代方案。","老師：重複敘述且離題。"],
+[14,"L","這種比較可能使人們對自己的外貌產生不滿，甚至感到焦慮或缺乏自信","刪掉「不滿」這段重複，直接寫焦慮與缺乏自信。","老師：重複敘述。"],
+[14,"L","當整形手術的增加主要受到社會壓力推動時，這可能是一種負面的社會發展","寫出是哪方面負面：審美變得單一、失去多樣性；也不要忽略科技發展這個原因。","老師：什麼方面？為什麼？"],
+[14,"L","當年輕人能根據興趣選擇工作時，他們可以透過實際工作經驗了解自己的優勢 → 有助於找到符合興趣的工作，而不是被迫從事缺乏熱情的職業","刪掉「實際」；最後半句不要寫在這段。","老師：重點不是實際；後半句不應寫在這段，和你第一段論點牴觸。"],
+[14,"L","當收入不足以負擔基本開銷時，他們可能需要削減其他支出，或承受額外的經濟壓力 → 如果經濟不穩定持續存在，就可能影響生活品質及長期規劃","刪掉「削減支出」和重複的經濟壓力；最後寫出具體會怎麼樣。","老師：多餘／重複敘述／會怎麼樣？"]
+];
+
+const KEY="task2-error-practice-v1";
+let store={};
+try{store=JSON.parse(STORE.getItem(KEY)||"{}")}catch(e){}
+const save=()=>{try{STORE.setItem(KEY,JSON.stringify(store))}catch(e){}};
+let curCat="ALL";
+const list=document.getElementById("list");
+
+const catsEl=document.getElementById("cats");
+function count(c){return DATA.filter(d=>c==="ALL"||d[1]===c).length}
+[["ALL","全部"],...Object.entries(CATS).map(([k,v])=>[k,v.name])].forEach(([k,name])=>{
+  const b=document.createElement("button");
+  b.textContent=`${name}（${count(k)}）`;b.dataset.k=k;
+  if(k==="ALL")b.classList.add("on");
+  b.onclick=()=>{curCat=k;[...catsEl.children].forEach(x=>x.classList.toggle("on",x===b));apply()};
+  catsEl.appendChild(b);
+});
+document.getElementById("legend").innerHTML=Object.entries(CATS).map(([k,v])=>`<div><span class="chip cat c-${k}">${v.name}</span> ${v.tip}</div>`).join("");
+document.getElementById("overall").innerHTML=Object.entries(OVERALL).map(([k,v])=>`<li><b>${ESSAYS[k]}</b>：${v}</li>`).join("");
+
+const sel=document.getElementById("essay");
+sel.innerHTML=`<option value="ALL">全部文章</option>`+Object.entries(ESSAYS).map(([k,v])=>`<option value="${k}">${k}. ${v}（${DATA.filter(d=>d[0]==k).length}）</option>`).join("");
+sel.onchange=apply;
+document.getElementById("onlyTodo").onchange=apply;
+
+(function(){
+  let h="<table class='sum'><tr><th>文章</th>"+Object.values(CATS).map(c=>`<th>${c.name}</th>`).join("")+"<th>合計</th></tr>";
+  Object.entries(ESSAYS).forEach(([k,v])=>{
+    const rows=DATA.filter(d=>d[0]==k);
+    h+=`<tr><td>${k}. ${v}</td>`+Object.keys(CATS).map(c=>{const n=rows.filter(d=>d[1]===c).length;return `<td>${n||""}</td>`}).join("")+`<td><b>${rows.length}</b></td></tr>`;
+  });
+  h+="<tr><td><b>合計</b></td>"+Object.keys(CATS).map(c=>`<td><b>${DATA.filter(d=>d[1]===c).length}</b></td>`).join("")+`<td><b>${DATA.length}</b></td></tr></table>`;
+  document.getElementById("sum").innerHTML=h;
+})();
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+DATA.forEach((d,i)=>{
+  const [es,cat,wrong,right,why]=d;
+  const st=store[i]||{};
+  const el=document.createElement("div");
+  el.className=`card b-${cat}`+(st.done?" done":"");
+  el.dataset.i=i;el.dataset.cat=cat;el.dataset.essay=es;
+  const typable=!/[\u3400-\u9fff\u3010\u3011]/.test(right);
+  const hint=typable?"打出訂正後的句子，Enter 檢查…":"這句的問題在哪？可以怎麼改？";
+  el.innerHTML=`<div class="meta"><span class="chip">#${i+1}</span><span class="chip">${es}. ${ESSAYS[es]}</span><span class="chip cat c-${cat}">${CATS[cat].name}</span></div>
+  <div class="wrong">${esc(wrong)}</div>
+  <textarea placeholder="${hint}">${esc(st.text||"")}</textarea>
+  <div class="row">${typable?'<button class="check">檢查</button>':''}<button class="toggle">看答案</button><label><input type="checkbox" class="done" ${st.done?"checked":""}> 已掌握</label>${typable?'<span class="kbd">Enter 檢查，再按 Enter 下一題（Shift+Enter 換行）</span>':''}</div>
+  <div class="res"></div>
+  <div class="ans"><div class="right">${esc(right)}</div>${why?`<div class="why">${esc(why)}</div>`:""}</div>`;
+  el.querySelector("textarea").oninput=e=>{store[i]={...(store[i]||{}),text:e.target.value};save()};
+  el.querySelector(".toggle").onclick=e=>{const a=el.querySelector(".ans");a.classList.toggle("show");e.target.textContent=a.classList.contains("show")?"收起答案":"看答案"};
+  if(typable){
+    const ta=el.querySelector("textarea");
+    el.querySelector(".check").onclick=()=>{checkCard(el,right)&&(ta.dataset.checked=ta.value)};
+    ta.addEventListener("keydown",e=>{
+      if(e.key!=="Enter"||e.shiftKey||e.isComposing)return;
+      e.preventDefault();
+      if(ta.dataset.checked===ta.value){nextCard(el);return}
+      if(checkCard(el,right))ta.dataset.checked=ta.value;
+    });
+  }
+  el.querySelector(".done").onchange=e=>{store[i]={...(store[i]||{}),done:e.target.checked};save();el.classList.toggle("done",e.target.checked);apply()};
+  list.appendChild(el);
+});
+
+// ---------- 打字檢查 ----------
+const norm=x=>x.toLowerCase().replace(/[’‘]/g,"'").replace(/[“”"….,;:!?()（）]/g," ").replace(/\s+/g," ").trim();
+const words=x=>norm(x).split(" ").filter(Boolean);
+function lcs(a,b){
+  const n=a.length,m=b.length,d=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)d[i][j]=a[i]===b[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
+  const ma=new Array(n).fill(false),mb=new Array(m).fill(false);let i=0,j=0;
+  while(i<n&&j<m){if(a[i]===b[j]){ma[i]=mb[j]=true;i++;j++}else if(d[i+1][j]>=d[i][j+1])i++;else j++}
+  return [ma,mb];
+}
+function checkCard(el,right){
+  const user=words(el.querySelector("textarea").value);
+  if(!user.length)return false;
+  const ans=words(right),[ma,mb]=lcs(ans,user);
+  const hit=ma.filter(Boolean).length,extra=mb.filter(x=>!x).length;
+  const perfect=hit===ans.length&&extra===0,score=hit/ans.length-extra*0.05;
+  const verdict=perfect?'<span class="ok">✅ 完全正確</span>':score>=0.85?'<span class="half">🟡 差一點</span>':'<span class="no">❌ 再試一次</span>';
+  el.querySelector(".res").innerHTML=verdict+(perfect?'':
+    `<br><span class="lbl">你打的</span>${user.map((w,i)=>`<span class="${mb[i]?'w-ok':'w-extra'}">${esc(w)}</span>`).join(" ")}`+
+    `<br><span class="lbl">答案</span>${ans.map((w,i)=>`<span class="${ma[i]?'w-ok':'w-miss'}">${esc(w)}</span>`).join(" ")}`);
+  el.classList.toggle("right-ans",perfect);
+  const a=el.querySelector(".ans");a.classList.add("show");el.querySelector(".toggle").textContent="收起答案";
+  return true;
+}
+function nextCard(el){
+  let n=el.nextElementSibling;
+  while(n&&(n.classList.contains("hide")||!n.querySelector(".check")))n=n.nextElementSibling;
+  if(n){n.querySelector("textarea").focus();n.scrollIntoView({block:"center",behavior:"smooth"})}
+}
+function apply(){
+  const c=sel.value,todo=document.getElementById("onlyTodo").checked;
+  let shown=0;
+  [...list.children].forEach(el=>{
+    const i=el.dataset.i,ok=(curCat==="ALL"||el.dataset.cat===curCat)&&(c==="ALL"||el.dataset.essay===c)&&(!todo||!(store[i]||{}).done);
+    el.classList.toggle("hide",!ok);if(ok)shown++;
+  });
+  const done=Object.values(store).filter(s=>s.done).length;
+  document.getElementById("progressText").textContent=`顯示 ${shown} 題｜已掌握 ${done} / ${DATA.length}`;
+  document.getElementById("progress").style.width=(done/DATA.length*100)+"%";
+}
+document.getElementById("openAll").onclick=()=>list.querySelectorAll(".card:not(.hide)").forEach(el=>{el.querySelector(".ans").classList.add("show");el.querySelector(".toggle").textContent="收起答案"});
+document.getElementById("closeAll").onclick=()=>list.querySelectorAll(".card").forEach(el=>{el.querySelector(".ans").classList.remove("show");el.querySelector(".toggle").textContent="看答案"});
+document.getElementById("shuffle").onclick=()=>{const a=[...list.children];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}a.forEach(x=>list.appendChild(x))};
+document.getElementById("reset").onclick=()=>{if(confirm("確定清除所有訂正句與勾選？")){store={};save();location.reload()}};
+apply();
+</script>
+<button class="night-btn" id="nightBtn">🌙 夜間模式</button>
+<script>
+// night mode：和其他 Task 2 頁共用設定；沒選過就跟系統
+(function(){
+  const K = "task2-night-mode", b = document.getElementById("nightBtn");
+  const set = on => { document.body.classList.toggle("dark", on); b.textContent = on ? "☀️ 日間模式" : "🌙 夜間模式"; };
+  let saved = null; try { saved = STORE.getItem(K); } catch(e) {}
+  set(saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+  b.addEventListener("click", () => { const on = !document.body.classList.contains("dark"); set(on); try { STORE.setItem(K, on ? "dark" : "light"); } catch(e) {} });
+})();
+</script>
+
+<style>.night-btn,#mode{display:none!important}</style>
+<script>
+// 分頁橋接：連結交給外層筆記本處理
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-essay],a[data-tab],a[data-top]'); if (!a) return;
+  e.preventDefault();
+  if (a.dataset.top) { window.scrollTo(0,0); return; }
+  if (window.parent !== window && parent.openTab) parent.openTab(a.dataset.tab || 'notebook', a.dataset.essay);
+});
+</script>
+</body></html></template>
+<template id="tpl-phrases"><!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Task 2 每篇必背</title><script>/* 分頁共用外層筆記本的儲存空間，舊進度才讀得到 */var STORE=(function(){try{if(window.parent!==window){var p=parent.localStorage;p.length;return p}}catch(e){}try{localStorage.length;return localStorage}catch(e){}return null})();</script><style>
+  :root{
+    --bg:#f6f7fb; --card:#fff; --ink:#1f2433; --muted:#6b7285; --line:#e3e6ef;
+    --red:#c62828; --redbg:#fde7e7; --green:#1b7f3b; --greenbg:#e3f6e8;
+    --blue:#2457c5; --bluebg:#e8efff; --amber:#9a6200; --amberbg:#fff4dc;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,"Segoe UI","Microsoft JhengHei",sans-serif}
+  header{background:#1f2433;color:#fff;padding:22px 24px}
+  header h1{margin:0 0 4px;font-size:22px}
+  header p{margin:0;color:#c9cede;font-size:14px}
+  header a{color:#9fb8ff}
+  main{max-width:920px;margin:0 auto;padding:20px 18px 80px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+  h2{margin:0;font-size:19px}
+  h3{margin:14px 0 6px;font-size:15px;color:var(--muted)}
+  .note{font-size:13px;color:var(--muted)}
+
+  .bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .bar input[type=search]{flex:1;min-width:180px;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit}
+  .bar select{border:1px solid var(--line);border-radius:8px;padding:7px 8px;font:inherit;background:#fff}
+  .bar label{font-size:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;user-select:none}
+  .bar .count{font-size:13px;color:var(--muted)}
+
+  .essay{border-top:4px solid var(--blue)}
+  .essay.teacher{border-top-color:var(--amber)}
+  .ehead{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;cursor:pointer;user-select:none}
+  .ehead h2::before{content:"▼";font-size:13px;color:var(--muted);margin-right:8px;display:inline-block;transition:transform .15s}
+  .essay.collapsed .ehead h2::before{transform:rotate(-90deg)}
+  .essay.collapsed .body{display:none}
+  .tag{font-size:12px;background:var(--bluebg);color:var(--blue);border-radius:99px;padding:1px 9px;margin-left:6px;white-space:nowrap}
+  .essay.teacher .tag.src{background:var(--amberbg);color:var(--amber)}
+  .meta{font-size:13px;color:var(--muted)}
+
+  .item{display:flex;gap:10px;align-items:flex-start;border-bottom:1px dashed var(--line);padding:7px 2px}
+  .item:last-child{border-bottom:0}
+  .item .txt{flex:1}
+  .item .en{display:block}
+  .item .en b{color:var(--blue)}
+  .item .zh{display:block;font-size:14px;color:var(--muted)}
+  .item.sent .en{font-style:italic}
+  .star{border:0;background:none;font-size:18px;cursor:pointer;color:#c3c8d6;padding:0 2px;line-height:1.4}
+  .item.known .star{color:#e0a400}
+  .item.known .en{color:var(--muted)}
+  .item.known .en b{color:var(--muted)}
+  ul.pts{margin:4px 0 0;padding-left:20px}
+  ul.pts li{margin:3px 0}
+  ul.pts b{color:var(--red)}
+
+  /* quiz mode: hide English until clicked */
+  body.quiz .item .en{filter:blur(6px);cursor:pointer;transition:filter .15s}
+  body.quiz .item.reveal .en{filter:none}
+  body.quiz .item .zh{color:var(--ink);font-size:15px}
+  .typebox{display:none;margin-top:6px}
+  body.quiz .typebox{display:block}
+  .typebox input{width:100%;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font:inherit;font-size:15px;background:var(--bg);color:var(--ink)}
+  .typebox input:focus{outline:2px solid var(--blue);border-color:transparent}
+  .typebox .res{display:block;font-size:14px;margin-top:4px}
+  .res .ok{color:var(--green);font-weight:700}.res .half{color:var(--amber);font-weight:700}.res .no{color:var(--red);font-weight:700}
+  .res .w-ok{color:var(--green)}
+  .res .w-miss{color:var(--red);font-weight:700;text-decoration:underline}
+  .res .w-extra{color:var(--red);text-decoration:line-through}
+  .res .lbl{color:var(--muted);font-size:12px;margin-right:4px}
+  .item.right-ans{background:var(--greenbg);border-radius:8px}
+  body.hideKnown .item.known{display:none}
+  .hidden{display:none!important}
+  .topics{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}
+  .topics button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:3px 11px;font:inherit;font-size:14px;cursor:pointer}
+  .topics button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  body.dark .topics button.on{color:#14171f}
+  .topics button small{opacity:.7;margin-left:2px}
+  .group-h{margin:22px 4px 8px;font-size:18px;display:flex;align-items:baseline;gap:8px}
+  .group-h small{font-size:13px;color:var(--muted);font-weight:400}
+  .tag.sub{background:transparent;border:1px solid var(--line);color:var(--muted)}
+  /* night mode */
+  body.dark{--bg:#14171f; --card:#1d212c; --ink:#e4e7ef; --muted:#9aa1b5; --line:#323849;
+    --red:#ff8a80; --redbg:#3a1f22; --green:#7fd69a; --greenbg:#1c3324;
+    --blue:#8fb0ff; --bluebg:#22304d; --amber:#f2c46b; --amberbg:#3a2f18}
+  body.dark header{background:#0d0f15}
+  body.dark .bar input[type=search], body.dark .bar select, body.dark .bar label{background:var(--card);color:var(--ink);border-color:var(--line)}
+  body.dark .star{color:#4a5166}
+  .modebtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;font-size:14px}
+  .top{float:right;font-size:13px;color:var(--muted);text-decoration:none;font-weight:400}
+</style></head><body>
+<header>
+  <h1>IELTS Task 2 每篇必背：搭配詞・句子・用法</h1>
+  <p>從每篇作文的高分範文挑出最值得記的。★ = 已記住（存在這台電腦的瀏覽器）。完整批改看 <a href="#" data-tab="notebook">作文批改筆記本</a> 分頁。</p>
+</header>
+<main>
+
+<div class="bar">
+  <input type="search" id="q" placeholder="搜尋英文或中文，例如 funds、壓力、pose">
+  <select id="sel"><option value="">全部文章</option></select>
+  <label><input type="checkbox" id="quiz"> 測驗模式（看中文、自己打英文，Enter 檢查）</label>
+  <label><input type="checkbox" id="hideKnown"> 隱藏已記住</label>
+  <label><input type="checkbox" id="byTopic" checked> 依主題分組</label>
+  <button class="modebtn" id="mode">🌙 夜間模式</button>
+  <span class="count" id="count"></span>
+</div>
+
+<div class="topics" id="topics"></div>
+<div id="list"></div>
+
+</main>
+<script>
+// 每篇：col = 搭配詞 [英文, 中文]；sent = 必背句子 [英文, 中文]；pts = 語言重點／用法
+const ESSAYS = [
+{id:"all", no:"跨篇萬用", title:"🌟 萬用：哪一題都能用", topic:"萬用", tags:[], col:[
+ ["<b>channel funds into</b> reforestation and environmental conservation initiatives","把資金投入造林與環境保育計畫"],
+ ["<b>allocate funding to</b> poverty reduction programmes","撥款給減貧計畫"],
+ ["<b>place additional pressure on</b> healthcare systems / the environment","對醫療體系／環境造成額外壓力"],
+ ["<b>pose a threat to</b> public safety","對公共安全構成威脅"],
+ ["<b>come at the expense of</b> environmental protection","以犧牲環境保護為代價"],
+ ["<b>address the underlying causes of</b> the problem","處理問題的根本原因"],
+ ["<b>make more informed decisions</b>","做出更明智的決定"],
+ ["<b>bring more immediate and tangible benefits</b>","帶來更立即、具體的好處"]
+],sent:[
+ ["<b>Given that</b> public resources are limited, governments should prioritise projects that offer more immediate benefits.","既然公共資源有限，政府應優先處理效益更立即的計畫。"],
+ ["Money spent on X <b>could otherwise be used to</b> improve healthcare and education.","花在 X 的錢本來可以用來改善醫療和教育。"],
+ ["<b>While</b> X is necessary for …, Y <b>may be more beneficial for</b> …","雖然 X 對…是必要的，但 Y 對…可能更有益。（Discuss both views 有條件立場）"],
+ ["<b>Those who</b> genuinely enjoy their work <b>are more likely to</b> remain motivated.","真正喜歡工作的人比較可能保持動力。"],
+ ["Young people should be free to pursue their ambitions, <b>provided that</b> they have realistic expectations.","年輕人應該能自由追求志向，前提是他們有務實的期待。"]
+],pts:[
+ "論點三步就停：<b>因為 → 所以 → 因此</b>，對個人的影響就夠了，不用推到國家",
+ "動筆前先問：<b>我到底在同意什麼？</b>（主題 ≠ 主張）",
+ "只用有把握的搭配；沒把握的長句就拆成兩句"
+]},
+
+{id:"space-life", no:"第9篇", title:"Space vs Earth（找外星生命 vs 解決地球問題）", topic:"政府", tags:["環境", "科技"], col:[
+ ["<b>channel funds into</b> reforestation and environmental conservation initiatives","把資金投入造林與環境保育計畫"],
+ ["<b>allocate funding to</b> poverty reduction programmes","撥款給減貧計畫"],
+ ["<b>divert funds away from</b> essential services","把資金從必要服務挪走"],
+ ["<b>give priority to</b> more pressing social and environmental issues","優先處理更迫切的社會與環境問題"],
+ ["<b>protect endangered species from extinction</b>","保護瀕危物種免於滅絕"],
+ ["<b>contribute significantly to</b> scientific advancement","大幅促進科學進步"],
+ ["have <b>practical applications</b> on Earth","在地球上有實際應用"],
+ ["research <b>whose outcomes remain uncertain</b>","結果仍不確定的研究"]
+],sent:[
+ ["<b>Given that</b> government resources are limited, addressing existing problems is likely to bring more immediate and tangible benefits than investing heavily in research whose outcomes remain uncertain.","既然政府資源有限，解決現有問題可能比大量投資結果不確定的研究，帶來更立即具體的好處。"],
+ ["Money spent on space exploration <b>could otherwise be used to</b> improve healthcare, education and public infrastructure.","花在太空探索的錢，本來可以用來改善醫療、教育和公共建設。"],
+ ["<b>If scientists were to discover</b> even the simplest forms of life on another planet, this could deepen our understanding of the origins of life.","如果科學家在其他星球發現哪怕最簡單的生命，也能加深我們對生命起源的了解。"]
+],pts:[
+ "spend money <b>on</b>｜allocate funding <b>to</b>｜channel funds <b>into</b>｜invest <b>in</b>｜divert funds <b>away from</b>",
+ "extinct（已滅絕）≠ <b>endangered</b>（瀕臨絕種）",
+ "還沒發生的事用假設：If scientists <b>were to</b> discover …, this <b>could</b> …",
+ "政府花錢題 = 比較優先順序（錢有限），不是列優缺點"
+]},
+
+{id:"music", no:"第8篇", title:"Music: universal language（音樂是共通語言）", topic:"文化", tags:[], col:[
+ ["a means of communication that <b>transcends linguistic and cultural boundaries</b>","超越語言與文化界線的溝通方式"],
+ ["<b>evoke powerful emotions</b> / evoke feelings of sadness","喚起強烈情感／喚起悲傷的感覺"],
+ ["<b>convey emotions</b> without necessarily relying on words","不一定靠文字就能傳達情感"],
+ ["<b>bring people together</b>","讓人們聚在一起"],
+ ["<b>be shaped by</b> their cultural backgrounds","受到文化背景影響"],
+ ["<b>bridge cultural divides</b>","拉近文化之間的差距"],
+ ["<b>resonate with</b> listeners","引起聽眾共鳴"],
+ ["<b>foster a sense of unity</b>","培養團結感"]
+],sent:[
+ ["People <b>do not necessarily need to</b> speak the same language to appreciate the same piece of music.","人們不一定要說同一種語言，才能欣賞同一首音樂。"],
+ ["<b>Although</b> the meaning of a song may not be universally understood, the emotions conveyed through its melody can still be appreciated.","雖然歌曲的意思不見得人人都懂，但旋律傳達的情感仍然能被欣賞。"],
+ ["Throughout history, music <b>has played an important role in</b> bringing people together, and it continues to do so today.","歷史上音樂一直在凝聚人心上扮演重要角色，今天依然如此。"]
+],pts:[
+ "distinguish right <b>from</b> wrong／distinguish <b>between</b> A and B",
+ "pose a threat <b>to</b>／pose a risk <b>to</b>／pose a challenge <b>to</b>",
+ "amount of + 不可數（food、money）≠ <b>number of</b> + 可數（songs、people）",
+ "tastes in music（品味）≠ favour（恩惠）≠ preference（偏好）"
+]},
+
+{id:"prison-work", no:"第7篇", title:"Prison vs compulsory work（罪犯坐牢 vs 強制工作）", topic:"犯罪", tags:["政府"], col:[
+ ["<b>commit</b> less serious <b>offences</b>","犯較輕的罪"],
+ ["<b>pose a threat to</b> public safety","對公共安全構成威脅"],
+ ["<b>act as a deterrent</b> to potential criminals","對潛在罪犯產生嚇阻作用"],
+ ["<b>undertake community service</b>","從事社區服務"],
+ ["<b>make amends for</b> their wrongdoing","彌補自己的過錯"],
+ ["<b>improve their employment prospects</b>","改善就業前景"],
+ ["<b>secure stable employment</b> / earn a living legally","找到穩定工作／合法謀生"],
+ ["<b>reduce reoffending</b> / return to crime","降低再犯／重回犯罪"]
+],sent:[
+ ["<b>While</b> imprisonment is necessary for those who pose a threat to society, compulsory work <b>may be more beneficial for</b> those who have committed less serious offences.","雖然監禁對危害社會的人是必要的，但對犯輕罪的人，強制工作可能更有益。"],
+ ["The prospect of losing their freedom may <b>deter</b> people <b>from</b> breaking the law.","可能失去自由這件事，會讓人不敢犯法。"],
+ ["<b>Rather than</b> being sent to prison, minor offenders could be required to undertake community service.","輕罪犯人與其被送進監獄，不如被要求做社區服務。"]
+],pts:[
+ "<b>secure</b> a job ≠ <b>acquire</b> skills ≠ <b>gain</b> experience",
+ "prevent（阻止）≠ <b>deter</b> sb from doing（因怕後果不敢）≠ discourage（讓人不想）",
+ "work experience 不可數（不要 experiences）",
+ "審題：題目是「改成工作、不坐牢」，不是「在監獄裡學技能」"
+]},
+
+{id:"food-waste", no:"第6篇", title:"Food waste（食物浪費：原因＋解決方法）", topic:"環境", tags:["消費"], col:[
+ ["food <b>goes to waste</b>","食物被浪費掉"],
+ ["<b>take food for granted</b>","把食物視為理所當然"],
+ ["be <b>readily available and relatively affordable</b>","容易取得又相對便宜"],
+ ["<b>poor meal planning</b>","餐點規劃不佳"],
+ ["<b>go off</b> before it can be consumed","還沒吃完就壞掉"],
+ ["<b>public awareness campaigns</b>","公眾意識宣導活動"],
+ ["<b>charge households according to</b> the amount of food waste they produce","依家戶產生的廚餘量收費"],
+ ["offer <b>a choice of portion sizes</b>","提供不同份量選擇"]
+],sent:[
+ ["In societies where food is readily available and relatively affordable, people may begin to <b>take it for granted</b>.","在食物容易取得又便宜的社會，人們可能開始視之為理所當然。"],
+ ["Supermarket promotions may encourage people to purchase <b>more food than they actually need</b>.","超市促銷可能讓人買比實際需要更多的食物。"],
+ ["<b>If</b> people <b>planned</b> their meals in advance, they <b>would be less likely to</b> purchase unnecessary quantities of food.","如果人們事先規劃餐點，就比較不會買過量的食物。"]
+],pts:[
+ "bought（buy 買）≠ brought（bring 帶）",
+ "prevent consumers from wasting food（主動）／prevent food from <b>being wasted</b>（被動）",
+ "<b>the amount of</b> food（不可數）≠ the number of",
+ "每個解決方法要對應一個原因，而且要實際"
+]},
+
+{id:"career-choice", no:"第5篇", title:"Career choice（年輕人選工作：興趣 vs 務實）", topic:"工作", tags:["教育"], col:[
+ ["<b>pursue careers</b> of their own choosing","追求自己選擇的職業"],
+ ["a <b>sense of satisfaction and achievement</b>","滿足感與成就感"],
+ ["<b>realise their full potential</b>","充分發揮潛力"],
+ ["<b>struggle to find stable employment</b>","很難找到穩定工作"],
+ ["<b>earn a reliable income</b>","有穩定收入"],
+ ["<b>make more informed decisions</b>","做更明智的決定"],
+ ["achieve <b>financial independence</b>","達到經濟獨立"],
+ ["<b>strike a balance between</b> passion and practicality","在熱情與務實之間取得平衡"]
+],sent:[
+ ["<b>Those who</b> genuinely enjoy their work <b>are more likely to</b> remain motivated.","真正喜歡工作的人比較可能保持動力。"],
+ ["While job satisfaction is undoubtedly important, it should not <b>come at the expense of</b> financial security.","工作滿足感固然重要，但不應以犧牲經濟保障為代價。"],
+ ["Young people should be free to pursue their ambitions, <b>provided that</b> they have realistic expectations.","年輕人應能自由追求志向，前提是有務實的期待。"]
+],pts:[
+ "attain（達成）≠ <b>attend</b>（就讀）≠ pursue（追求）",
+ "a subject that <b>interests</b> them（不是 interested subject）",
+ "take a realistic approach <b>to</b> + N / Ving",
+ "審題：realistic = 務實（考慮收入、就業），不是 think seriously"
+]},
+
+{id:"art-galleries", no:"第4篇", title:"Art galleries & museums（傳統 vs 外國藝術品）", topic:"文化", tags:[], col:[
+ ["<b>preserve</b> a country's <b>cultural heritage</b>","保存國家的文化遺產"],
+ ["develop a stronger <b>sense of cultural identity</b>","建立更強的文化認同"],
+ ["<b>gain insight into</b> other cultures","深入了解其他文化"],
+ ["experience different cultures <b>without having to travel abroad</b>","不必出國就能體驗不同文化"],
+ ["<b>draw inspiration from</b> / <b>incorporate</b> new techniques <b>into</b> their own work","從…汲取靈感／把新技巧融入自己的作品"],
+ ["<b>promote cross-cultural understanding</b>","促進跨文化理解"],
+ ["<b>stimulate the local economy</b>","刺激地方經濟"]
+],sent:[
+ ["Preserving local culture should not <b>come at the expense of</b> cultural exchange.","保存本地文化不應以犧牲文化交流為代價。"],
+ ["I accept that museums <b>have an important role to play in</b> preserving a country's cultural heritage.","我承認博物館在保存國家文化遺產上扮演重要角色。"],
+ ["<b>By displaying</b> international artworks, <b>museums</b> can help the public learn about the customs and values of other countries.","透過展出國際藝術品，博物館能幫助大眾了解他國的習俗和價值觀。"]
+],pts:[
+ "come at the expense of + <b>被犧牲的東西</b>",
+ "By doing…, 主詞要是做動作的人：By displaying artworks, <b>museums</b> can…（不是 the public）",
+ "art 藝術／artwork 作品／artist 人／artistic 形容詞"
+]},
+
+{id:"driverless-cars", no:"第3篇", title:"Driverless cars（自駕車）", topic:"科技", tags:["工作"], col:[
+ ["<b>the widespread adoption of</b> autonomous vehicles","自駕車的普及"],
+ ["accidents <b>caused by human error</b> / driver fatigue","人為疏失／疲勞駕駛造成的事故"],
+ ["<b>become overly reliant on</b> technology","過度依賴科技"],
+ ["a <b>system malfunction</b>","系統故障"],
+ ["<b>take manual control</b> in an emergency","緊急時手動接管"],
+ ["<b>struggle to find alternative employment</b>","很難找到其他工作"],
+ ["provide <b>retraining opportunities</b> for displaced workers","為失業勞工提供再培訓機會"],
+ ["<b>place additional pressure on</b> healthcare systems","對醫療體系造成額外壓力"]
+],sent:[
+ ["<b>By removing the need for</b> human drivers, autonomous vehicles could reduce accidents caused by tiredness.","不再需要人類駕駛後，自駕車可以減少疲勞造成的事故。"],
+ ["<b>As</b> people become increasingly reliant on technology, they may gradually lose the ability to perform certain tasks independently.","隨著人們越來越依賴科技，可能逐漸失去獨立完成某些事的能力。"],
+ ["Those who have spent many years working in the transport industry <b>may struggle to</b> find alternative employment.","在運輸業工作多年的人，可能很難找到其他工作。"]
+],pts:[
+ "wide use → <b>the widespread use of</b>（別漏 of）",
+ "automatic car = 自排車 ≠ <b>autonomous vehicle</b>",
+ "intend to do（動詞）／intention（名詞）／intent（意圖，法律用）"
+]},
+
+{id:"consumer-goods", no:"第2篇", title:"Consumer goods & environment（消費品生產與環境）", topic:"環境", tags:["消費"], col:[
+ ["<b>the mass production of consumer goods</b>","消費品的大量生產"],
+ ["<b>maximise profits</b>","追求最大利潤"],
+ ["a <b>culture of consumption</b>","消費文化"],
+ ["<b>place additional pressure on</b> the environment","對環境造成額外壓力"],
+ ["<b>impose higher taxes on</b> polluting industries","對污染產業課更高的稅"],
+ ["<b>adopt cleaner production methods</b>","採用更乾淨的生產方式"],
+ ["<b>restrict industrial development</b> in protected natural areas","限制保護區內的工業開發"],
+ ["<b>reduce demand for</b> disposable goods","減少拋棄式商品的需求"]
+],sent:[
+ ["One major reason for this problem is the growing demand for consumer goods, <b>which encourages</b> manufacturers to increase production.","主要原因之一是消費品需求增加，促使製造商提高產量。"],
+ ["As production increases, more natural resources are consumed, <b>leading to</b> greater environmental damage.","產量增加，消耗更多自然資源，導致更大的環境破壞。"],
+ ["<b>By imposing</b> stricter environmental regulations, governments can encourage companies to adopt cleaner production methods.","透過實施更嚴格的環保法規，政府能鼓勵企業採用更乾淨的生產方式。"]
+],pts:[
+ "<b>consumer</b> goods（✅）≠ customer goods（❌）",
+ "approach <b>to</b> + Ving（to 是介系詞）：approaches to tackling the problem",
+ "環境因果鏈：clear natural habitats → generate carbon emissions → contribute to environmental damage"
+]},
+
+{id:"cosmetic-surgery", no:"第1篇", title:"Cosmetic surgery（整形手術）", topic:"健康", tags:["社會", "媒體"], col:[
+ ["<b>undergo cosmetic surgery</b>","接受整形手術"],
+ ["be <b>constantly exposed to</b> digitally altered images","不斷接觸修圖過的照片"],
+ ["<b>develop unrealistic expectations</b>","產生不切實際的期待"],
+ ["<b>dissatisfied with</b> their own appearance","對自己的外表不滿意"],
+ ["<b>conform to</b> society's beauty standards","符合社會的美貌標準"],
+ ["<b>seek social approval</b>","尋求社會認同"],
+ ["<b>address the underlying causes of</b> insecurity","處理不安全感的根本原因"],
+ ["<b>experience serious health complications</b>","出現嚴重併發症"]
+],sent:[
+ ["Constant exposure to idealised images can <b>leave people dissatisfied with</b> their own appearance.","不斷接觸理想化的照片，可能讓人對自己的外表不滿意。"],
+ ["While cosmetic surgery may improve some people's confidence, it <b>does not necessarily</b> address their underlying insecurities.","整形也許能提升一些人的自信，但不一定能解決深層的不安全感。"],
+ ["When too much importance <b>is placed on</b> appearance, people may begin to judge their own worth according to how they look.","當外表被看得太重，人們可能開始用長相評斷自己的價值。"]
+],pts:[
+ "perform surgery（醫生做）≠ <b>undergo</b> surgery（病人接受）",
+ "receive compliments（被稱讚）≠ be complimentary about（稱讚別人）",
+ "every day（副詞：每天）≠ everyday（形容詞：日常的）",
+ "說太絕對 → may / can / not necessarily"
+]},
+
+// ---------- 老師批改 ----------
+{id:"t-parenting", no:"老師批改", teacher:1, title:"Parenting: overindulgence（父母過度寵溺小孩）", topic:"家庭", tags:["教育", "社會"], col:[
+ ["<b>distinguish between</b> their needs and wants","分辨需要與想要"],
+ ["develop <b>self-discipline and a sense of responsibility</b>","培養自律與責任感"],
+ ["<b>accept refusal</b> / <b>deal with disappointment</b>","接受被拒絕／面對失望"],
+ ["<b>develop a sense of entitlement</b>","養成「理所當然」的心態"],
+ ["<b>set clear boundaries</b>","設下清楚的界線"],
+ ["<b>feel isolated</b> / left out","感到被孤立"],
+ ["a lack of social interaction may <b>lead to antisocial behaviour</b>","缺乏人際互動可能導致反社會行為"],
+ ["<b>cope with</b> adult life","應付成人生活"]
+],sent:[
+ ["If parents always satisfy their children's demands, young people rarely have to wait, <b>accept refusal or deal with disappointment</b>.","如果父母總是滿足孩子的要求，孩子很少需要等待、接受拒絕或面對失望。"],
+ ["<b>Without</b> reasonable boundaries, children may fail to develop patience, self-discipline and responsibility.","沒有合理的界線，孩子可能無法培養耐心、自律和責任感。"],
+ ["If children grow up in an unhealthy environment created by their parents, they <b>could be negatively affected</b> in the long run.","（老師改）如果孩子在父母造成的不健康環境中長大，長期可能受到負面影響。"]
+],pts:[
+ "老師：<b>一句話一個點子</b>、主詞＋動詞、越簡單越好",
+ "behaviour 不可數（不要 behaviors）；<b>would hardly</b>（不是 hardly would）",
+ "兩段不能講同一件事：① 小時候被孤立 ② 長大後反社會行為"
+]},
+
+{id:"t-robots", no:"老師批改", teacher:1, title:"Robots at Home and Work（機器人做家事與工作）", topic:"科技", tags:["工作"], col:[
+ ["perform <b>a growing number of tasks</b>","執行越來越多工作"],
+ ["<b>excessive reliance on</b> robotic systems","過度依賴機器人系統"],
+ ["complete <b>repetitive household chores</b>","完成重複性的家事"],
+ ["<b>reduce</b> people's <b>daily workload</b>","減輕日常工作量"],
+ ["work with a high level of <b>consistency and precision</b>","以高度一致與精準工作"],
+ ["<b>reduce workers' exposure to</b> workplace hazards","減少工人接觸職場危險"],
+ ["<b>through proper maintenance and human supervision</b>","透過適當維修與人工監督"]
+],sent:[
+ ["Although excessive reliance on robotic systems can create certain problems, I believe this is <b>largely a positive development</b>.","雖然過度依賴機器人會產生一些問題，但我認為這大致是正面的發展。"],
+ ["This reduces the amount of time and effort people need to spend on cleaning and <b>allows them to focus on</b> other activities.","這減少了花在打掃的時間和精力，讓人能專注在其他事情上。"],
+ ["These risks <b>can be managed through</b> proper maintenance and human supervision.","這些風險可以透過適當維修和人工監督來控制。"]
+],pts:[
+ "老師：要寫得<b>很針對性</b> → 用具體例子（automatic vacuum cleaners、industrial robots）",
+ "Admittedly, … However, …（先讓步再反駁）"
+]},
+
+{id:"t-clothing", no:"老師批改", teacher:1, title:"Western vs Traditional Clothing（西式 vs 傳統服裝）", topic:"文化", tags:[], col:[
+ ["<b>traditional garments</b> / traditional attire","傳統服飾"],
+ ["for festivals, ceremonies or other <b>special occasions</b>","節慶、典禮或其他特殊場合"],
+ ["<b>require skilled handiwork</b> and intricate details","需要精湛手工與繁複細節"],
+ ["<b>mass-produced and widely available</b>","大量生產、隨處買得到"],
+ ["<b>at affordable prices</b>","價格實惠"],
+ ["can be <b>mixed and matched</b>","可以混搭"],
+ ["<b>preserve cultural identity and heritage</b>","保存文化認同與遺產"]
+],sent:[
+ ["This trend is mainly due to the greater <b>practicality, availability and affordability</b> of Western-style clothes.","這個趨勢主要因為西式服裝更實用、更容易買到、也更便宜。"],
+ ["Many traditional garments are designed for festivals and ceremonies, <b>so they may be less convenient for</b> everyday use.","許多傳統服裝是為節慶與典禮設計的，所以日常穿比較不方便。"],
+ ["Overall, I regard this as a positive development, <b>provided that</b> traditional clothing continues to be valued as part of cultural heritage.","整體來說我認為這是正面發展，前提是傳統服裝仍被視為文化遺產而受到重視。"]
+],pts:[
+ "老師：句子太長 → <b>拆短</b>；注意單複數、拼字",
+ "名詞化：practical → practicality｜available → availability｜affordable → affordability"
+]},
+
+{id:"t-young-gov", no:"老師批改", teacher:1, title:"Young People in Government（年輕人擔任政府要職）", topic:"政府", tags:[], col:[
+ ["<b>hold important positions</b> in government","擔任政府要職"],
+ ["offer <b>valuable knowledge and judgement</b>","提供寶貴的知識與判斷力"],
+ ["<b>be better equipped to deal with</b> complex political issues","更有能力處理複雜政治問題"],
+ ["<b>accumulate extensive experience</b>","累積豐富經驗"],
+ ["<b>coordinate with</b> different departments","與各部門協調"],
+ ["<b>respond more effectively to</b> the needs of younger generations","更有效回應年輕世代的需求"],
+ ["<b>housing affordability</b>","房價負擔能力"],
+ ["<b>take an interest in</b> politics and public affairs","關心政治與公共事務"]
+],sent:[
+ ["<b>Having accumulated</b> extensive experience, they often understand the challenges involved in implementing policies.","累積了豐富經驗，他們通常了解推行政策的困難。"],
+ ["By bringing these concerns into policy discussions, they can encourage governments to consider new approaches <b>rather than relying entirely on</b> existing policies.","把這些議題帶進政策討論，他們能促使政府考慮新做法，而不是完全依賴既有政策。"],
+ ["<b>Provided that</b> they have the necessary abilities, younger people should have opportunities to take on important roles in government.","只要具備必要能力，年輕人就應該有機會擔任政府要職。"]
+],pts:[
+ "老師：<b>leading to + 名詞</b> 句子比較漂亮 → …, leading to greater public confidence",
+ "老師：topic sentence 要寫清楚；大字多但論點不足 → 連結鏈要完整"
+]},
+
+{id:"t-womens-sports", no:"老師批改", teacher:1, title:"Men's vs Women's Sports on TV（男女運動節目時數）", topic:"媒體", tags:["社會"], col:[
+ ["<b>attract more viewers</b> / higher viewing figures","吸引更多觀眾／收視率較高"],
+ ["advertisers <b>pay more for commercial slots</b>","廣告商付更多錢買廣告時段"],
+ ["<b>give</b> men's sports <b>more airtime</b>","給男子運動更多播出時間"],
+ ["<b>equal airtime</b>","相同的播出時數"],
+ ["<b>low-rating programmes</b>","低收視節目"],
+ ["<b>lose advertising revenue</b>","失去廣告收入"]
+],sent:[
+ ["Men's sports tend to attract more viewers, so advertisers are willing to pay more, and channels <b>therefore</b> give them more airtime.","（依建議邏輯整理）男子運動收視較高，廣告商願意付更多錢，所以電視台排更多時段。"],
+ ["Forcing channels to provide equal airtime <b>could result in</b> more low-rating programmes and a loss of revenue.","強制相同時數可能造成更多低收視節目和收入損失。"]
+],pts:[
+ "老師：<b>先寫主詞再寫動詞</b>；主詞錯位會語意不明",
+ "老師：大字太多 → 用簡單、確定的字",
+ "airtime（播出時間）／coverage（報導量）"
+]},
+
+{id:"t-advertising", no:"老師批改", teacher:1, title:"Advertising vs Real Needs（熱銷商品是廣告還是真需求）", topic:"消費", tags:["媒體"], col:[
+ ["the influence of advertising <b>rather than</b> society's genuine needs","廣告的影響，而不是社會的真正需求"],
+ ["<b>encourage unnecessary purchases</b>","鼓勵不必要的消費"],
+ ["<b>associate products with</b> success or an attractive lifestyle","把產品和成功或迷人生活形象連結"],
+ ["<b>a symbol of social status</b>","社會地位的象徵"],
+ ["<b>serve practical purposes</b>","有實際用途"],
+ ["reduce the time spent on <b>household chores</b>","減少花在家事的時間"],
+ ["<b>balance work and domestic responsibilities</b>","兼顧工作與家務"],
+ ["<b>stimulate</b> unnecessary <b>consumption</b>","刺激不必要的消費"]
+],sent:[
+ ["<b>By associating</b> products with success or an attractive lifestyle, advertisers may make ownership seem more desirable.","透過把產品和成功或迷人的生活形象連結，廣告商讓擁有它顯得更令人嚮往。"],
+ ["Advertising may influence which brand they select, but it <b>does not necessarily create</b> the underlying need.","廣告可能影響他們選哪個牌子，但不一定創造了根本的需求。"],
+ ["<b>It is too simplistic to</b> treat advertising as the only explanation for high sales.","把廣告當成熱銷的唯一原因太過簡化。"]
+],pts:[
+ "老師：每段一定要有 <b>topic sentence</b>",
+ "老師：<b>代名詞、主詞要清楚</b>（it / they 指誰？）"
+]},
+
+{id:"t-intl-benefit", no:"老師批改", teacher:1, title:"International Cooperation: Environment vs Business（國際合作：環境 vs 商業）", topic:"全球化", tags:["環境", "政府"], col:[
+ ["<b>sign trade agreements</b>","簽訂貿易協定"],
+ ["<b>reduce tariffs</b>","降低關稅"],
+ ["pollution <b>crosses national borders</b>","污染跨越國界"],
+ ["<b>release pollutants</b>","排放污染物"],
+ ["regulate the carbon emissions <b>released by local companies</b>","管制本地企業排放的碳"],
+ ["<b>without government intervention</b>","不需政府介入"],
+ ["<b>a more crucial benefit</b>","更關鍵的好處"]
+],sent:[
+ ["Some problems, such as climate change, <b>cannot be solved by any single country</b>.","有些問題，例如氣候變遷，任何單一國家都無法解決。"],
+ ["Global emissions <b>could fall much more if</b> all countries worked together.","（老師改）如果所有國家合作，全球排放量能下降更多。"],
+ ["Although international cooperation helps businesses to trade <b>to some extent</b>, protecting the environment is a more crucial benefit, <b>as no country can solve environmental concerns on its own</b>.","（老師改）雖然國際合作在某種程度上幫助企業貿易，但保護環境是更關鍵的好處，因為沒有國家能獨自解決環境問題。"]
+],pts:[
+ "老師：<b>要加 can</b>（不確定的事降低語氣）",
+ "<b>leading to + N / Ving</b>（不要 leading to + 原形動詞）"
+]},
+
+{id:"t-intl-urgent", no:"老師批改", teacher:1, title:"Urgent Problems Need International Cooperation（緊急問題靠國際合作）", topic:"全球化", tags:["政府", "健康"], col:[
+ ["<b>cooperation between nations</b>","國家之間的合作（≠ national cooperation）"],
+ ["<b>local authorities</b>","地方政府／主管機關"],
+ ["<b>large-scale casualties</b>","大規模傷亡"],
+ ["provide additional <b>monetary aid</b> and medical care","提供額外金援和醫療"],
+ ["<b>reduce the pressure caused by catastrophes</b>","減輕災難帶來的壓力"],
+ ["help countries <b>become self-reliant again</b>","幫助國家再度自立"],
+ ["<b>the sharing of data</b>","資料共享"],
+ ["<b>a potential widespread outbreak</b>","可能的大規模疫情爆發"]
+],sent:[
+ ["While some minor problems can be solved by local authorities, <b>other more severe issues require</b> international assistance.","（老師改）雖然有些小問題地方政府就能解決，但更嚴重的問題需要國際援助。"],
+ ["If the damage caused large-scale casualties which the local government <b>was unable to respond to effectively</b>, healthcare shortages and a lack of funds might be anticipated.","（老師改）如果災害造成大規模傷亡、地方政府無法有效應對，就可能出現醫療短缺和資金不足。"],
+ ["A single country may not have enough resources, <b>such as</b> manpower, technology and access to shared data, to deal with sudden outbreaks.","（老師改）單一國家可能沒有足夠資源，例如人力、技術和共享資料，來應對突發疫情。"]
+],pts:[
+ "老師：都是假設情況 → 用 <b>could</b>",
+ "national（國內的）≠ <b>international</b>（國際的）",
+ "老師：AI 味太重、花俏寫法太多 → <b>用自己會的文法</b>，中間的連結不要跳過"
+]},
+
+{id:"t-antisocial", no:"老師批改", teacher:1, title:"Anti-social Behaviour（反社會行為與缺乏尊重）", topic:"社會", tags:["政府", "科技"], col:[
+ ["antisocial behaviour and <b>a lack of respect for</b> others","反社會行為與不尊重他人"],
+ ["<b>income inequality</b>","收入不平等"],
+ ["content that <b>agrees with their existing views</b>","符合他們既有觀點的內容"],
+ ["<b>accept disagreement</b>","接受不同意見"],
+ ["<b>remove threats and abusive comments</b>","移除威脅與辱罵留言"],
+ ["<b>handle disagreement without personal attacks</b>","不人身攻擊地處理意見分歧"],
+ ["<b>improve their job prospects</b>","改善就業前景"],
+ ["<b>take their anger out on</b> others","把怒氣發洩在別人身上"]
+],sent:[
+ ["When people rarely consider different opinions, they <b>may become less willing to</b> accept disagreement.","當人們很少考慮不同意見，就可能比較不願接受分歧。"],
+ ["Someone who works hard but still <b>cannot afford basic needs</b> may feel that society is unfair.","努力工作卻仍負擔不起基本需求的人，可能覺得社會不公平。"],
+ ["Governments should provide financial support and <b>better access to education</b> for low-income families.","政府應為低收入家庭提供經濟支援和更好的受教機會。"]
+],pts:[
+ "老師：<b>缺少 topic sentence</b>",
+ "老師：先按照<b>自己有限的文法</b>寫，依靠 AI 會漏寫",
+ "a lack of respect <b>for</b>（不是 to）"
+]},
+
+{id:"t-resp-tourism", no:"老師批改", teacher:1, title:"Responsible Tourism（負責任的旅客）", topic:"旅遊", tags:["環境", "文化"], col:[
+ ["<b>preserve</b> both the culture and environment of the places they visit","保護所造訪地方的文化與環境"],
+ ["<b>be held accountable for</b> cultural preservation","對文化保存負起責任"],
+ ["moral education is <b>a key part of formal schooling</b>","品德教育是正規教育的重要一環"],
+ ["<b>for future generations to appreciate</b>","留給後代欣賞"],
+ ["touch artefacts <b>out of curiosity</b>","出於好奇觸摸文物"],
+ ["<b>impose stricter environmental regulations</b>","實施更嚴格的環境法規"],
+ ["<b>lead to a positive cycle</b>","形成良性循環"]
+],sent:[
+ ["When cultural heritage has been protected <b>for future generations to appreciate</b>, people will gain a better understanding of how to preserve it.","當文化遺產被保護下來留給後代欣賞，人們會更懂得如何保存它。"],
+ ["Some tourists may touch cultural treasures displayed in museums <b>out of curiosity</b>, which may damage these exhibits by accident.","有些遊客出於好奇觸摸博物館裡的文物，可能意外損壞展品。"],
+ ["I believe it is possible to be a responsible tourist, <b>as</b> education plays an important role in teaching us how to become one.","我相信當負責任的旅客是可能的，因為教育在教我們怎麼做到上扮演重要角色。"]
+],pts:[
+ "老師：寫得很好（<b>七分水準</b>），舉例要注意是否真的證明論點",
+ "one 代替前面的名詞：how to become <b>one</b>（= a responsible tourist）"
+]}
+];
+
+const KEY = "task2-key-phrases-v1";
+let known = {};
+try { known = JSON.parse(STORE.getItem(KEY) || "{}"); } catch(e) {}
+const save = () => { try { STORE.setItem(KEY, JSON.stringify(known)); } catch(e) {} };
+
+const list = document.getElementById("list");
+const sel = document.getElementById("sel");
+
+function itemHTML(eid, kind, i, en, zh){
+  const k = eid + ":" + kind + ":" + i;
+  return `<div class="item ${kind==='s'?'sent':''} ${known[k]?'known':''}" data-k="${k}">
+    <button class="star" title="已記住">★</button>
+    <div class="txt"><span class="en">${en}</span><span class="zh">${zh}</span>
+    <div class="typebox"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="打英文，Enter 檢查（再按 Enter 跳下一題）"><span class="res"></span></div></div></div>`;
+}
+
+ESSAYS.forEach(e => {
+  const o = document.createElement("option");
+  o.value = e.id; o.textContent = e.no + "｜" + e.title.replace(/<[^>]+>/g,"");
+  sel.appendChild(o);
+  const div = document.createElement("div");
+  div.className = "card essay" + (e.teacher ? " teacher" : "");
+  div.id = e.id; div.dataset.topic = e.topic; div.dataset.tags = [e.topic, ...(e.tags||[])].join(",");
+  div.innerHTML = `
+    <div class="ehead"><h2>${e.title}</h2>
+      <div><span class="meta">${e.no}</span><span class="tag">${e.topic}</span>${(e.tags||[]).map(x=>`<span class="tag sub">${x}</span>`).join("")}${e.teacher?'<span class="tag src">老師範文</span>':''}</div></div>
+    <div class="body">
+      <h3>🔗 搭配詞</h3>${e.col.map((c,i)=>itemHTML(e.id,"c",i,c[0],c[1])).join("")}
+      <h3>✍️ 必背句子</h3>${e.sent.map((s,i)=>itemHTML(e.id,"s",i,s[0],s[1])).join("")}
+      <h3>💡 語言重點／用法</h3><ul class="pts">${e.pts.map(p=>`<li>${p}</li>`).join("")}</ul>
+      <a class="top" href="#" data-top="1">↑ 回頂端</a>
+      ${e.id!=="all" ? `<a class="top" href="#" data-essay="${e.id}" style="margin-right:12px">看完整批改 →</a>` : ""}
+    </div>`;
+  list.appendChild(div);
+});
+
+// ---------- 主題分類 ----------
+const TOPIC_ORDER = [["萬用","🌟"],["環境","🌱"],["政府","🏛️"],["社會","👥"],["旅遊","✈️"],["文化","🎨"],["科技","🤖"],["工作","💼"],["教育","🎓"],["家庭","👪"],["犯罪","⚖️"],["健康","🩺"],["消費","🛒"],["媒體","📺"],["全球化","🌍"]];
+const ICON = Object.fromEntries(TOPIC_ORDER);
+let curTopic = "";
+const cards = [...list.querySelectorAll(".essay")];
+const topicsEl = document.getElementById("topics");
+const countTag = tp => cards.filter(c => c.dataset.tags.split(",").includes(tp)).length;
+topicsEl.innerHTML = `<button data-t="" class="on">全部主題</button>` + TOPIC_ORDER.filter(([tp]) => countTag(tp))
+  .map(([tp,ic]) => `<button data-t="${tp}">${ic} ${tp}<small>${countTag(tp)}</small></button>`).join("");
+topicsEl.addEventListener("click", ev => {
+  const b = ev.target.closest("button"); if (!b) return;
+  curTopic = b.dataset.t;
+  topicsEl.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+  filter();
+});
+function layout(){
+  list.querySelectorAll(".group-h").forEach(h => h.remove());
+  if (document.getElementById("byTopic").checked) {
+    TOPIC_ORDER.forEach(([tp,ic]) => {
+      const group = cards.filter(c => c.dataset.topic === tp); if (!group.length) return;
+      const h = document.createElement("h2"); h.className = "group-h"; h.dataset.t = tp;
+      h.innerHTML = `${ic} ${tp} <small>${group.length} 篇</small>`;
+      list.appendChild(h); group.forEach(c => list.appendChild(c));
+    });
+  } else cards.forEach(c => list.appendChild(c));
+  filter();
+}
+document.getElementById("byTopic").addEventListener("change", layout);
+
+list.addEventListener("click", ev => {
+  const star = ev.target.closest(".star");
+  const item = ev.target.closest(".item");
+  if (star && item) {
+    const k = item.dataset.k;
+    if (known[k]) delete known[k]; else known[k] = 1;
+    item.classList.toggle("known", !!known[k]); save(); updateCount(); return;
+  }
+  if (ev.target.closest(".typebox")) return;
+  if (item && document.body.classList.contains("quiz")) { item.classList.toggle("reveal"); return; }
+  const head = ev.target.closest(".ehead");
+  if (head) head.parentElement.classList.toggle("collapsed");
+});
+
+function filter(){
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const s = sel.value;
+  document.querySelectorAll(".essay").forEach(card => {
+    const showCard = !s || card.id === s;
+    let any = false;
+    card.querySelectorAll(".item, ul.pts li").forEach(el => {
+      const src = el.querySelector(".txt") ? el.querySelector(".en").textContent + " " + el.querySelector(".zh").textContent : el.textContent;
+      const hit = !q || src.toLowerCase().includes(q);
+      el.classList.toggle("hidden", !hit);
+      if (hit) any = true;
+    });
+    const topicOk = !curTopic || card.dataset.tags.split(",").includes(curTopic);
+    card.classList.toggle("hidden", !showCard || !topicOk || (q && !any));
+    if (q) card.classList.remove("collapsed");
+  });
+  // 分組標題：組內沒有顯示的卡片就藏起來
+  list.querySelectorAll(".group-h").forEach(h => {
+    let n = h.nextElementSibling, vis = 0;
+    while (n && !n.classList.contains("group-h")) { if (!n.classList.contains("hidden")) vis++; n = n.nextElementSibling; }
+    h.classList.toggle("hidden", !vis);
+  });
+  updateCount();
+}
+function updateCount(){
+  const all = document.querySelectorAll(".item").length;
+  const k = Object.keys(known).length;
+  document.getElementById("count").textContent = `★ 已記住 ${k} / ${all}`;
+}
+document.getElementById("q").addEventListener("input", filter);
+sel.addEventListener("change", () => { filter(); window.scrollTo(0,0); });
+document.getElementById("quiz").addEventListener("change", ev => {
+  document.body.classList.toggle("quiz", ev.target.checked);
+  document.querySelectorAll(".item.reveal").forEach(i=>i.classList.remove("reveal"));
+  if (ev.target.checked) { const first = [...document.querySelectorAll(".item")].find(i => i.offsetParent !== null); if (first) first.querySelector(".typebox input").focus(); }
+});
+// ---------- 打字測驗 ----------
+const norm = x => x.toLowerCase().replace(/[’‘]/g,"'").replace(/[“”"….,;:!?()（）]/g," ").replace(/\s+/g," ").trim();
+const words = x => norm(x).split(" ").filter(Boolean);
+function lcs(a, b){ // 回傳 a、b 各自哪些位置有對到
+  const n=a.length, m=b.length, d=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--) for(let j=m-1;j>=0;j--) d[i][j] = a[i]===b[j] ? d[i+1][j+1]+1 : Math.max(d[i+1][j], d[i][j+1]);
+  const ma=new Array(n).fill(false), mb=new Array(m).fill(false); let i=0,j=0;
+  while(i<n&&j<m){ if(a[i]===b[j]){ma[i]=mb[j]=true;i++;j++;} else if(d[i+1][j]>=d[i][j+1]) i++; else j++; }
+  return [ma, mb];
+}
+const esc = x => x.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function checkItem(item, input){
+  const enEl = item.querySelector(".en");
+  const full = enEl.textContent;
+  const keys = [...enEl.querySelectorAll("b")].map(b=>b.textContent);
+  const user = words(input.value);
+  if (!user.length) return false;
+  // 有「A / B」的，打其中一個也算
+  const options = [full, ...full.split(/\s\/\s/)].filter((v,i,arr)=>arr.indexOf(v)===i);
+  let best = null;
+  options.forEach(opt => {
+    const ans = words(opt), [ma, mb] = lcs(ans, user);
+    const hit = ma.filter(Boolean).length, extra = mb.filter(x=>!x).length;
+    const score = hit / ans.length - extra * 0.05;
+    if (!best || score > best.score) best = {ans, ma, mb, hit, extra, score};
+  });
+  const perfect = best.hit === best.ans.length && best.extra === 0;
+  const keyWords = words(keys.join(" "));
+  const [km] = lcs(keyWords, user);
+  const keyOk = keyWords.length && km.every(Boolean);
+  const verdict = perfect ? '<span class="ok">✅ 完全正確</span>'
+    : best.score >= 0.8 ? '<span class="half">🟡 差一點</span>'
+    : '<span class="no">❌ 再試一次</span>';
+  const ansHTML = best.ans.map((w,i)=>`<span class="${best.ma[i]?'w-ok':'w-miss'}">${esc(w)}</span>`).join(" ");
+  const userHTML = user.map((w,i)=>`<span class="${best.mb[i]?'w-ok':'w-extra'}">${esc(w)}</span>`).join(" ");
+  item.querySelector(".res").innerHTML = `${verdict}${!perfect && keyOk ? '　🔑 關鍵搭配對了' : ''}` +
+    (perfect ? '' : `<br><span class="lbl">你打的</span>${userHTML}<br><span class="lbl">答案</span>${ansHTML}`);
+  item.classList.add("reveal");
+  item.classList.toggle("right-ans", perfect);
+  return true;
+}
+list.addEventListener("keydown", ev => {
+  const input = ev.target.closest(".typebox input"); if (!input || ev.key !== "Enter") return;
+  ev.preventDefault();
+  const item = input.closest(".item");
+  if (input.dataset.checked === input.value) { // 已檢查過、沒改 → 跳下一題
+    const all = [...document.querySelectorAll(".item")].filter(i => i.offsetParent !== null);
+    const next = all[all.indexOf(item) + 1];
+    if (next) { const ni = next.querySelector(".typebox input"); ni.focus(); next.scrollIntoView({block:"center", behavior:"smooth"}); }
+    return;
+  }
+  if (checkItem(item, input)) input.dataset.checked = input.value;
+});
+document.getElementById("hideKnown").addEventListener("change", ev => document.body.classList.toggle("hideKnown", ev.target.checked));
+updateCount();
+layout();
+
+// night mode：記住上次的選擇；沒選過就跟系統設定
+const MODE_KEY = "task2-night-mode";
+const modeBtn = document.getElementById("mode");
+function setDark(on){
+  document.body.classList.toggle("dark", on);
+  modeBtn.textContent = on ? "☀️ 日間模式" : "🌙 夜間模式";
+}
+let savedMode = null; try { savedMode = STORE.getItem(MODE_KEY); } catch(e) {}
+setDark(savedMode ? savedMode === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+modeBtn.addEventListener("click", () => {
+  const on = !document.body.classList.contains("dark");
+  setDark(on); try { STORE.setItem(MODE_KEY, on ? "dark" : "light"); } catch(e) {}
+});
+</script>
+
+<style>.night-btn,#mode{display:none!important}</style>
+<script>
+// 分頁橋接：連結交給外層筆記本處理
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-essay],a[data-tab],a[data-top]'); if (!a) return;
+  e.preventDefault();
+  if (a.dataset.top) { window.scrollTo(0,0); return; }
+  if (window.parent !== window && parent.openTab) parent.openTab(a.dataset.tab || 'notebook', a.dataset.essay);
+});
+</script>
+</body></html></template>
 
 <script>
 // 邏輯圖：自動在節點之間加箭頭
@@ -1728,6 +3373,51 @@ document.getElementById('tocList').addEventListener('click', e=>{
   const a = e.target.closest('a'); if (!a) return;
   const art = document.querySelector(a.getAttribute('href')); if (art) setFold(art, false);
 });
+</script>
+<button class="night-btn" id="nightBtn">🌙 夜間模式</button>
+<script>
+// night mode：和其他 Task 2 頁共用設定；沒選過就跟系統
+(function(){
+  const K = "task2-night-mode", b = document.getElementById("nightBtn");
+  const set = on => { document.body.classList.toggle("dark", on); document.querySelectorAll("iframe.subpage").forEach(f => { try { f.contentDocument.body.classList.toggle("dark", on); } catch(e) {} }); b.textContent = on ? "☀️ 日間模式" : "🌙 夜間模式"; };
+  let saved = null; try { saved = localStorage.getItem(K); } catch(e) {}
+  set(saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+  b.addEventListener("click", () => { const on = !document.body.classList.contains("dark"); set(on); try { localStorage.setItem(K, on ? "dark" : "light"); } catch(e) {} });
+})();
+</script>
+<script>
+// 分頁切換：#practice、#phrases 開對應分頁；其他 # 是筆記本裡的文章
+function openTab(name, essayId){
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
+  ['notebook','practice','phrases'].forEach(n => document.getElementById('panel-' + n).hidden = n !== name);
+  if (name !== 'notebook') {
+    const panel = document.getElementById('panel-' + name);
+    if (!panel.firstChild) {
+      const f = document.createElement('iframe');
+      f.className = 'subpage'; f.title = name;
+      f.addEventListener('load', () => { try { f.contentDocument.body.classList.toggle('dark', document.body.classList.contains('dark')); } catch(e) {} });
+      f.srcdoc = document.getElementById('tpl-' + name).innerHTML;
+      panel.appendChild(f);
+    }
+    history.replaceState(null, '', '#' + name);
+    document.getElementById('tabs').scrollIntoView();
+  } else if (essayId) {
+    const art = document.getElementById(essayId);
+    if (art) { setFold(art, false); history.replaceState(null, '', '#' + essayId); art.scrollIntoView(); }
+  } else {
+    history.replaceState(null, '', location.pathname);
+  }
+}
+document.getElementById('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) openTab(b.dataset.tab); });
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href="#practice"],a[href="#phrases"]'); if (!a) return;
+  e.preventDefault(); openTab(a.getAttribute('href').slice(1));
+});
+(function(){
+  const h = location.hash.slice(1);
+  if (h === 'practice' || h === 'phrases') openTab(h);
+  else if (h && document.getElementById(h)) openTab('notebook', h);
+})();
 </script>
 </body>
 </html>

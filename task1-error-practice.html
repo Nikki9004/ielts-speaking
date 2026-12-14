@@ -99,7 +99,9 @@ const CHARTS={
   12:"Table｜睡眠習慣健康調查（2005–2009）",
   13:"Diagram｜三家公司招募員工流程",
   14:"Plan｜圖書館一樓（1998／現在）",
-  15:"Pie＋Line｜倫敦勞動人口與失業率"
+  15:"Pie＋Line｜倫敦勞動人口與失業率",
+  16:"Process｜可可豆加工流程",
+  17:"Table｜美國四城市大學畢業生就業率（2005）"
 };
 // [圖, 類型, 我寫的, 訂正, 為什麼]
 const DATA=[
@@ -215,7 +217,31 @@ const DATA=[
 
 [15,"D","The figure of non-English-speaking people… ／ The figure of native Londoners…","The figure for non-English-speaking people… ／ The figure for native Londoners…","⭐ 重複犯：the figure FOR，不是 of。"],
 [15,"S","…it had a decrease to 2%.","…it fell to 2%.","had a decrease 不自然 → 直接用 fell。"],
-[15,"W","…their unemployment rate kept in the lowest level.","…their unemployment rate remained the lowest.","keep in the lowest level 不是英文的說法 → remained the lowest。"]
+[15,"W","…their unemployment rate kept in the lowest level.","…their unemployment rate remained the lowest.","keep in the lowest level 不是英文的說法 → remained the lowest。"],
+
+[16,"W","The diagram depicts the three stages of how to manufacture cocoa beans.","The diagram depicts the three stages involved in processing cocoa beans.","可可豆是被加工的原料，不是被製造的產品 → process cocoa beans；the stages of how to 冗長 → the stages involved in。"],
+[16,"W","It is true that producing cocoa beans includes three main stages.","It is clear that the processing of cocoa beans consists of three main stages.","這張圖是「加工」可可豆，不是「生產」可可豆；流程圖用 consist of / comprise（comprise 不加 of）；Overview 開頭用 It is clear that。"],
+[16,"D","We can also notice that the process begins with cocoa beans picking and culminates with products sold to consumers and industries.","We can also notice that the process begins with the picking of cocoa beans and culminates in the production of various products for both consumers and industrial use.","cocoa beans picking → the picking of cocoa beans；culminate IN（不是 with）；圖上沒有畫「銷售」→ for consumers / for industrial use。"],
+[16,"A","（Overview 只寫了三個階段、起點和終點）","Following the initial preparation, the process splits into two separate pathways.","Overview 漏掉這張圖最重要的特色：流程在中間分成兩條加工路線。"],
+[16,"G","In the beginning, cocoa beans are picked and then separated from whole beans to shells, after which are dried.","Initially, cocoa beans are picked and their shells are removed, after which the beans are dried.","separate A from B，不是 from…to…；⭐ after which 後面一定要有主詞 → after which the beans are dried。"],
+[16,"D","Subsequently, those beans are pressed on the second stage.","Subsequently, the dried beans are pressed in the second stage.","階段用 in / during，不用 on；those beans → the dried beans 更清楚。"],
+[16,"W","The second stage can be separated into two measures: one is further pressing cocoa beans, and the other is further refining cocoa beans.","The process then splits into two separate pathways: one involving further pressing and the other involving further refining.","measure＝為解決問題採取的措施，不是流程分支 → pathway / branch；split into；平行結構 one involving A and the other involving B。"],
+[16,"W","Further pressing is to make cocoa cake.","Further pressing produces cocoa cake.","is to make 不自然 → 直接用 produces / yields。"],
+[16,"A","Cocoa beans are ground into cocoa powder which are sold to consumers and cocoa liquor which are used by cake or drinks industries.","The resulting cocoa cake is ground into cocoa powder and cocoa liquor. The former is intended for consumers, while the latter is used in the production of cakes and drinks.","⭐ 被研磨的是 cocoa cake，不是 cocoa beans（加工對象會隨階段改變）；powder、liquor 不可數 → which is；用 the former / the latter。"],
+[16,"G","As for further refining is to produce industrial chocolate which requires sugar.","In the second pathway, the beans are further refined, and sugar is added to produce industrial chocolate.","As for 是介系詞片語，不能當主詞（As for X 後面要接完整句子）；加糖用被動 sugar is added。"],
+[16,"D","Lastly, cocoa beans experienced final processing, and were formed into chocolate products which are sold to customers.","Finally, the industrial chocolate undergoes final processing to produce finished chocolate products for consumers.","流程圖全篇用現在式，不能突然變過去式；做最終加工的是 industrial chocolate；程序用 undergo，experience 用於增減變化。"],
+
+[17,"W","The table depicts … university graduates who are from four US cities … three different occupations.","The table depicts the employment rates of university graduates in four US cities in 2005, broken down into three categories of employment.","occupation＝職業（醫生、老師），這裡是就業「類型」→ categories of employment；who are from 會改變原題意思 → graduates in。"],
+[17,"W","It is clear that permanent employment took the highest proportion among these three types fo employment.","It is clear that permanent employment accounted for the largest proportion among the three types of employment.","佔比例的固定搭配是 account for the largest proportion，不是 take；fo → of 拼字。"],
+[17,"A","（Overview 只寫 permanent employment 比例最高，沒提例外）","Permanent employment accounted for the largest proportion in all cities except Chicago, where temporary employment was more common. Overseas employment accounted for relatively small proportions in all four cities.","⭐ Overview 要寫「整體特徵＋例外」：Chicago 是唯一臨時就業多於永久就業的城市；海外就業普遍很少也是重點。"],
+[17,"W","…New York had the highest total employment, whereas San Francisco and Los Angeles showed the lowest figure in total employment.","…graduates in New York had the highest overall employment rate, whereas those in San Francisco and Los Angeles recorded the joint-lowest rate.","比的是「就業率」不是「就業」→ overall employment rate；靜態數據用 recorded，不用 showed；兩城市同為最低 → joint-lowest。"],
+[17,"S","The percentage of permanent employment in New York accounted for 55%.","Permanent employment accounted for 55% of graduates in New York. ／ The proportion of graduates in permanent employment in New York stood at 55%.","⭐ 比例本身不能再「佔」多少比例：類別當主詞 + account for / make up；percentage / proportion / figure 當主詞 + stood at / was。"],
+[17,"A","…which was two times more than that of Chicago, at 24.2%.","…which was more than twice the corresponding figure for Chicago, at 24.2%.","55 ÷ 24.2 ≈ 2.27 → more than twice；two times more than 意思不清，不要用。"],
+[17,"A","…the figure for Chicago stood at 36.3%, which was almost eight times as much as that for New York, at 9.7%.","…the figure for Chicago stood at 36.3%, which was just over four times as high as that for New York, at 8.7%.","36.3 ÷ 8.7 ≈ 4.17 → just over four times（倍數算錯）；百分比用 as high as，不用 as much as；9.7% 抄錯，應為 8.7%。"],
+[17,"D","According to overseas employment, the proportion for New York and Chicago was the same, both at 2.3%.","Regarding overseas employment, the proportions for New York and Chicago were identical, both at 2.3%.","According to 後面接資訊來源（According to the table），主題用 Regarding / In terms of；兩個城市 → proportions were（複數）；the same → identical。"],
+[17,"S","However, the percentage for Los Angeles made up 5%, which was double that of San Francisco (2.5%).","However, the percentage for Los Angeles stood at 5%, which was double that of San Francisco (2.5%).","⭐ percentage 當主詞不能接 made up → stood at；後半 which was double that of 是對的，保留。"],
+[17,"W","Meanwhile, Los Angeles and San Francisco had the same proportion of total employment, both at 53%.","Meanwhile, Los Angeles and San Francisco recorded identical overall employment rates, both at 53%.","the same proportion of total employment 語意不精準 → identical overall employment rates。"],
+[17,"G","Then, the share of total employment in New York was 66%, which was slightly higher than that of Chicago, at 62.8%.","By comparison, the overall employment rate in New York was 66%, which was slightly higher than that in Chicago, at 62.8%.","靜態圖表沒有先後順序，不用 Then → By comparison；the share of total employment → the overall employment rate；前面用 in New York，後面也用 that in。"]
 ];
 
 const KEY="task1-error-practice-v1";

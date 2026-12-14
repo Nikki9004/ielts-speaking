@@ -97,6 +97,23 @@ svg .acc{fill:var(--accent)}
 svg .tree{fill:#7cc48e;stroke:#3f8f57}
 svg .water{fill:#9cc7f0;stroke:#4a86c5}
 .types{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}.tbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font-size:14px}.tbtn small{color:var(--muted);font-size:12px}.tbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}.tbtn.on small{color:#fff;opacity:.85}.tbtn.done small{color:var(--ok)}.tbtn.on.done small{color:#fff}.tot{font-size:12.5px;color:var(--muted);white-space:nowrap}.multi{font-size:12.5px;color:var(--muted);margin:2px 0 0}.sent.more{margin-top:2px}.num{color:var(--accent);font-weight:700;font-size:14px}.sent input.iok,.cell input.iok{border-bottom-color:var(--ok);background:var(--ok-soft)}.sent input.ibad,.cell input.ibad{border-bottom-color:var(--bad);background:var(--bad-soft,rgba(220,60,60,.12))}.cell input+input{margin-top:4px}
+body.fullmode .q.fillq{display:none}
+body:not(.fullmode) .q.fullq{display:none}
+.fullq .body{flex:1;min-width:0}
+.fcn{font-size:16px;font-weight:600;margin-bottom:2px}
+.fask{font-size:13px;color:var(--muted);margin-top:2px}
+.fullq .fin{display:block;width:100%;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink);margin-top:4px;min-height:58px;resize:vertical}
+.fullq.ok .fin{border-color:var(--ok);background:var(--ok-soft)}
+.fullq.bad .fin{border-color:var(--bad)}
+.fb ins{text-decoration:none;background:var(--ok-soft);color:var(--ok);border-radius:3px;padding:0 3px;font-weight:700}
+.fb del{color:var(--bad)}
+.fb .dif{display:block;color:var(--ink);background:var(--bg);border-radius:6px;padding:4px 8px;margin-top:3px;line-height:1.9}
+h2.ch{cursor:pointer;user-select:none}
+h2.ch::before{content:'▾ ';color:var(--accent)}
+section.col h2.ch::before{content:'▸ '}
+section.col h2.ch::after{content:'　點開';font-size:13px;color:var(--muted);font-weight:400}
+section.col>*:not(h2){display:none}
+section.col h2{margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -107,7 +124,7 @@ svg .water{fill:#9cc7f0;stroke:#4a86c5}
 <div class="types" id="types"></div>
 <div class="bar">
 <div class="prog"><b id="score">0 / 0</b><span id="total" class="tot"></span><div class="meter"><i id="meter"></i></div>
-<div class="tools"><button class="btn" id="wrongBtn" type="button">只看未答對</button><button class="btn" id="resetBtn" type="button">重設</button></div></div>
+<div class="tools"><button class="btn" id="modeBtn" type="button" hidden></button><button class="btn" id="colBtn" type="button">全部收合</button><button class="btn" id="expBtn" type="button">全部展開</button><button class="btn" id="wrongBtn" type="button">只看未答對</button><button class="btn" id="resetBtn" type="button">重設</button></div></div>
 <nav class="toc" id="toc"></nav>
 </div>
 <div id="app"></div>
@@ -728,6 +745,7 @@ const H=['Country','Health $','Life exp.','Obesity %'];
 const R=[['USA','10,900','77','36'],['Japan','4,700','84','4'],['UK','4,500','81','28'],['Brazil','1,500','76','22'],['France','5,500','82','17']];
 const HY=['Country','2000','2010','2020'];
 const RY=[['France','30','38','45'],['Spain','10','18','30'],['Italy','28','28','28'],['Canada','25','22','18'],['Japan','15','22','30']];
+const TOUR=hl=>BAR([['Spain',60],['Japan',30],['Brazil',15],['Peru',5]].map(([l,v])=>({l,v,hl:hl.includes(l)})),{title:'Tourists (millions)'});
 const PAGE={k:'table',key:'t1-table-practice-v1',sections:[
 {id:'extreme',short:'最高最低',title:'① 找重點：最高、最低、範圍、例外',
  tip:'表格題最常犯的錯是<b>逐格照抄數字</b>。先找每一欄 / 每一列的<b>最高、最低、例外</b>，再用 <b>by far</b>（遙遙領先）、<b>ranged from … to …</b>、<b>the only …</b> 把重點挑出來。',
@@ -814,10 +832,81 @@ const PAGE={k:'table',key:'t1-table-practice-v1',sections:[
  ['西班牙的數字增加了兩倍，從 10 增加到 30。','The figure for Spain tripled, from 10 to 30.'],
  ['至於肥胖率，美國最高。','With regard to obesity, the USA had the highest rate.'],
  ['儘管美國支出最多，它的平均壽命卻是最低的之一。','Despite spending the most, the USA had one of the lowest life expectancies.'],
- ['整體而言，法國每一年的數字都是最高的。','Overall, France recorded the highest figure in every year.']]}
+ ['整體而言，法國每一年的數字都是最高的。','Overall, France recorded the highest figure in every year.']]},
+
+{id:'subject',short:'主詞怎麼選',title:'⑦ 主詞怎麼選：「美國的支出遙遙領先」',
+ tip:'<b>US\'s healthcare spending</b> 不自然：① 國名前要有 <b>the</b>（the USA / the UK）② Task 1 很少用「國家\'s + 數據」當主詞。用下面三種主詞：<div class="tw"><table><tr><th>主詞</th><th>例句</th></tr><tr><td>① 國家當主詞（最自然）</td><td><b>The USA spent</b> far more on healthcare <b>than any other country</b>.</td></tr><tr><td>② 數據當主詞（用 in）</td><td>Healthcare spending <b>in the USA</b> was <b>by far the highest</b>.</td></tr><tr><td>③ the figure for</td><td><b>The figure for the USA</b> was significantly higher <b>than those of</b> the other four countries.</td></tr></table></div><b>遙遙領先：</b>by far the highest／far higher than／far exceeded／more than twice as much as／ranked first, followed by …',
+ items:[
+ {fig:TBL(H,R,[[0,1]],{col:1}),zh:'① 國家當主詞：花費',s:'The USA ___ far more on healthcare than any other country.',a:'spent',note:'spend 的過去式 spent。Task 1 有年份或過去資料時用過去式。'},
+ {fig:TBL(H,R,[[0,1]],{col:1}),zh:'spend + 錢 + ? + 東西',s:'The USA spent the most ___ healthcare.',a:'on',note:'固定搭配 spend money <b>on</b> something，不是 in。'},
+ {fig:TBL(H,R,[[0,1]],{col:1}),zh:'② 數據當主詞：美國的支出',s:'Healthcare spending ___ the USA was by far the highest.',a:'in',note:'spending in + 國家，比 the USA\'s spending / spending of the USA 自然。'},
+ {fig:TBL(H,R,[[0,1]],{col:1}),zh:'③ 某國的數字',s:'The ___ for the USA was significantly higher than those of the other four countries.',a:'figure',note:'the figure for + 國家，可以代替任何一欄的數據，避免一直重複 healthcare spending。'},
+ {fig:TBL(H,R,[[0,1]],{col:1}),zh:'比較數字（複數）',s:'The figure for the USA was far higher than ___ of the other countries.',a:'those',note:'要拿「數字」比「數字」：those of the other countries = the figures of the other countries。'},
+ {fig:TBL(H,R,[[1,2],[2,2]],{col:2}),zh:'比較數字（單數）',s:"Japan's life expectancy was higher than ___ of the UK.",a:'that',note:'that of the UK = the UK\'s life expectancy。寫 than the UK 就變成拿壽命跟國家比。'},
+ {fig:TBL(H,R,[[0,1]],{col:1}),zh:'國名前要加冠詞',s:"___ USA's healthcare spending was the highest.",a:'The',note:'the USA / the UK / the Netherlands 一定要有 the；Japan、Brazil、France 不用。'},
+ {fig:TBL(H,R,[[0,1]],{col:1}),zh:'遙遙最高',s:'Healthcare spending in the USA was ___ the highest.',a:'by far',note:'by far 放在最高級前面：by far the highest / by far the most。'},
+ {fig:TBL(H,R,[[0,1]],{col:1}),zh:'遠遠超過（動詞）',s:'Spending in the USA ___ that of every other country.',a:'far exceeded|outstripped|exceeded|surpassed'},
+ {fig:TBL(H,R,[[0,1],[4,1]],{col:1}),zh:'排第一，接著是…',s:'The USA ranked first, ___ by France.',a:'followed'},
+ {fig:TBL(H,R,[[0,1],[2,1]],{col:1}),zh:'兩倍多（10,900 vs 4,500）',s:'The USA spent more than twice as ___ as the UK on healthcare.',a:'much',note:'錢不可數 → twice as <b>much</b> as；人數可數 → twice as <b>many</b> as。'},
+ {fig:TBL(H,R,[[1,1],[1,2]],{row:1}),zh:'儘管（後接 V-ing）',s:'___ spending far less than the USA, Japan had the longest life expectancy.',a:'Despite|In spite of',note:'Despite + V-ing / 名詞；Although + 完整句子（Although Japan spent far less …）。'}]},
+
+{id:'fix',html:'<div style="max-width:440px;margin:4px 0 8px">'+TBL(H,R)+'</div>',short:'改錯',title:'⑧ 改錯：主詞與比較的常見錯誤',tip:'每句都有錯，把正確的句子打出來，再看參考答案。重點：<b>the USA</b>、<b>spend on</b>、<b>that / those of</b>、<b>by far + 最高級</b>、寫出類別。',tr:[
+ ["✗ US's healthcare spending is the highest.","The USA spent the most on healthcare. ／ The USA's healthcare spending was the highest.（國名加 the；過去式）"],
+ ['✗ The USA spent the most money in healthcare.','The USA spent the most on healthcare.（spend … on）'],
+ ["✗ Japan's life expectancy was higher than the UK.","Japan's life expectancy was higher than that of the UK.（壽命比壽命，不是比國家）"],
+ ['✗ With regards to obesity, USA had the highest rate.','With regard to obesity, the USA had the highest rate.（regard 不加 s；USA 前加 the）'],
+ ['✗ The healthcare spending of Brazil was lowest, at only 1,500 dollars.','Healthcare spending in Brazil was the lowest, at only $1,500 per person.（spending in；最高級加 the；寫單位）'],
+ ['✗ The USA was the highest.','The USA had the highest healthcare spending.（要寫出是哪一個類別）'],
+ ['✗ The USA spent by far more than other countries.','The USA spent far more than any other country. ／ The USA spent by far the most.（by far 接最高級；比較級用 far）'],
+ ['✗ Obesity rate of USA and UK were higher than other countries.','Obesity rates in the USA and the UK were higher than those of the other countries.（複數 rates；加 the；those of）']]},
+
+{id:'rewrite',html:'<div style="max-width:440px;margin:4px 0 8px">'+TBL(H,R)+'</div>',short:'換寫法翻譯',title:'⑨ 中翻英：同一個意思換三種主詞',tip:'練 by far、twice as much as、followed by、the figure for、despite、those of / that of。可以試著每題用兩種寫法。',tr:[
+ ['美國的醫療支出遙遙領先，每人 10,900 美元。（用 by far）','The USA spent by far the most on healthcare, at $10,900 per person. ／ Healthcare spending in the USA was by far the highest, at $10,900 per person.'],
+ ['美國的醫療支出是英國的兩倍多。','The USA spent more than twice as much as the UK on healthcare. ／ Spending in the USA was more than double that of the UK.'],
+ ['美國排第一，接著是法國。','The USA ranked first, followed by France.'],
+ ['巴西的醫療支出最低，每人只有 1,500 美元。（用 the figure for）','The figure for Brazil was the lowest, at just $1,500 per person.'],
+ ['雖然日本的花費比美國少很多，平均壽命卻最長。','Although Japan spent far less than the USA, it had the longest life expectancy, at 84 years. ／ Despite spending far less than the USA, Japan had the longest life expectancy.'],
+ ['美國和英國的肥胖率明顯高於其他三國。','Obesity rates in the USA and the UK were considerably higher than those of the other three countries.'],
+ ['日本的平均壽命比英國長。（用 that of）',"Japan's life expectancy was longer than that of the UK. ／ Japan had a longer life expectancy than the UK."],
+ ['美國的支出遠遠超過其他國家。（用 far exceeded）','Spending in the USA far exceeded that of the other countries.']]},
+
+{id:'para',html:'<div style="max-width:440px;margin:4px 0 8px">'+TBL(H,R)+'</div>',short:'寫一段 Body',title:'⑩ 寫一段 Body：只寫醫療支出這一欄',tip:'3–4 句：① 用 <b>In terms of / With regard to</b> 開頭 ② 最高（美國，要有遙遙領先的感覺）③ 用 <b>followed by / similar … respectively</b> 帶中間 ④ 最低（巴西）附數字。',tr:[
+ ['看表格，寫一段 Healthcare spending 的 Body。','In terms of healthcare spending, the USA spent by far the most, at $10,900 per person, roughly double the figure for France ($5,500), which ranked second. Japan and the UK spent similar amounts, at $4,700 and $4,500 respectively. By contrast, the figure for Brazil was much lower, at just $1,500 per person.']]},
+
+{id:'times',short:'幾倍怎麼說',title:'⑪ 幾倍怎麼說：twice as many as / double / doubled',
+ tip:'<b>日本的遊客是巴西的兩倍</b>（30 vs 15 million）有好幾種寫法：<div class="tw"><table><tr><th></th><th>寫法</th><th>說明</th></tr>'+
+ '<tr><td>✓</td><td>Japan received <b>twice as many</b> tourists <b>as</b> Brazil.</td><td>最自然。可數 many／不可數 much／rate、figure 用 high</td></tr>'+
+ '<tr><td>✓</td><td>Japan received <b>two times as many</b> tourists as Brazil.</td><td>文法對，但兩倍通常說 twice；三倍以上才用 three / four times</td></tr>'+
+ '<tr><td>✓</td><td>Japan received <b>double the number of</b> tourists that Brazil did.</td><td>double / twice + the number of + 名詞</td></tr>'+
+ '<tr><td>✓</td><td>The number of tourists to Japan <b>was double that of</b> Brazil.</td><td>was double / was twice + <b>that of</b>（數字比數字）</td></tr>'+
+ '<tr><td>✗</td><td>Japan <b>doubled</b> Brazil. ／ Japan was double Brazil.</td><td><b>doubled 是動詞＝同一個東西隨時間「變成兩倍」</b>，不能拿來比兩個國家</td></tr>'+
+ '<tr><td>⚠</td><td>two times more than …</td><td>意思有爭議（2 倍還是 3 倍？），考試避免</td></tr></table></div>'+
+ '<b>其他倍數：</b>three / four times as many as · half as many as（一半）· a third as many as（三分之一）· more than double（兩倍多）· roughly / almost three times（約／將近三倍）。<b>差距不是倍數：</b>15 million <b>more</b> tourists than …',
+ items:[
+ {fig:TOUR(['Japan','Brazil']),zh:'兩倍（可數名詞）',s:'Japan received ___ as many tourists as Brazil.',a:'twice|two times',note:'twice as many as 最常用；two times as many as 也對。遊客可數 → many。'},
+ {fig:TOUR(['Japan','Brazil']),zh:'兩倍 + the number of',s:'Japan received ___ the number of tourists that Brazil did.',a:'twice|double',note:'twice / double 直接放在 the number of 前面，不用 as … as。'},
+ {fig:TOUR(['Japan','Brazil']),zh:'數字當主詞：was ___ that of',s:'The number of tourists to Japan was ___ that of Brazil.',a:'double|twice',note:'that of Brazil = the number of tourists to Brazil，數字比數字。'},
+ {fig:TOUR(['Spain','Brazil']),zh:'四倍（60 vs 15）',s:'Spain received ___ times as many tourists as Brazil.',a:'four/4'},
+ {fig:TOUR(['Spain','Japan']),zh:'兩倍：Spain vs Japan（60 vs 30）',s:'Spain attracted twice as many visitors ___ Japan.',a:'as',note:'as many … <b>as</b>，不是 than。'},
+ {fig:TOUR(['Brazil','Japan']),zh:'一半',s:'Brazil received only ___ as many tourists as Japan.',a:'half'},
+ {fig:TOUR(['Peru','Brazil']),zh:'三分之一（5 vs 15）',s:'Peru received a ___ as many tourists as Brazil.',a:'third',note:'a third / one third as many as；四分之一 a quarter as many as。'},
+ {fig:TBL(H,R,[[0,1],[2,1]],{col:1}),zh:'兩倍多（10,900 vs 4,500）',s:'Spending in the USA was more than ___ that of the UK.',a:'double|twice',note:'more than double / more than twice = 兩倍多。'},
+ {fig:TBL(H,R,[[0,3],[4,3]],{col:3}),zh:'比率用 high（36% vs 17%）',s:'The obesity rate in the USA was more than twice as ___ as that in France.',a:'high',note:'rate / figure / percentage 用 high / low，不用 many / much。'},
+ {fig:TBL(H,R,[[1,1],[3,1]],{col:1}),zh:'約三倍（4,700 vs 1,500）',s:'Japan spent ___ three times as much as Brazil.',a:'roughly|about|around|approximately|almost|nearly',note:'錢不可數 → as much as。'},
+ {fig:TBL(HY,RY,[[4,1],[4,3]],{row:4}),zh:'隨時間變兩倍（15 → 30）',s:'The figure for Japan ___ , from 15 in 2000 to 30 in 2020.',a:'doubled',note:'<b>doubled</b> 只用在同一個東西前後比較（時間變化）。三倍 tripled，四倍 quadrupled。'},
+ {fig:TOUR(['Japan','Brazil']),zh:'差距，不是倍數（30 − 15）',s:'Japan received 15 million ___ tourists than Brazil.',a:'more',note:'差多少用 more … than；差幾倍用 twice as many as。'}]},
+
+{id:'timestr',short:'倍數翻譯',title:'⑫ 中翻英：倍數',html:'<div style="max-width:440px;margin:4px 0 8px">'+TOUR([])+'</div>',tip:'遊客圖：Spain 60、Japan 30、Brazil 15、Peru 5（million）。第一題試著寫出 4 種。',tr:[
+ ['日本的遊客是巴西的兩倍。（寫 4 種）','Japan received twice as many tourists as Brazil. ／ Japan received two times as many tourists as Brazil. ／ Japan received double the number of tourists that Brazil did. ／ The number of tourists to Japan was double (twice) that of Brazil.'],
+ ['西班牙的遊客是巴西的四倍。','Spain received four times as many tourists as Brazil.'],
+ ['巴西的遊客只有日本的一半。','Brazil received only half as many tourists as Japan.'],
+ ['秘魯的遊客是巴西的三分之一。','Peru received a third as many tourists as Brazil.'],
+ ['美國的肥胖率是法國的兩倍多。','The obesity rate in the USA was more than double that of France. ／ The obesity rate in the USA was more than twice as high as that in France.'],
+ ['日本的數字在 2000 到 2020 年間增加了一倍。','The figure for Japan doubled between 2000 and 2020.'],
+ ['日本比巴西多了 1,500 萬名遊客。','Japan received 15 million more tourists than Brazil.']]}
 ]};
 
-PAGE.label='📋 表格';PAGE.sub='by far / ranged from … to … / the only / neither … nor、respectively / similar / 倍數、有年份的表格、with regard to / in terms of；附選材策略、模板、中翻英。';return PAGE})());
+PAGE.label='📋 表格';PAGE.sub='by far / ranged from … to … / the only / neither … nor、respectively / similar / 倍數、有年份的表格、with regard to / in terms of；附選材策略、模板、中翻英；新增：主詞怎麼選（the figure for / spending in / that of）、改錯、換寫法翻譯、寫一段 Body、幾倍怎麼說（twice as many as / double that of / doubled）。';return PAGE})());
 PAGES.push((function(){
 const CARS=(o={})=>LINE([{p:[20,28,36,44,52]}],{title:'Cars owned (millions)',dots:[[0,0,'20'],[0,4,'52']],...o});
 const WHY=(h)=>PIE1([{v:40,l:'Work',hl:h==='Work'},{v:35,l:'Leisure',hl:h==='Leisure'},{v:25,l:'School',hl:h==='School'}]);
@@ -908,12 +997,157 @@ const PAGE={k:'mixed',key:'t1-mixed-practice-v1',sections:[
 
 PAGE.label='🧩 混合圖表';PAGE.sub='Introduction 一句交代兩圖、Overview 兩圖都要有重點、換段 Turning to / As for、並列兩圖資料（coincided with, despite）；附段落分配、模板、中翻英。';return PAGE})());
 
+PAGES.push((function(){
+const PAGE={k:'mine',key:'t1-mine-practice-v1',sections:[
+{id:'rank',short:'錯誤排行',title:'🔁 我最常錯的 8 類（來自錯句訂正 121 句）',html:`
+<div class="tip">把 <b>Task1_錯句訂正練習</b> 裡的 121 句錯句依「錯的原因」重新分組，次數多的排前面。每一類都用<b>我自己寫錯的句子</b>出題，灰字是當時寫錯的樣子（✗）。預設是<b>打整句</b>：把正確的句子整句打出來，錯的地方會標出來；上方按鈕可以切換回填空。</div>
+<div class="tw"><table><tr><th>#</th><th>常錯問題</th><th>約幾次</th><th>一句話記住</th></tr>
+<tr><td>①</td><td>數據當主詞配錯動詞</td><td>15</td><td>the figure / number / rate <b>rose / fell / stood at</b>，不接 saw、showed、had a rise、made up</td></tr>
+<tr><td>②</td><td>搭配詞・用字</td><td>15</td><td>reach a peak <b>of</b>、<b>make</b> a job offer、culminate <b>in</b>、popular <b>among</b></td></tr>
+<tr><td>③</td><td>數字・圖意不符</td><td>15</td><td>交卷前對數字、方位、類別；不同年齡比較沒有時間軸，不寫增減</td></tr>
+<tr><td>④</td><td>不可數・單複數・冠詞</td><td>13</td><td>production / training 不可數；<b>the</b> Philippines；兩項同數字加 <b>each</b></td></tr>
+<tr><td>⑤</td><td>句子結構・指涉</td><td>12</td><td>As for X, + 完整句；不用 then 接句子；it / they / which 指不清楚就寫出主詞</td></tr>
+<tr><td>⑥</td><td>時態・語態</td><td>9</td><td>過去年份用過去式；流程圖用現在式＋被動</td></tr>
+<tr><td>⑦</td><td>比較對象</td><td>8</td><td>the figure <b>for</b> X；數字比數字用 <b>that of / those of</b></td></tr>
+<tr><td>⑧</td><td>倍數算錯・寫法</td><td>7</td><td>先算 ÷ 再寫；X times <b>that of</b>；百分比用 <b>as high as</b>；不寫 two times more than</td></tr>
+</table></div>`},
+
+{id:'subj',short:'①主詞＋動詞',title:'① 數據當主詞：不接 saw / showed / had a rise',
+ tip:'<b>數字當主詞</b>（the figure / the number / the rate / the percentage）→ <b>rose / fell / stood at / was / peaked</b>。<br><b>類別當主詞</b>（Permanent employment / Business travel）→ <b>accounted for / made up</b>。<br><b>stood at</b> 只接靜態數字；<b>had a rise / has a change / represented a rise</b> → 直接用 rose / changed。',
+ items:[
+ {zh:'✗ …the figure stood at 19%, seeing a significant rise to 75%',s:'The figure for phones stood at around 19%, and it ___ dramatically to about 75% by 1999.',a:'rose/increased/grew/jumped',note:'the figure 不接 see / saw / experience，直接用 rose。'},
+ {zh:'✗ the numbers of tourists … showed a significant increase',s:'The numbers of tourists from the UK and the US ___ significantly over the decade.',a:'rose/increased/grew'},
+ {zh:'✗ 5 people per household has a rise',s:'The proportion of five-person households ___ from 8% to 13%.',a:'rose/increased/grew'},
+ {zh:'✗ it had a decrease to 2%',s:'Among native Londoners, the unemployment rate ___ to 2%.',a:'fell/dropped/decreased/declined'},
+ {zh:'✗ the growth rate … saw a far lower rise at 33%',s:'By contrast, the growth rate for United Airlines was far ___ , at 33%.',a:'lower',note:'rate 不接 saw；靜態數字用 was / stood at。'},
+ {zh:'✗ the percentage for Los Angeles made up 5%',s:'The percentage for Los Angeles ___ at 5%.',a:'stood',note:'percentage 本身就是比例，不能再 make up 多少。'},
+ {zh:'✗ The percentage of permanent employment … accounted for 55%',s:'Permanent employment ___ for 55% of graduates in New York.',a:'accounted',note:'類別當主詞 + account for / make up。'},
+ {zh:'✗ The book display also has a change of its size',s:'The book display has also ___ in size and position.',a:'changed'},
+ {zh:'✗ each layer … shows a descending amount of sand particles',s:'The number of sand particles in each layer ___ from bottom to top.',a:'decreases/declines/falls/drops'},
+ {zh:'✗ children who watched TV saw the same percentages…',s:'The percentages of children aged 9–11 and 12–16 who watched TV each ___ at 80%.',a:'stood',note:'沒有上升下降，就不用 saw。'},
+ {zh:'✗ it represented a dramatic rise to about 75%',s:'After overtaking the figure for the Philippines in 2000, the figure ___ significantly to around 75%.',a:'rose/increased/grew'}]},
+
+{id:'colloc',short:'②搭配詞',title:'② 搭配詞・用字',
+ tip:'這些都是我直翻中文造成的：<b>experience a peak at</b> → reach a peak <b>of</b>；<b>give</b> a job offer → <b>make</b>；culminate <b>with</b> → <b>in</b>；famous <b>by</b> students → popular <b>among</b>；<b>climbed / soared</b> → rose / followed a similar trend；<b>measure</b>（措施）≠ 流程分支 → pathway。',
+ items:[
+ {zh:'✗ experiencing a peak at approximately 23 million',s:'After reaching a peak ___ approximately 23 million in 1995, it declined.',a:'of'},
+ {zh:'✗ peaked in 2004, at 2,450,000（peak 不接 at）',s:'The figure for resorts peaked in 2004, ___ 2,450,000.',a:'with'},
+ {zh:'✗ they all give a job offer',s:'All three companies ___ a job offer at the end.',a:'make'},
+ {zh:'✗ the process reaches the job offer',s:'The process ends ___ a job offer.',a:'with'},
+ {zh:'✗ culminates with products sold to consumers',s:'The process culminates ___ the production of various products.',a:'in'},
+ {zh:'✗ permanent employment took the highest proportion',s:'Permanent employment accounted for the ___ proportion.',a:'largest/biggest/greatest/highest'},
+ {zh:'✗ producing cocoa beans includes three main stages',s:'The processing of cocoa beans consists ___ three main stages.',a:'of'},
+ {zh:'✗ the entrance still stays at the same position',s:'The entrance remains ___ the same position.',a:'in'},
+ {zh:'✗ the same with the other companies',s:'The first step was the same ___ in the other companies.',a:'as'},
+ {zh:'✗ much more famous by students',s:'Drawing and literature were much more popular ___ students at School B.',a:'among/with'},
+ {zh:'✗ separated from whole beans to shells',s:'The shells are separated ___ the beans.',a:'from'},
+ {zh:'✗ the local reference books have changed to new books',s:'The local reference books have been ___ by new books.',a:'replaced'},
+ {zh:'✗ computers climbed from 40% to 70%',s:'Computers followed a similar ___ , rising from around 40% to just over 70%.',a:'trend/pattern'},
+ {zh:'✗ coat production had soared to 25 million',s:'By 2010, coat production had ___ dramatically to 25 million.',a:'risen/increased/grown'}]},
+
+{id:'data',short:'③數字・圖意',title:'③ 數字・圖意不符：交卷前檢查',html:`
+<details class="ref" open><summary>我寫錯過的數據（交卷前一定要對）</summary><div class="tw"><table><tr><th>錯在哪</th><th>我寫的 ✗</th><th>正確 ✓</th></tr>
+<tr><td>數字抄錯（差十倍）</td><td>8,000,000</td><td>800,000</td></tr>
+<tr><td>數字抄錯</td><td>9.7%／a rise to 16%</td><td>8.7%／rose from 8% to 13%</td></tr>
+<tr><td>年份錯</td><td>in 1990 and 2009</td><td>in 1999 and 2009</td></tr>
+<tr><td>張冠李戴</td><td>Coat production rose from 10 to 15 million</td><td>Dress production …</td></tr>
+<tr><td>兩項數字對調</td><td>Drawing 38%，Literature 50%</td><td>Drawing 50%，Literature 37%</td></tr>
+<tr><td>方位錯</td><td>north-west of the gift shop／to the north</td><td>northeast／to the south</td></tr>
+<tr><td>倍數算錯</td><td>ten times／almost eight times</td><td>over five times／just over four times</td></tr>
+<tr><td>沒有時間軸卻寫增減</td><td>games represented a significant decline as children grew older</td><td>became less common</td></tr>
+<tr><td>Overview 漏重點</td><td>只寫最高的類別</td><td>加上例外（except Chicago）／流程分成兩條</td></tr>
+</table></div></details>`,
+ items:[
+ {zh:'✗ represented a significant decline（不同年齡層比較，沒有時間）',s:'Playing computer games became less ___ as children grew older.',a:'common/popular'},
+ {zh:'✗ the least popular item（數量不會 popular）',s:'The number of coats produced was the ___ among the three items in 1990.',a:'lowest/smallest'},
+ {zh:'✗ the production of coats was the most common garment',s:'Coats were by far the most ___ garment by the end of the period.',a:'produced/made'},
+ {zh:'Overview 漏掉的例外',s:'Permanent employment accounted for the largest proportion in all cities ___ Chicago.',a:'except/apart from/except for/other than/with the exception of'},
+ {zh:'Overview 漏掉的流程特色',s:'Following the initial preparation, the process ___ into two separate pathways.',a:'splits/divides/branches'},
+ {zh:'✗ fluctuated to about 41%（描述不準）',s:'The figure for the Philippines ___ at just under 50% in 1990 before falling to around 43%.',a:'peaked'}]},
+
+{id:'noun',short:'④不可數・冠詞',title:'④ 不可數・單複數・冠詞',
+ tip:'<b>production、training、sand、powder</b> 不可數 → 不加 s、用 that / this / which is。<b>the</b> USA / <b>the</b> Philippines / <b>the</b> UK。泛指用複數（DVD players、deserts）。兩項同數字 → <b>each at 22%</b>。可數用 number，不可數用 amount。',
+ items:[
+ {zh:'✗ the figure for Philippines',s:'After overtaking the figure for ___ Philippines in 2000, …',a:'the'},
+ {zh:'✗ reasons why they participated in those training',s:'…the reasons for participation in ___ training.',a:'this',note:'training 不可數 → this training，不是 those。'},
+ {zh:'✗ Coat productions, however, …',s:'Dress ___ , however, followed a similar trend.',a:'production'},
+ {zh:'✗ were the same, at 22%',s:'Self-tuition and weekend training were equivalent, ___ at 22%.',a:'each/both'},
+ {zh:'✗ The DVD player started at around 25%',s:'DVD ___ started at around 25% in 1995, but they dropped to 15% the next year.',a:'players'},
+ {zh:'✗ cocoa powder which are sold to consumers',s:'Cocoa powder, which ___ intended for consumers, …',a:'is'},
+ {zh:'✗ the proportion for New York and Chicago was the same',s:'The proportions for New York and Chicago ___ identical, both at 2.3%.',a:'were'},
+ {zh:'✗ amenities sited (sculpture, cafe, car park and hotel)',s:'…several new amenities were built, namely ___ sculpture, a café, a car park and a hotel.',a:'a'},
+ {zh:'✗ a descending amount of sand particles',s:'The ___ of sand particles decreases from bottom to top.',a:'number',note:'particles 可數 → number。'}]},
+
+{id:'struct',short:'⑤句子結構',title:'⑤ 句子結構：As for / then / with / which / it',
+ tip:'<b>As for X,</b> 後面要接完整句子（不能 As for X showed…）。<b>then</b> 不能連接兩個句子 → <b>, and</b>。<b>with</b> 只用在有關聯的補充。<b>which / it / they</b> 指不清楚就直接寫出主詞。<b>after which</b> 後面一定要有主詞。靜態圖沒有先後，不用 Then。',
+ items:[
+ {zh:'✗ As for the proportion of people in Thailand showed a slight rise',s:'As for Thailand, the proportion ___ slightly.',a:'rose/increased/grew'},
+ {zh:'✗ As for further refining is to produce industrial chocolate',s:'___ the second pathway, the beans are further refined.',a:'In'},
+ {zh:'✗ …until 2005, then they rebounded to almost 20 million',s:'It declined until 2005, ___ its figure rebounded to almost 20 million.',a:'and'},
+ {zh:'✗ With the figure for intensive training standing at 12%, …',s:'Intensive training stood at 12%, ___ distance learning was at a mere 5%.',a:'and/while/whereas'},
+ {zh:'✗ …separated…, after which are dried',s:'The shells are removed, after which the ___ are dried.',a:'beans',note:'after which 後面要有主詞。'},
+ {zh:'✗ For Company C, it uses external recruitment',s:'Company C ___ external recruitment.',a:'uses'},
+ {zh:'✗ Then, the share of total employment in New York was 66%',s:'By ___ , the overall employment rate in New York was 66%.',a:'comparison/contrast'},
+ {zh:'✗ …in 2005, which showed a huge growth rate at 249%',s:'The number of passengers rose to 300,000, ___ a remarkable 249% growth rate.',a:'marking/representing'},
+ {zh:'✗ Subsequently, they surpassed…（they 指誰？）',s:'Subsequently, coat ___ surpassed that of suits.',a:'production'}]},
+
+{id:'tense',short:'⑥時態・語態',title:'⑥ 時態・語態',
+ tip:'有過去年份 → <b>過去式</b>（watched、remained）。流程圖 → 全篇<b>現在式＋被動</b>（are moved、undergoes）。東西是「被加、被選」→ 被動（had been added、chosen）。數量變多 → 主動 increased。預測 → <b>is expected to</b>。',
+ items:[
+ {zh:'✗ Over 90% of children … choose to watch TV（2018）',s:'Over 90% of Japanese children aged 5 to 8 ___ TV.',a:'watched'},
+ {zh:'✗ cocoa beans experienced final processing（流程圖）',s:'Finally, the industrial chocolate ___ final processing.',a:'undergoes/goes through'},
+ {zh:'✗ additional sand particles would be transferred',s:'Additional sand particles ___ moved to another patch of wet sand.',a:'are'},
+ {zh:'✗ the popular tourist destination added some facilities',s:'Several facilities had been ___ to the tourist attraction.',a:'added'},
+ {zh:'✗ With United Airlines choosing by 300,000 people',s:'With United Airlines ___ by 300,000 people in 1995, …',a:'chosen'},
+ {zh:'✗ the number of trees in the south was increased',s:'The number of trees in the south had ___ .',a:'increased/risen/grown'},
+ {zh:'✗ it was presumed to become the second high figure',s:'It is ___ to become the second-highest figure in 2040.',a:'expected/predicted/projected/forecast'},
+ {zh:'✗ As the river is still in the same location（2000 vs 2010）',s:'The river ___ unchanged.',a:'remained'}]},
+
+{id:'cmp',short:'⑦比較對象',title:'⑦ 比較對象：the figure for / that of / those of',
+ tip:'<b>the figure FOR X</b>，不是 the figure of（我重複犯）。數字比數字 → 單數 / 不可數用 <b>that of</b>，複數用 <b>those of</b>。比的就是類別本身時<b>不要</b>加 that of（17%, well below holiday travel）。前面用 in New York，後面也用 that <b>in</b> Chicago。',
+ items:[
+ {zh:'✗ The figure of native Londoners…',s:'The figure ___ native Londoners was the highest.',a:'for'},
+ {zh:'✗ well over those of dresses and coats',s:'The production of suits stood at 15 million, well over ___ of dresses and coats.',a:'that',note:'production 不可數 → that。'},
+ {zh:'✗ they surpassed the production of suits',s:'Coat production surpassed ___ of suits in the early 2000s.',a:'that'},
+ {zh:'新題：複數比較',s:'The numbers of male smokers were higher than ___ of female smokers.',a:'those'},
+ {zh:'✗ well below that of holiday travel',s:'Business travel made up 17%, well below ___ travel.',a:'holiday',note:'比的是 holiday travel 這個類別本身，不需要 that of。'},
+ {zh:'✗ the numbers of American Airlines',s:'Its figure was more than double the figures ___ American Airlines and Alaska Airlines.',a:'for'},
+ {zh:'✗ slightly higher than that of Chicago',s:'The overall employment rate in New York was slightly higher than that ___ Chicago.',a:'in'}]},
+
+{id:'times',short:'⑧倍數',title:'⑧ 倍數：先算再寫',
+ tip:'先用計算機 <b>÷</b>，再決定 twice / more than twice / just over four times。寫法：<b>X times that of</b>、<b>X times as high as</b>（百分比、rate）、<b>as much as</b>（錢）。不寫 <b>two times more than / X times higher than</b>。<b>times</b> 不是 time，<b>than</b> 不是 then。',
+ items:[
+ {zh:'500,700 ÷ 86,000 ≈ 5.8（✗ over ten times higher than）',s:"Delta's figure was over ___ times that of JetBlue Airways.",a:'five/5'},
+ {zh:'55 ÷ 24.2 ≈ 2.27（✗ two times more than）',s:'55% was more than ___ the corresponding figure for Chicago.',a:'twice/double'},
+ {zh:'36.3 ÷ 8.7 ≈ 4.17（✗ almost eight times as much as）',s:'36.3% was just over four times as ___ as that for New York.',a:'high'},
+ {zh:'331,000 vs 32,000（✗ over ten-time then that of 2007）',s:'The figure was more than ten ___ the 2007 figure.',a:'times'},
+ {zh:'百分比比較（✗ approximately 20% more）',s:'Riding a bike was approximately 20% ___ among the 12–16 age group.',a:'higher'},
+ {zh:'✗ took well over the figure for women',s:'The figure for men ___ three times the figure for women.',a:'was'},
+ {zh:'✗ seven times as much as high',s:'The figure for sport was around seven times as ___ as that for School B.',a:'high'}]},
+
+{id:'fix',short:'改錯總複習',title:'⑨ 改錯總複習：我寫過的原句',tip:'都是我真的寫錯的句子。先自己改，再看參考答案（括號是老師的重點）。',tr:[
+ ['✗ Turning to phones, the figure stood at around 19%, seeing a significant rise to approximately 75% by 1999.','The figure for phones stood at around 19% at the beginning of the period, and it rose dramatically to about 75% by 1999.（the figure 不接 saw / seeing）'],
+ ['✗ …the numbers of tourists from the UK and the US showed a significant increase over a decade.','…the numbers of tourists from the UK and the US rose significantly over the decade.（number 不接 showed）'],
+ ['✗ However, the growth rate of JetBlue Airways stood at a dramatic increase from 1995 to 2005.','However, the growth rate of JetBlue Airways saw a dramatic increase from 1995 to 2005.（stood at 只接靜態數字）'],
+ ['✗ The production of suits stood at 15 million, which was well over those of dresses and coats at the beginning.','The production of suits stood at 15 million, which was well over that of dresses and coats at the beginning of the period.（production 不可數 → that）'],
+ ['✗ After experiencing a peak at approximately 23 million in 1995, they started to decline until 2005, then they rebounded to almost 20 million.','After reaching a peak of approximately 23 million in 1995, it declined until 2005, and its figure rebounded to almost 20 million.（reach a peak of；不用 then 接句子）'],
+ ['✗ The figure for tourists choosing to stay at resorts peaked in 2004, at 2,450,000.','The figure for tourists choosing to stay at resorts reached a peak of 2,450,000 in 2004.（peak 不接 at）'],
+ ['✗ As for the proportion of people in Thailand showed a slight rise…','As for Thailand, the proportion rose slightly…（As for X, + 完整句）'],
+ ['✗ The figure of non-English-speaking people…','The figure for non-English-speaking people…（the figure FOR）'],
+ ['✗ The percentage of permanent employment in New York accounted for 55%.','Permanent employment accounted for 55% of graduates in New York. ／ The proportion of graduates in permanent employment in New York stood at 55%.'],
+ ['✗ It is clear that watching TV was the most popular activity… playing computer games represented a significant decline as children grew older.','It is clear that watching TV was the most popular activity across all age groups. We can also notice that playing computer games became less common as children grew older.（沒有時間軸不寫增減）'],
+ ['✗ …which was two times more than that of Chicago, at 24.2%.','…which was more than twice the corresponding figure for Chicago, at 24.2%.（先算：55 ÷ 24.2 ≈ 2.27）'],
+ ['✗ In the beginning, cocoa beans are picked and then separated from whole beans to shells, after which are dried.','Initially, cocoa beans are picked and their shells are removed, after which the beans are dried.（after which + 主詞）'],
+ ['✗ Lastly, cocoa beans experienced final processing, and were formed into chocolate products which are sold to customers.','Finally, the industrial chocolate undergoes final processing to produce finished chocolate products for consumers.（流程圖用現在式）'],
+ ['✗ Reading also saw the equivalent figure for the children aged 9 to 11 and aged 12 to 16.','Reading also followed the same pattern, with 70% of children in both the 9–11 and 12–16 age groups choosing this activity.（活動不會 saw a figure）']]}
+]};
+PAGE.full=true;PAGE.cn={"subj": ["電話的數字一開始約為 19%，到 1999 年大幅上升到約 75%。", "來自英國和美國的遊客人數在這十年間顯著增加。", "五人家庭的比例從 8% 上升到 13%。", "在倫敦本地人中，失業率下降到 2%。", "相比之下，聯合航空的成長率低得多，為 33%。", "洛杉磯的比例為 5%。", "紐約的大學畢業生中，有 55% 是長期（永久）就業。", "書籍展示區的大小和位置也改變了。", "每一層的沙粒數量由下往上遞減。", "9–11 歲和 12–16 歲看電視的兒童比例都是 80%。", "在 2000 年超越菲律賓之後，這個數字大幅上升到約 75%。"], "colloc": ["在 1995 年達到約 2,300 萬的高峰之後，它就下降了。", "度假村的數字在 2004 年達到高峰，為 245 萬。", "三家公司最後都會發出錄取通知（提供工作機會）。", "這個流程以發出錄取通知結束。", "這個流程最後以生產各種產品告終。", "長期就業佔了最大的比例。", "可可豆的加工包含三個主要階段。", "入口仍然在同一個位置。", "第一個步驟跟其他公司一樣。", "在 B 校，繪畫和文學在學生之間受歡迎得多。", "殼和豆子被分開。", "本地參考書已被新書取代。", "電腦也呈現類似的趨勢，從約 40% 上升到略高於 70%。", "到 2010 年，外套的產量已大幅上升到 2,500 萬。"], "data": ["隨著兒童年齡增長，玩電腦遊戲變得比較不普遍。", "1990 年，外套的產量是三種商品中最低的。", "到這段期間結束時，外套是產量遙遙領先的服裝。", "除了芝加哥之外，長期就業在所有城市都佔最大比例。", "在初步準備之後，流程分成兩條不同的路線。", "菲律賓的數字在 1990 年達到略低於 50% 的高峰，之後下降到約 43%。"], "noun": ["在 2000 年超越菲律賓的數字之後，……", "……參加這項訓練的原因。", "然而，洋裝的產量也呈現類似的趨勢。", "自學和週末訓練的比例相同，各為 22%。", "DVD 播放機在 1995 年約為 25%，但隔年就下降到 15%。", "可可粉是供消費者使用的，……", "紐約和芝加哥的比例相同，都是 2.3%。", "……蓋了幾項新設施，也就是一座雕像、一間咖啡廳、一個停車場和一間飯店。", "沙粒的數量由下往上遞減。"], "struct": ["至於泰國，比例略微上升。", "在第二條路線中，豆子會被進一步精煉。", "它一直下降到 2005 年，之後數字回升到將近 2,000 萬。", "密集訓練為 12%，而遠距學習只有 5%。", "殼被去除，之後豆子被曬乾。", "C 公司採用外部招募。", "相比之下，紐約的整體就業率是 66%。", "乘客人數上升到 30 萬，成長率高達 249%。", "之後，外套的產量在 2000 年代初超越了西裝。"], "tense": ["超過 90% 的 5 到 8 歲日本兒童看電視。", "最後，工業巧克力經過最終加工。", "更多沙粒被移到另一片濕沙上。", "這個觀光景點已經增加了幾項設施（用被動：設施被加到景點）。", "1995 年有 30 萬人選擇聯合航空，……", "南邊的樹木數量增加了。", "預計它會在 2040 年成為第二高的數字。", "河流維持不變。"], "cmp": ["倫敦本地人的數字最高。", "西裝的產量為 1,500 萬，遠高於洋裝和外套的產量。", "外套的產量在 2000 年代初超越了西裝的產量。", "男性吸菸者的人數高於女性吸菸者的人數。", "商務旅行佔 17%，遠低於度假旅行。", "它的數字是美國航空和阿拉斯加航空的兩倍多。", "紐約的整體就業率略高於芝加哥。"], "times": ["達美航空的數字是捷藍航空的五倍以上。", "55% 是芝加哥對應數字的兩倍多。", "36.3% 是紐約的四倍多一點。", "這個數字是 2007 年數字的十倍以上。", "在 12–16 歲這組，騎腳踏車的比例高出約 20%。", "男性的數字是女性的三倍。", "運動的數字約是 B 校的七倍。"]};PAGE.label='🔁 我常錯';PAGE.sub='從「錯句訂正練習」121 句整理出的 8 類常錯：數據主詞配錯動詞、搭配詞、數字圖意、不可數與冠詞、句子結構、時態語態、比較對象、倍數；每類都用自己寫錯的句子改成填空，最後有原句改錯。';return PAGE})());
 </script>
 <script>
 /* ---------- combined engine ---------- */
 (function(){
 const KEY='t1-chart-practice-v1';let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
-st.a=st.a||{};st.ok=st.ok||{};st.t=st.t||{};
+st.a=st.a||{};st.ok=st.ok||{};st.t=st.t||{};st.y=st.y||{};st.c=st.c||{};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 /* carry over progress from the old one-page-per-chart files */
 if(!st.migrated){PAGES.forEach(P=>{try{const o=JSON.parse(localStorage.getItem(P.key)||'null');if(!o)return;['a','ok','t'].forEach(f=>Object.keys(o[f]||{}).forEach(k=>{const nk=P.k+':'+k;if(st[f][nk]===undefined)st[f][nk]=o[f][k]}))}catch(e){}});st.migrated=1;save()}
@@ -931,10 +1165,17 @@ const allAns=a=>groups(a).map(o=>o.v[0]).join(' / ');
 function evalSet(vals,a){const G=groups(a),used=new Set();return vals.map(v=>{if(!v.trim())return null;const g=gIdx(v,G);if(g<0)return 'bad';if(used.has(g))return 'dup';used.add(g);return 'ok'})}
 const app=document.getElementById('app'),toc=document.getElementById('toc'),types=document.getElementById('types');
 const T_={};let cur=null;
-PAGES.forEach(P=>{let qid=0;const inputs=[],ids=[],secs=[];
+const modeBtn=document.getElementById('modeBtn');let full=true;try{full=localStorage.getItem(KEY+'-full')!=='0'}catch(e){}
+const setMode=()=>{document.body.classList.toggle('fullmode',full);modeBtn.textContent=full?'✍️ 打整句（點我改填空）':'▢ 填空（點我改打整句）';modeBtn.classList.toggle('on',full)};setMode();
+const idsOf=t=>full&&t.P.full?t.fids:t.ids;
+const dots=x=>String(x).replace(/…|\.\.\./g,' ');const fkey=x=>key(dots(x));const words=x=>norm(dots(x)).split(' ').filter(Boolean);
+function diff(u,r){const a=words(u),b=words(r),n=a.length,m=b.length;const L=[...Array(n+1)].map(()=>Array(m+1).fill(0));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ let i=0,j=0,out=[],miss=0,extra=0;while(i<n||j<m){if(i<n&&j<m&&a[i]===b[j]){out.push(esc(b[j]));i++;j++}else if(j<m&&(i>=n||L[i][j+1]>=L[i+1][j])){out.push('<ins>'+esc(b[j])+'</ins>');j++;miss++}else{out.push('<del>'+esc(a[i])+'</del>');i++;extra++}}
+ return {html:out.join(' '),sc:L[0][0]/Math.max(m,1),miss,extra}}
+PAGES.forEach(P=>{let qid=0,fq=0;const inputs=[],ids=[],secs=[],fids=[];
  const next=inp=>{const nx=inputs[inputs.indexOf(inp)+1];if(nx)nx.focus()};
  function mkQ(it,sec){const base=P.k+':'+sec.id+'-'+(++qid);const n=nSlots(it.a),sids=[...Array(n)].map((_,k)=>k?base+'.'+(k+1):base);ids.push(...sids);
-  const d=document.createElement('div');d.className='q';const parts=it.s.split('___');const G=groups(it.a);
+  const d=document.createElement('div');d.className='q'+(P.full?' fillq':'');const parts=it.s.split('___');const G=groups(it.a);
   const w=Math.max(90,Math.min(260,Math.max(...G.slice(0,n).map(o=>o.v[0].length))*9+24));
   const ia=k=>`<input autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="填空 ${k+1}" style="width:${w}px">`;
   let more='';if(n>1){more=`<div class="multi">這題有 ${n} 種寫法，每格填<b>不同</b>的說法</div>`;for(let k=1;k<n;k++)more+=`<div class="sent more"><span class="num">${NUM[k]}</span> ${esc(parts[0])}${ia(k)}${esc(parts[1]||'')}</div>`}
@@ -957,6 +1198,28 @@ PAGES.forEach(P=>{let qid=0;const inputs=[],ids=[],secs=[];
   d.querySelector('[data-a=h]').onclick=()=>{fb.className='fb ans';fb.textContent='提示：'+G.slice(0,n).map((o,k)=>(n>1?NUM[k]+' ':'')+hintOf(o.v[0])).join('　')};
   d.querySelector('[data-a=s]').onclick=()=>{fb.className='fb ans';fb.textContent='答案：'+allAns(it.a);d.classList.add('shown')};
   inputs.push(...ins);return d}
+ function mkF(it,sec){const id=P.k+':F'+sec.id+'-'+(++fq);fids.push(id);
+  const G=groups(it.a),parts=it.s.split('___');const clean=x=>x.replace(/\s+([.,;:!?])/g,'$1').replace(/\s+/g,' ').trim();
+  const vars=[];G.forEach(o=>o.v.forEach(v=>vars.push(clean(parts[0]+v+(parts[1]||'')))));
+  const d=document.createElement('div');d.className='q fullq';
+  const cn=((P.cn||{})[sec.id]||[])[sec.items.indexOf(it)];
+  d.innerHTML=`<div class="body">${cn?`<div class="fcn">${esc(cn)}</div>`:''}<div class="n">${it.zh?esc(it.zh):''}</div><div class="fask">✍️ 依照中文，打出整句正確的英文（大小寫、標點、… 不影響對錯；Enter 檢查；想不起句子可按「看句型」）</div><textarea class="fin" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="整句作答"></textarea><div class="fb"></div><div class="acts"><button class="btn pri" type="button" data-a="c">檢查</button><button class="btn" type="button" data-a="h">看句型</button><button class="btn" type="button" data-a="s">答案</button><button class="btn" type="button" data-a="y" hidden>我的寫法也對</button></div>${it.note?`<div class="note">💡 ${it.note}</div>`:''}</div>`;
+  const ta=d.querySelector('textarea'),fb=d.querySelector('.fb'),yb=d.querySelector('[data-a=y]');
+  const paint=()=>{const v=ta.value;yb.hidden=true;if(!v.trim()){delete st.ok[id];d.classList.remove('ok','bad');fb.className='fb';fb.textContent='';return}
+   const k=fkey(v);const ok=vars.some(x=>fkey(x)===k)||(st.y[id]&&fkey(st.y[id])===k);
+   if(ok){st.ok[id]=true;d.classList.add('ok');d.classList.remove('bad');fb.className='fb ok';fb.textContent=vars.some(x=>fkey(x)===k)?'✓ 正確'+(vars.length>1?'　（也可：'+vars.filter(x=>fkey(x)!==k).join(' ／ ')+'）':''):'✓ 你標記為「我的寫法也對」';return}
+   st.ok[id]=false;d.classList.add('bad');d.classList.remove('ok');
+   const best=vars.map(x=>diff(v,x)).sort((p,q)=>q.sc-p.sc)[0];
+   fb.className='fb bad';fb.innerHTML=`✗ 跟參考句有 ${best.miss+best.extra} 處不同（<ins>綠底</ins> = 參考句有、你沒寫；<del>刪除線</del> = 你多寫的）<span class="dif">${best.html}</span>`;yb.hidden=false};
+  const check=()=>{st.a[id]=ta.value;paint();save();score()};
+  ta.value=st.a[id]||'';if(ta.value)paint();
+  ta.addEventListener('input',()=>{st.a[id]=ta.value;save()});
+  ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();check()}});
+  d.querySelector('[data-a=c]').onclick=check;
+  d.querySelector('[data-a=h]').onclick=()=>{fb.className='fb ans';fb.textContent='句型：'+clean(parts[0]+' ____ '+(parts[1]||''))+'　（空格提示：'+hintOf(G[0].v[0])+'）'};
+  d.querySelector('[data-a=s]').onclick=()=>{fb.className='fb ans';fb.textContent='答案：'+vars.join(' ／ ');d.classList.add('shown')};
+  yb.onclick=()=>{st.y[id]=ta.value;save();paint();save();score()};
+  return d}
  function mkGrid(it,sec){const w=document.createElement('div');w.className='gridq';if(it.title)w.innerHTML=`<div class="n">${esc(it.title)}</div>`;const g=document.createElement('div');g.className='cells';g.style.gridTemplateColumns=`repeat(${it.cols},minmax(0,1fr))`;if(it.gap)g.style.gap=it.gap;const cells=[];
   it.cells.forEach(c=>{const e=document.createElement('div');e.className='cell';if(!c.a){e.classList.add('ctr');e.innerHTML=c.html||esc(c.t||'');g.append(e);return}
    const base=P.k+':'+sec.id+'-'+(++qid),n=nSlots(c.a),sids=[...Array(n)].map((_,k)=>k?base+'.'+(k+1):base);ids.push(...sids);
@@ -972,22 +1235,24 @@ PAGES.forEach(P=>{let qid=0;const inputs=[],ids=[],secs=[];
   acts.children[0].onclick=()=>{cells.forEach(c=>{c.ins.forEach((x,k)=>st.a[c.sids[k]]=x.value);c.paint()});save();score();upd()};
   acts.children[1].onclick=()=>cells.forEach(c=>{c.fb.style.color='var(--accent)';c.fb.textContent=allAns(c.a)});
   upd();w.append(acts);return w}
- P.sections.forEach(sec=>{const s=document.createElement('section');s.id=P.k+'-'+sec.id;s.hidden=true;s.innerHTML=`<h2>${esc(sec.title)}</h2>`+(sec.tip?`<div class="tip">${sec.tip}</div>`:'');
-  if(sec.items){const g=document.createElement('div');g.className='grid';sec.items.forEach(it=>{if(it.cells)s.append(mkGrid(it,sec));else g.append(mkQ(it,sec))});if(g.children.length)s.append(g)}
+ P.sections.forEach(sec=>{const s=document.createElement('section');s.id=P.k+'-'+sec.id;s.hidden=true;s.innerHTML=`<h2 class="ch">${esc(sec.title)}</h2>`+(sec.tip?`<div class="tip">${sec.tip}</div>`:'');{const ck=P.k+':'+sec.id;s.classList.toggle('col',st.c[ck]!==undefined?st.c[ck]:!!P.full&&sec.id!=='rank');s.querySelector('h2').onclick=()=>{st.c[ck]=s.classList.toggle('col');save()}}
+  if(sec.items){const g=document.createElement('div');g.className='grid';sec.items.forEach(it=>{if(it.cells)s.append(mkGrid(it,sec));else{g.append(mkQ(it,sec));if(P.full&&it.s)g.append(mkF(it,sec))}});if(g.children.length)s.append(g)}
   if(sec.html)s.insertAdjacentHTML('beforeend',sec.html);
   if(sec.tr)sec.tr.forEach(([zh,en],i)=>{const k=P.k+':'+sec.id+i;const d=document.createElement('div');d.className='tr';d.innerHTML=`<p>${i+1}. ${esc(zh)}</p><textarea placeholder="輸入英文句子"></textarea><details><summary>參考答案</summary><div class="refans">${esc(en)}</div></details>`;const t=d.querySelector('textarea');t.value=st.t[k]||'';t.oninput=()=>{st.t[k]=t.value;save()};s.append(d)});
   app.append(s);secs.push([s,sec])});
  const b=document.createElement('button');b.type='button';b.className='tbtn';b.innerHTML=`${P.label}<small></small>`;b.onclick=()=>show(P.k,true);types.append(b);
- T_[P.k]={P,inputs,ids,secs,b}});
-function score(){let tot=0,okAll=0;Object.values(T_).forEach(t=>{const ok=t.ids.filter(i=>st.ok[i]).length;tot+=t.ids.length;okAll+=ok;t.b.querySelector('small').textContent=` ${ok}/${t.ids.length}`;t.b.classList.toggle('done',ok===t.ids.length)});
- const t=T_[cur];const ok=t.ids.filter(i=>st.ok[i]).length;document.getElementById('score').textContent=`答對 ${ok} / ${t.ids.length}`;document.getElementById('total').textContent=`全部 ${okAll} / ${tot}`;document.getElementById('meter').style.width=(t.ids.length?ok/t.ids.length*100:0)+'%'}
-function show(k,scroll){cur=k;const t=T_[k];Object.values(T_).forEach(o=>{o.secs.forEach(([s])=>s.hidden=o!==t);o.b.classList.toggle('on',o===t)});
- document.getElementById('sub').textContent=t.P.sub;toc.innerHTML='';t.secs.forEach(([s,sec])=>{const a=document.createElement('a');a.href='#';a.textContent=sec.short||sec.title;a.onclick=e=>{e.preventDefault();s.scrollIntoView({behavior:'smooth'})};toc.append(a)});
+ T_[P.k]={P,inputs,ids,secs,b,fids}});
+function score(){let tot=0,okAll=0;Object.values(T_).forEach(t=>{const I=idsOf(t);const ok=I.filter(i=>st.ok[i]).length;tot+=I.length;okAll+=ok;t.b.querySelector('small').textContent=` ${ok}/${I.length}`;t.b.classList.toggle('done',ok===I.length)});
+ const t=T_[cur],I=idsOf(t);const ok=I.filter(i=>st.ok[i]).length;document.getElementById('score').textContent=`答對 ${ok} / ${I.length}`;document.getElementById('total').textContent=`全部 ${okAll} / ${tot}`;document.getElementById('meter').style.width=(I.length?ok/I.length*100:0)+'%'}
+function show(k,scroll){cur=k;const t=T_[k];modeBtn.hidden=!t.P.full;Object.values(T_).forEach(o=>{o.secs.forEach(([s])=>s.hidden=o!==t);o.b.classList.toggle('on',o===t)});
+ document.getElementById('sub').textContent=t.P.sub;toc.innerHTML='';t.secs.forEach(([s,sec])=>{const a=document.createElement('a');a.href='#';a.textContent=sec.short||sec.title;a.onclick=e=>{e.preventDefault();if(s.classList.contains('col')){s.classList.remove('col');st.c[k+':'+sec.id]=false;save()}s.scrollIntoView({behavior:'smooth'})};toc.append(a)});
  try{history.replaceState(null,'','#'+k)}catch(e){}try{localStorage.setItem(KEY+'-tab',k)}catch(e){}score();if(scroll)window.scrollTo(0,0)}
 let start=location.hash.slice(1);if(!T_[start]){try{start=localStorage.getItem(KEY+'-tab')}catch(e){}}if(!T_[start])start=PAGES[0].k;show(start);
+modeBtn.onclick=()=>{full=!full;try{localStorage.setItem(KEY+'-full',full?'1':'0')}catch(e){}setMode();score()};
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(T_[h]&&h!==cur)show(h,true)});
+const colAll=c=>{T_[cur].secs.forEach(([s,sec])=>{s.classList.toggle('col',c);st.c[cur+':'+sec.id]=c});save();if(c)window.scrollTo(0,0)};document.getElementById('colBtn').onclick=()=>colAll(true);document.getElementById('expBtn').onclick=()=>colAll(false);
 document.getElementById('wrongBtn').onclick=e=>{document.body.classList.toggle('only-wrong');e.target.classList.toggle('on')};
-document.getElementById('resetBtn').onclick=()=>{const t=T_[cur];if(confirm(`清除「${t.P.label}」的填空與中翻英進度？`)){['a','ok','t'].forEach(f=>Object.keys(st[f]).forEach(k=>{if(k.startsWith(cur+':'))delete st[f][k]}));save();location.reload()}};
+document.getElementById('resetBtn').onclick=()=>{const t=T_[cur];if(confirm(`清除「${t.P.label}」的填空與中翻英進度？`)){['a','ok','t','y'].forEach(f=>Object.keys(st[f]).forEach(k=>{if(k.startsWith(cur+':'))delete st[f][k]}));save();location.reload()}};
 try{const th=localStorage.getItem('col7_theme');if(th)document.documentElement.dataset.theme=th}catch(e){}
 document.getElementById('themeBtn').onclick=()=>{const c=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const nx=c==='dark'?'light':'dark';document.documentElement.dataset.theme=nx;try{localStorage.setItem('col7_theme',nx)}catch(e){}};
 })();
