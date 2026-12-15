@@ -14,6 +14,7 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px so
 .in{max-width:860px;margin:0 auto}
 h1{font-size:19px;margin:0 0 6px;display:flex;align-items:center;gap:10px}
 h1 a{font-size:14px;font-weight:400;color:var(--mute);text-decoration:none;margin-left:auto}
+#themeBtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:inherit;font-size:13px;padding:2px 10px;cursor:pointer;white-space:nowrap}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
 input[type=search]{flex:1;min-width:150px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:14px}
 label.tg{font-size:14px;color:var(--mute);display:inline-flex;gap:5px;align-items:center;white-space:nowrap}
@@ -39,7 +40,17 @@ h4{font-size:15px;margin:16px 0 4px}
 .tag{display:inline-block;font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-left:6px;vertical-align:1px;font-weight:400}
 .tag.t{color:var(--star);border-color:var(--star)}
 .tag.me{color:#7a4fd0;border-color:#7a4fd0;font-weight:700}.chips span.me{outline:1.5px dashed #7a4fd0}
-select#src{padding:5px 6px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:13px}
+.bar{position:relative}
+details.pick>summary{list-style:none;cursor:pointer;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:13px;white-space:nowrap}
+details.pick>summary::-webkit-details-marker{display:none}
+details.pick[open]>summary{border-color:var(--ink)}
+.pickp{position:absolute;left:0;right:0;top:100%;z-index:20;margin-top:4px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.18);max-height:70vh;overflow:auto;font-size:14px}
+.pickp .ps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.pickp .ps button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;font:inherit;font-size:13px;padding:3px 10px;cursor:pointer}
+.pickp .ph{font-weight:700;font-size:13px;margin:10px 0 4px;color:var(--mute)}
+.pickp .pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 12px}
+.pickp label{display:flex;gap:6px;align-items:center;padding:3px 0;cursor:pointer}
+.pickp small{color:var(--mute)}
 .arg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px 10px;margin:10px 0}
 .arg h4{margin:6px 0 2px}
 .side{font-size:13px;font-weight:700;margin:8px 0 2px}
@@ -69,10 +80,10 @@ select#src{padding:5px 6px;border:1px solid var(--line);border-radius:8px;backgr
 </head>
 <body>
 <header><div class="in">
-  <h1>📚 主題總整理 <a href="index.html">回首頁</a></h1>
+  <h1>📚 主題總整理 <a href="index.html">回首頁</a><button id="themeBtn" type="button"></button></h1>
   <div class="bar">
     <input type="search" id="q" placeholder="搜尋全部主題（英文或中文，例：stress、經濟）">
-    <select id="src" title="來源"><option value="all">來源：全部</option><option value="orig">只看資料原有的</option><option value="me">只看 ✏️ 自己補充</option></select>
+    <details class="pick" id="pick"><summary id="pickS">🔧 選內容</summary><div class="pickp" id="pickP"></div></details>
     <label class="tg"><input type="checkbox" id="type"> ⌨️ 打字練習</label>
     <label class="tg" id="hideL"><input type="checkbox" id="hide"> 遮住英文</label>
   </div>
@@ -88,6 +99,12 @@ let S = { tab: DATA[0].id, hide: false, type: true, st: {} };
 try { Object.assign(S, JSON.parse(localStorage.getItem('topic_review_v1') || '{}')); } catch (e) {}
 const save = () => { try { localStorage.setItem('topic_review_v1', JSON.stringify(S)); } catch (e) {} };
 try { const t = localStorage.getItem('col7_theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+/* 夜間模式按鈕：沒選過就跟系統，按了之後記住 */
+const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+const themeLabel = () => { $('themeBtn').textContent = isDark() ? '☀️ 淺色' : '🌙 夜間'; };
+$('themeBtn').addEventListener('click', () => { const t = isDark() ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.setItem('col7_theme', t); } catch (e) {} themeLabel(); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', themeLabel);
+themeLabel();
 const incOf = id => Object.assign({ bank: true, idea: true }, (S.inc || {})[id]);
 const nRows = t => { const s = (a, f) => a.reduce((n, x) => n + f(x), 0);
   return s(t.groups, g => g.rows.length) + s(t.args, a => s(a.sides, x => x.items.length)) + s(t.core, c => s(c.groups, g => g.items.length)) + (incOf(t.id).bank ? s(t.banks, b => s(b.secs, x => x.items.length)) : 0) + (incOf(t.id).idea ? s(t.ideas, c => s(c.groups, g => g.items.length)) : 0) + s(t.types || [], y => s(y.paras, p => p.lines.length)) + s(t.use || [], u => u.items.length); };
@@ -243,25 +260,47 @@ function tcheck(r) {
   if (good) nextIn(r); else inp.focus();
 }
 /* ---------- 來源篩選 ---------- */
+const EI = ['14 天片語', '7 天作業', '錄音功課 7 天', '9 大主題', '句型 6–10', '句型 11–15', '7+ 句型', 'Task 2 七分搭配詞', '搭配詞測驗', '高頻用字升級'];
+const SECS = [['topics', '常考題目方向'], ['core', '核心觀點詞（好處／壞處）'], ['args', '💡 好用論點'], ['words', '主題單字'], ['banks', '📚 Task 2 主題詞彙庫'], ['ideas', '🗂️ 觀點句庫'], ['types', '📝 Task 2 題型寫法'], ['use', '✍️ 必備用法']];
+const SRCS = (() => { const c = {}; DATA.forEach(t => t.groups.forEach(g => g.rows.forEach(r => c[r.src] = (c[r.src] || 0) + 1))); return Object.keys(c).map(k => [k, c[k]]); })();
+const PRESET = {
+  all: () => ({}),
+  eileen: () => { const p = { me: false }; SECS.forEach(([k]) => p['s:' + k] = k === 'args'); SRCS.forEach(([k]) => p['r:' + k] = EI.includes(k)); return p; },
+  me: () => ({ orig: false }),
+  none: () => { const p = { orig: false, me: false }; SECS.forEach(([k]) => p['s:' + k] = false); SRCS.forEach(([k]) => p['r:' + k] = false); return p; }
+};
+if (!S.pick) { S.pick = S.src === 'eileen' ? PRESET.eileen() : S.src === 'me' ? PRESET.me() : S.src === 'orig' ? { me: false } : {}; delete S.src; }
+const on = k => S.pick[k] !== false;
+const isAll = () => !Object.values(S.pick).some(x => x === false);
+const same = P => [...new Set([...Object.keys(P), ...Object.keys(S.pick)])].every(x => (S.pick[x] !== false) === (P[x] !== false));
+const pickName = () => isAll() ? '全部' : same(PRESET.eileen()) ? '⭐ Eileen 老師給的' : same(PRESET.me()) ? '只看 ✏️ 自己補充' : same(PRESET.none()) ? '全部取消' : '自訂';
 function view(t) {
-  const md = S.src || 'all'; if (md === 'all') return t;
-  const ok = x => md === 'me' ? !!x.me : !x.me, M = md === 'me';
+  if (isAll()) return t;
+  const ok = x => x.me ? on('me') : on('orig'), O = on('orig');
   const v = Object.assign({}, t);
-  v.topics = t.topics.filter(ok);
-  v.groups = t.groups.map(g => ({ title: g.title, rows: g.rows.filter(ok) })).filter(g => g.rows.length);
-  v.args = t.args.map(a => ({ sub: a.sub, sides: a.sides.map(sd => ({ label: sd.label, items: sd.items.filter(ok) })).filter(sd => sd.items.length) })).filter(a => a.sides.length);
-  if (M) { v.core = []; v.banks = []; v.ideas = []; v.words = []; if (t.use) v.use = []; }
-  if (t.types) v.types = t.types.map(y => Object.assign({}, y, { paras: y.paras.map(p => ({ p: p.p, lines: p.lines.filter(ok) })).filter(p => p.lines.length) })).filter(y => y.paras.length);
+  v.topics = on('s:topics') ? t.topics.filter(ok) : [];
+  v.groups = t.groups.map(g => ({ title: g.title, rows: g.rows.filter(r => on('r:' + r.src) && ok(r)) })).filter(g => g.rows.length);
+  v.args = on('s:args') ? t.args.map(a => ({ sub: a.sub, sides: a.sides.map(sd => ({ label: sd.label, items: sd.items.filter(ok) })).filter(sd => sd.items.length) })).filter(a => a.sides.length) : [];
+  ['core', 'banks', 'ideas', 'words'].forEach(k => { if (t[k]) v[k] = on('s:' + k) && O ? t[k] : []; });
+  if (t.use) v.use = on('s:use') ? t.use.map(u => Object.assign({}, u, { items: u.items.filter(ok) })).filter(u => u.items.length) : [];
+  if (t.types) v.types = on('s:types') ? t.types.map(y => Object.assign({}, y, { paras: y.paras.map(p => ({ p: p.p, lines: p.lines.filter(ok) })).filter(p => p.lines.length) })).filter(y => y.paras.length) : [];
   return v;
 }
+function pickHTML() {
+  const cb = (k, l) => '<label><input type="checkbox" data-pk="' + esc(k) + '"' + (on(k) ? ' checked' : '') + '> ' + l + '</label>';
+  return '<div class="ps"><button data-pre="all">全部</button><button data-pre="eileen">⭐ 只看 Eileen 老師給的</button><button data-pre="me">只看 ✏️ 自己補充</button><button data-pre="none">全部取消</button></div>'
+    + '<div class="ph">來源</div><div class="pg">' + cb('orig', '老師／講義原有的') + cb('me', '✏️ 自己補充的') + '</div>'
+    + '<div class="ph">每個主題的區塊</div><div class="pg">' + SECS.map(([k, l]) => cb('s:' + k, l)).join('') + '</div>'
+    + '<div class="ph">搭配詞・片語：來自哪份講義（⭐ = Eileen 老師）</div><div class="pg">' + SRCS.map(([k, n]) => cb('r:' + k, (EI.includes(k) ? '⭐ ' : '') + esc(k) + ' <small>' + n + '</small>')).join('') + '</div>';
+}
 function render() {
-  $('src').value = S.src || 'all';
+  $('pickS').textContent = '🔧 選內容：' + pickName(); if ($('pick').open) $('pickP').innerHTML = pickHTML();
   $('type').checked = S.type; $('hideL').style.display = S.type ? 'none' : '';
   $('hide').checked = S.hide;
   const q = $('q').value.trim().toLowerCase();
   $('tabs').innerHTML = DATA.map(t => '<button data-t="' + t.id + '" class="' + (!q && S.tab === t.id ? 'on' : '') + '">' + t.icon + ' ' + esc(t.name.replace(/（.*/, '')) + '<small>' + nRows(view(t)) + '</small></button>').join('');
   const m = $('main'); m.classList.toggle('hide', S.hide && !S.type);
-  if (!q) { m.innerHTML = (S.src && S.src !== 'all' ? '<div class="legend">' + (S.src === 'me' ? '只顯示 ✏️ 自己補充（不是老師或講義原有）的內容。' : '只顯示資料原有的內容，✏️ 自己補充的都藏起來了。') + '</div>' : '') + topicHTML(view(DATA.find(t => t.id === S.tab) || DATA[0])); applyType(); return; }
+  if (!q) { m.innerHTML = (!isAll() ? '<div class="legend">目前只顯示「🔧 選內容」裡勾選的部分（' + esc(pickName()) + '）。</div>' : '') + topicHTML(view(DATA.find(t => t.id === S.tab) || DATA[0])); applyType(); return; }
   const terms = q.split(/\s+/), hit = s => terms.every(w => s.toLowerCase().includes(w));
   let h = '', n = 0;
   DATA.map(view).forEach(t => {
@@ -280,7 +319,10 @@ $('tabs').addEventListener('click', e => { const b = e.target.closest('button[da
 $('q').addEventListener('input', render);
 $('hide').addEventListener('change', e => { S.hide = e.target.checked; save(); render(); });
 $('main').addEventListener('click', e => { const en = e.target.closest('.hide .en, .hide .pt .e'); if (!en) return; en.classList.toggle('show'); const r = en.closest('.ref'); if (r) r.classList.toggle('open', en.classList.contains('show')); });
-$('src').addEventListener('change', e => { S.src = e.target.value; save(); render(); });
+$('pick').addEventListener('toggle', () => { if ($('pick').open) $('pickP').innerHTML = pickHTML(); });
+$('pickP').addEventListener('change', e => { const k = e.target.dataset.pk; if (!k) return; S.pick[k] = e.target.checked; save(); render(); });
+$('pickP').addEventListener('click', e => { const p = e.target.closest('button[data-pre]'); if (!p) return; S.pick = PRESET[p.dataset.pre](); save(); render(); });
+document.addEventListener('click', e => { if ($('pick').open && !e.target.closest('#pick')) $('pick').open = false; });
 $('main').addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.inc; if (!k) return; const key = $('q').value.trim() ? '_search' : S.tab; S.inc = S.inc || {}; S.inc[key] = Object.assign(incOf(key), { [k]: e.target.checked }); save(); const y = scrollY; render(); scrollTo(0, y); });
 $('type').addEventListener('change', e => { S.type = e.target.checked; save(); render(); });
 $('main').addEventListener('keydown', e => { if (e.key !== 'Enter' || e.isComposing || !e.target.classList.contains('ty')) return; e.preventDefault(); tcheck(e.target.closest('.q')); });
